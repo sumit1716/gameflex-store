@@ -18,104 +18,118 @@
             --border-dark: #1f222b;
             --text-light: #ffffff;
             --text-gray: #8b94a5;
-            --hover-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            --theme-glow: 0 0 15px rgba(227, 24, 37, 0.4);
+            --hover-transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --theme-glow: 0 0 12px rgba(227, 24, 37, 0.4);
             --finance-green: #00e676;
             --warning-yellow: #ffb703;
         }
 
-        body { margin: 0; font-family: 'Montserrat', sans-serif; background: var(--dark-bg); color: var(--text-light); overflow-x: hidden; scroll-behavior: smooth; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Montserrat', sans-serif; font-size: 12.5px; background: var(--dark-bg); color: var(--text-light); overflow-x: hidden; scroll-behavior: smooth; }
         
-        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: var(--dark-bg); }
         ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #8a0e15, var(--primary-red)); border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: #ff3333; }
 
-        @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
-        .animate-fade-up { animation: fadeInUp 0.5s ease-out forwards; opacity: 0; }
+        @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
+        .animate-fade-up { animation: fadeInUp 0.35s ease-out forwards; opacity: 0; }
 
-        /* URGENT PENDING ANIMATION */
-        @keyframes pulseAlert { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.05); opacity: 0.8; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes pulseAlert { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.03); opacity: 0.85; } 100% { transform: scale(1); opacity: 1; } }
         .urgent-pending { animation: pulseAlert 1.5s infinite; background: #e31825 !important; color: white !important; border-color: #ff3333 !important; }
 
         #adminWrapper { display: none; width: 100%; height: 100vh; }
         
-        .sidebar { width: 260px; background: linear-gradient(160deg, #12141a, #0b0c10); height: 100vh; padding: 25px 20px; box-sizing: border-box; border-right: 1px solid var(--border-dark); flex-shrink: 0; overflow-y: auto; box-shadow: 5px 0 20px rgba(0,0,0,0.5); }
-        .sidebar-logo { display: flex; flex-direction: column; align-items: center; margin-bottom: 40px; text-align: center; }
-        .sidebar-logo i { font-size: 35px; color: var(--primary-red); filter: drop-shadow(var(--theme-glow)); margin-bottom: 10px; }
-        .sidebar-logo h2 { font-family: 'Orbitron', sans-serif; margin: 0; color: white; font-size: 22px; font-weight: 900; letter-spacing: 1px; }
-        .sidebar-logo span { color: var(--primary-red); font-size: 11px; font-weight: 700; letter-spacing: 3px; font-family: 'Montserrat', sans-serif;}
+        .sidebar { width: 205px; background: linear-gradient(160deg, #12141a, #0b0c10); height: 100vh; padding: 16px 12px; border-right: 1px solid var(--border-dark); flex-shrink: 0; overflow-y: auto; box-shadow: 4px 0 14px rgba(0,0,0,0.45); }
+        .sidebar-logo { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; text-align: center; }
+        .sidebar-logo i { font-size: 24px; color: var(--primary-red); filter: drop-shadow(var(--theme-glow)); margin-bottom: 5px; }
+        .sidebar-logo h2 { font-family: 'Orbitron', sans-serif; margin: 0; color: white; font-size: 16px; font-weight: 900; letter-spacing: 1px; }
+        .sidebar-logo span { color: var(--primary-red); font-size: 8.5px; font-weight: 700; letter-spacing: 2.2px; }
 
-        .nav-links { list-style: none; padding: 0; }
-        .nav-links li { padding: 14px 18px; margin-bottom: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: var(--hover-transition); display: flex; align-items: center; gap: 12px; color: var(--text-gray); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;}
-        .nav-links li i { font-size: 16px; width: 20px; text-align: center; transition: 0.3s; }
-        .nav-links li:hover, .nav-links li.active { background: var(--primary-red); color: white; border-color: #ff3333; box-shadow: var(--theme-glow); transform: translateX(5px); }
-        .nav-links li:hover i, .nav-links li.active i { transform: scale(1.2); }
+        .nav-links { list-style: none; padding: 0; margin: 0; }
+        .nav-links li { padding: 9px 11px; margin-bottom: 5px; background: rgba(255,255,255,0.03); border-radius: 6px; border: 1px solid transparent; cursor: pointer; transition: var(--hover-transition); display: flex; align-items: center; gap: 9px; color: var(--text-gray); font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; position: relative; }
+        .nav-links li i { font-size: 13px; width: 16px; text-align: center; transition: 0.2s; }
+        .nav-links li:hover, .nav-links li.active { background: var(--primary-red); color: white; border-color: #ff3333; box-shadow: var(--theme-glow); transform: translateX(3px); }
+
+        .nav-badge { margin-left: auto; background: var(--primary-red); color: white; font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 10px; display: none; box-shadow: 0 0 8px rgba(227,24,37,0.6); }
+        .nav-links li.active .nav-badge, .nav-links li:hover .nav-badge { background: white; color: var(--primary-red); }
         
-        .main-content { flex: 1; padding: 40px 5%; box-sizing: border-box; overflow-y: auto; height: 100vh; background: var(--dark-bg); }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; border-bottom: 1px solid var(--border-dark); padding-bottom: 15px;}
-        #pageTitle { font-family: 'Orbitron', sans-serif; font-size: 26px; font-weight: 900; color: white; margin: 0; text-transform: uppercase; letter-spacing: 1px;}
+        .main-content { flex: 1; padding: 18px 24px; overflow-y: auto; height: 100vh; background: var(--dark-bg); }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--border-dark); padding-bottom: 10px; }
+        #pageTitle { font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 900; color: white; margin: 0; text-transform: uppercase; letter-spacing: 0.8px; }
         
-        .card { background: linear-gradient(145deg, var(--card-bg), #161922); padding: 25px; border-radius: 12px; margin-bottom: 30px; border: 1px solid var(--border-dark); box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
-        .card h3 { font-family: 'Orbitron', sans-serif; font-size: 16px; color: white; margin-top: 0; text-transform: uppercase; letter-spacing: 1px;}
+        .card { background: linear-gradient(145deg, var(--card-bg), #161922); padding: 16px; border-radius: 10px; margin-bottom: 16px; border: 1px solid var(--border-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+        .card h3 { font-family: 'Orbitron', sans-serif; font-size: 13px; color: white; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 0.6px; }
         
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
-        .stat-card { background: rgba(255,255,255,0.02); padding: 25px; border-radius: 12px; border: 1px solid var(--border-dark); border-left: 4px solid var(--primary-red); box-shadow: inset 0 0 20px rgba(0,0,0,0.5); transition: 0.3s; }
-        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.6), inset 0 0 15px rgba(227,24,37,0.1); border-color: rgba(227,24,37,0.3); }
-        .stat-card h4 { margin: 0; color: var(--text-gray); font-size: 12px; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;}
-        .stat-card h2 { margin: 10px 0 0 0; font-size: 32px; font-weight: 900; color: white; font-family: 'Orbitron', sans-serif;}
-        .stat-card p { margin: 8px 0 0 0; font-size: 12px; color: #00e676; font-weight: 700; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+        .stats-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+        .stat-card { background: rgba(255,255,255,0.02); padding: 14px 15px; border-radius: 9px; border: 1px solid var(--border-dark); border-left: 3px solid var(--primary-red); box-shadow: inset 0 0 14px rgba(0,0,0,0.4); transition: 0.25s; }
+        .stat-card:hover { transform: translateY(-2px); border-color: rgba(227,24,37,0.35); }
+        .stat-card h4 { margin: 0; color: var(--text-gray); font-size: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.6px; }
+        .stat-card h2 { margin: 6px 0 0 0; font-size: 20px; font-weight: 900; color: white; font-family: 'Orbitron', sans-serif; }
+        .stat-card p { margin: 4px 0 0 0; font-size: 10.5px; color: #00e676; font-weight: 700; }
 
         .table-responsive { width: 100%; overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; min-width: 600px; }
-        th, td { padding: 15px; border-bottom: 1px solid var(--border-dark); text-align: left; }
-        th { color: var(--primary-red); text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: 1px; background: rgba(255,255,255,0.02);}
-        tbody tr { transition: 0.3s; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11.5px; min-width: 500px; }
+        th, td { padding: 8px 10px; border-bottom: 1px solid var(--border-dark); text-align: left; vertical-align: middle; }
+        th { color: var(--primary-red); text-transform: uppercase; font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; background: rgba(255,255,255,0.02); }
+        tbody tr { transition: 0.2s; }
         tbody tr:hover { background: rgba(255,255,255,0.03); }
 
-        .form-row { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap;}
-        .form-group { flex: 1; min-width: 250px; margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 8px; color: var(--text-gray); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;}
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px; border-radius: 8px; border: 1px solid var(--border-dark); background: rgba(255,255,255,0.03); color: white; font-weight: 600; box-sizing: border-box; outline: none; transition: 0.3s; font-family: inherit;}
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--ps5-blue); box-shadow: 0 0 10px rgba(0, 210, 255, 0.2); background: rgba(0,0,0,0.5);}
+        .form-row { display: flex; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+        .form-group { flex: 1; min-width: 180px; margin-bottom: 10px; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--text-gray); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border-dark); background: rgba(255,255,255,0.03); color: white; font-size: 12px; font-weight: 600; outline: none; transition: 0.2s; font-family: inherit; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--ps5-blue); box-shadow: 0 0 8px rgba(0, 210, 255, 0.2); background: rgba(0,0,0,0.5); }
         .form-group input[type="datetime-local"], .form-group input[type="date"] { cursor: pointer; color-scheme: dark; } 
         
-        .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; background: rgba(255,255,255,0.02); padding: 20px; border-radius: 8px; border: 1px solid var(--border-dark); }
-        .category-grid label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: white; cursor: pointer; margin: 0; text-transform: none; font-weight: 600;}
+        .category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 8px; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 6px; border: 1px solid var(--border-dark); }
+        .category-grid label { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: white; cursor: pointer; margin: 0; text-transform: none; font-weight: 600; }
         
-        .drop-zone { width: 100%; height: 120px; border: 2px dashed var(--ps5-blue); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--text-gray); cursor: pointer; position: relative; background: rgba(0,210,255,0.05); transition: 0.3s;}
-        .drop-zone:hover { background: rgba(0,210,255,0.1); border-color: white; color: white;}
+        .drop-zone { width: 100%; height: 82px; border: 2px dashed var(--ps5-blue); border-radius: 7px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--text-gray); cursor: pointer; position: relative; background: rgba(0,210,255,0.04); transition: 0.2s; }
+        .drop-zone:hover { background: rgba(0,210,255,0.09); border-color: white; color: white; }
         .drop-zone input[type="file"] { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
-        .btn-primary { background: var(--primary-red); color: white; padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 14px; transition: var(--hover-transition); text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 15px rgba(227,24,37,0.3);}
-        .btn-primary:hover { background: #c1121d; box-shadow: var(--theme-glow); transform: translateY(-2px);}
-        .btn-pdf { background: #00c853; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 8px; transition: 0.3s; box-shadow: 0 4px 15px rgba(0, 200, 83, 0.3);}
-        .btn-pdf:hover { background: #00e676; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 200, 83, 0.5);}
+        .btn-primary { background: var(--primary-red); color: white; padding: 9px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 800; font-size: 11.5px; transition: var(--hover-transition); text-transform: uppercase; letter-spacing: 0.6px; box-shadow: 0 3px 10px rgba(227,24,37,0.3); }
+        .btn-primary:hover { background: #c1121d; box-shadow: var(--theme-glow); transform: translateY(-1px); }
+        .btn-pdf { background: #00c853; color: white; padding: 8px 13px; border: none; border-radius: 6px; cursor: pointer; font-weight: 800; font-size: 11px; display: flex; align-items: center; gap: 6px; transition: 0.2s; box-shadow: 0 3px 10px rgba(0, 200, 83, 0.3); }
+        .btn-pdf:hover { background: #00e676; transform: translateY(-1px); }
         
-        .btn-edit { background: rgba(0, 210, 255, 0.1); color: var(--ps5-blue); border: 1px solid var(--ps5-blue); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: 800; margin-right: 5px; transition: 0.3s;}
-        .btn-edit:hover { background: var(--ps5-blue); color: black; box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);}
-        .btn-delete { background: rgba(227, 24, 37, 0.1); color: var(--primary-red); padding: 6px 12px; border: 1px solid var(--primary-red); border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: 800; transition: 0.3s;}
-        .btn-delete:hover { background: var(--primary-red); color: white; box-shadow: 0 0 10px rgba(227, 24, 37, 0.5);}
-        .btn-approve { background: #00c853; color: white; padding: 8px 14px; border: none; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: 800; transition: 0.3s; box-shadow: 0 2px 10px rgba(0, 200, 83, 0.3);}
-        .btn-approve:hover { background: #00e676; box-shadow: 0 4px 15px rgba(0, 200, 83, 0.5); transform: scale(1.05);}
+        .btn-edit { background: rgba(0, 210, 255, 0.1); color: var(--ps5-blue); border: 1px solid var(--ps5-blue); padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 10px; font-weight: 800; margin-right: 4px; transition: 0.2s; }
+        .btn-edit:hover { background: var(--ps5-blue); color: black; }
+        .btn-delete { background: rgba(227, 24, 37, 0.1); color: var(--primary-red); padding: 4px 8px; border: 1px solid var(--primary-red); border-radius: 4px; cursor: pointer; font-size: 10px; font-weight: 800; transition: 0.2s; }
+        .btn-delete:hover { background: var(--primary-red); color: white; }
+        .btn-approve { background: #00c853; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 10px; font-weight: 800; transition: 0.2s; box-shadow: 0 2px 6px rgba(0, 200, 83, 0.3); }
+        .btn-approve:hover { background: #00e676; transform: scale(1.03); }
+
+        /* VOTING CONTROLS */
+        .vote-ctrl-wrap { display: flex; flex-direction: column; gap: 4px; }
+        .vote-quick-btns { display: flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+        .v-mini-btn { background: rgba(255,255,255,0.06); border: 1px solid var(--border-dark); color: white; padding: 2px 6px; border-radius: 4px; font-size: 9.5px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+        .v-mini-btn.plus:hover { background: #00c853; border-color: #00c853; color: black; }
+        .v-mini-btn.minus:hover { background: var(--primary-red); border-color: var(--primary-red); color: white; }
+        .v-input-sm { padding: 5px 7px; border-radius: 5px; border: 1px solid var(--border-dark); background: rgba(0,0,0,0.55); color: white; font-size: 11px; font-weight: 600; outline: none; font-family: inherit; }
+        .v-input-sm:focus { border-color: var(--ps5-blue); }
+        .winner-row { background: rgba(255, 183, 3, 0.05) !important; }
         
-        .month-filter { background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: white; padding: 10px 15px; border-radius: 8px; outline: none; font-weight: 700; font-family: inherit;}
+        .month-filter { background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: white; padding: 6px 10px; border-radius: 6px; font-size: 11.5px; outline: none; font-weight: 700; font-family: inherit; }
         
-        .game-list-scroll::-webkit-scrollbar { width: 6px; }
+        .game-list-scroll::-webkit-scrollbar { width: 5px; }
         .game-list-scroll::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 5px; }
 
-        .offer-games-flex { display: flex; gap: 20px; }
-        .banner-text-box { background: rgba(255,255,255,0.02); padding: 25px; border-radius: 12px; border: 1px solid var(--border-dark); margin-bottom: 25px; }
+        .offer-games-flex { display: flex; gap: 14px; }
+        .banner-text-box { background: rgba(255,255,255,0.02); padding: 14px; border-radius: 8px; border: 1px solid var(--border-dark); margin-bottom: 14px; }
 
-        .banner-action-btns { display: flex; gap: 15px; margin-top: 10px; }
-        .btn-update { flex: 1; background: var(--ps5-blue); color: black; padding: 15px; font-size: 14px; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; transition: 0.3s; text-transform: uppercase;}
-        .btn-update:hover { background: #00b8e6; box-shadow: 0 0 15px rgba(0,210,255,0.4); transform: translateY(-2px);}
-        .btn-remove { flex: 1; background: var(--primary-red); color: white; padding: 15px; font-size: 14px; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; transition: 0.3s; text-transform: uppercase;}
-        .btn-remove:hover { background: #c1121d; box-shadow: 0 0 15px rgba(227,24,37,0.4); transform: translateY(-2px);}
+        .banner-action-btns { display: flex; gap: 10px; margin-top: 8px; }
+        .btn-update { flex: 1; background: var(--ps5-blue); color: black; padding: 10px; font-size: 12px; border: none; border-radius: 6px; font-weight: 800; cursor: pointer; transition: 0.2s; text-transform: uppercase; }
+        .btn-update:hover { background: #00b8e6; transform: translateY(-1px); }
+        .btn-remove { flex: 1; background: var(--primary-red); color: white; padding: 10px; font-size: 12px; border: none; border-radius: 6px; font-weight: 800; cursor: pointer; transition: 0.2s; text-transform: uppercase; }
+        .btn-remove:hover { background: #c1121d; transform: translateY(-1px); }
 
-        .status-badge { padding: 5px 10px; border-radius: 4px; font-size: 10px; font-weight: 800; display: inline-block; text-transform: uppercase; letter-spacing: 0.5px;}
+        .status-badge { padding: 3px 7px; border-radius: 4px; font-size: 9px; font-weight: 800; display: inline-block; text-transform: uppercase; letter-spacing: 0.4px; }
         .status-pending { background: rgba(255, 193, 7, 0.1); color: #ffc107; border: 1px solid rgba(255, 193, 7, 0.3); }
         .status-completed { background: rgba(0, 200, 83, 0.1); color: #00e676; border: 1px solid rgba(0, 200, 83, 0.3); }
+        .status-cancelled { background: rgba(227, 24, 37, 0.12); color: #ff4d5a; border: 1px solid rgba(227, 24, 37, 0.35); }
 
         #pdfExportArea { background: white !important; color: black !important; }
         #pdfExportArea h3, #pdfExportArea th, #pdfExportArea td, #pdfExportArea strong, #pdfExportArea small { color: black !important; }
@@ -123,61 +137,60 @@
         #pdfExportArea td { border-bottom: 1px solid #eee !important; }
         #pdfExportArea.pdf-mode { padding: 20px; border: none; box-shadow: none; border-radius: 0; }
         #pdfExportArea.dark-mode { background: linear-gradient(145deg, var(--card-bg), #161922) !important; color: white !important; }
-        #pdfExportArea.dark-mode h3 { color: gray !important;}
-        #pdfExportArea.dark-mode th { color: var(--primary-red) !important; background: rgba(255,255,255,0.02) !important; border-bottom: 1px solid var(--border-dark) !important;}
+        #pdfExportArea.dark-mode h3 { color: gray !important; }
+        #pdfExportArea.dark-mode th { color: var(--primary-red) !important; background: rgba(255,255,255,0.02) !important; border-bottom: 1px solid var(--border-dark) !important; }
         #pdfExportArea.dark-mode td, #pdfExportArea.dark-mode strong, #pdfExportArea.dark-mode small { color: inherit !important; border-bottom: 1px solid var(--border-dark) !important; }
 
-        .game-search-box { position: relative; margin-bottom: 20px; width: 100%; max-width: 400px; }
-        .game-search-box input { width: 100%; padding: 12px 20px 12px 40px; border-radius: 30px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: white; font-family: inherit; font-size: 13px; outline: none; transition: 0.3s; }
-        .game-search-box input:focus { border-color: var(--primary-red); background: rgba(0,0,0,0.5); box-shadow: 0 0 10px rgba(227,24,37,0.2); }
-        .game-search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-gray); }
+        .game-search-box { position: relative; margin-bottom: 12px; width: 100%; max-width: 280px; }
+        .game-search-box input { width: 100%; padding: 8px 12px 8px 32px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: white; font-family: inherit; font-size: 11.5px; outline: none; transition: 0.2s; }
+        .game-search-box input:focus { border-color: var(--primary-red); background: rgba(0,0,0,0.5); }
+        .game-search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-gray); font-size: 11px; }
+
+        @media (max-width: 960px) {
+            .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
 
         @media (max-width: 768px) {
             #adminWrapper { display: flex; flex-direction: column; height: auto; }
-            .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border-dark); padding: 20px 15px; position: static; box-shadow: none; }
-            .sidebar-logo { margin-bottom: 25px; flex-direction: row; justify-content: center; gap: 10px;}
-            .sidebar-logo i { font-size: 28px; margin-bottom: 0;}
-            .sidebar-logo h2 { font-size: 20px; }
+            .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border-dark); padding: 12px; position: static; box-shadow: none; }
+            .sidebar-logo { margin-bottom: 12px; flex-direction: row; justify-content: center; gap: 8px; }
+            .sidebar-logo i { font-size: 20px; margin-bottom: 0; }
+            .sidebar-logo h2 { font-size: 16px; }
             
-            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-            .nav-links li { padding: 10px 12px; margin-bottom: 0; font-size: 11px; width: auto; flex: 1 1 calc(50% - 8px); text-align: center; justify-content: center; border-radius: 6px;}
+            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .nav-links li { padding: 7px 9px; margin-bottom: 0; font-size: 10px; flex: 1 1 calc(50% - 6px); text-align: center; justify-content: center; }
             .nav-links li i { display: none; } 
             
-            .main-content { padding: 20px 15px; height: auto; overflow-y: visible; width: 100%;}
-            .header { flex-direction: column; align-items: flex-start; gap: 15px; }
-            #pageTitle { font-size: 22px; }
+            .main-content { padding: 14px 12px; height: auto; overflow-y: visible; width: 100%; }
+            .header { flex-direction: column; align-items: flex-start; gap: 8px; }
+            #pageTitle { font-size: 16px; }
             
-            .card { padding: 20px 15px; }
-            .stats-grid { grid-template-columns: 1fr; gap: 15px; }
+            .card { padding: 12px; }
+            .stats-grid, .stats-grid-4 { grid-template-columns: 1fr; gap: 10px; }
             .category-grid { grid-template-columns: repeat(2, 1fr); }
             
-            .form-row { flex-direction: column; gap: 0; margin-bottom: 0;}
-            .form-group { margin-bottom: 15px; min-width: 100%; }
+            .form-row { flex-direction: column; gap: 0; margin-bottom: 0; }
+            .form-group { margin-bottom: 10px; min-width: 100%; }
             
-            .offer-games-flex { flex-direction: column; gap: 15px; }
-            .banner-action-btns { flex-direction: column; gap: 10px; }
-            .btn-update, .btn-remove { width: 100%; font-size: 13px; padding: 12px;}
+            .offer-games-flex { flex-direction: column; gap: 10px; }
+            .banner-action-btns { flex-direction: column; gap: 8px; }
+            .btn-update, .btn-remove { width: 100%; font-size: 11.5px; padding: 9px; }
             
-            #loginOverlay { padding: 20px; }
-            #loginOverlay h1 { font-size: 24px !important; }
-            #loginOverlay p { font-size: 14px !important; }
-
-            .btn-primary:active, .nav-links li:active, .stat-card:active {
-                transform: scale(0.96) !important;
-                transition: 0.1s !important;
-            }
+            #loginOverlay { padding: 18px; }
+            #loginOverlay h1 { font-size: 20px !important; }
+            #loginOverlay p { font-size: 12px !important; }
         }
     </style>
 </head>
 <body>
 
     <div id="loginOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#0b0c10; z-index:9999; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
-        <h1 style="color:var(--primary-red); font-size: 32px; font-family:'Orbitron', sans-serif; text-transform:uppercase;"><i class="fa-solid fa-shield-halved"></i> GameFlex Command</h1>
-        <p style="color:gray; font-size: 14px; margin-bottom: 30px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Restricted Area - Authorized Personnel Only.</p>
-        <button id="adminLoginBtn" class="btn-primary" style="padding:15px 30px; font-size:16px;">
+        <h1 style="color:var(--primary-red); font-size: 26px; font-family:'Orbitron', sans-serif; text-transform:uppercase;"><i class="fa-solid fa-shield-halved"></i> GameFlex Command</h1>
+        <p style="color:gray; font-size: 12px; margin-bottom: 22px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Restricted Area - Authorized Personnel Only.</p>
+        <button id="adminLoginBtn" class="btn-primary" style="padding:11px 24px; font-size:13px;">
             <i class="fa-brands fa-google" style="margin-right:8px;"></i> Authenticate via Google
         </button>
-        <p id="loginErrorMsg" style="color:#ff3333; margin-top:20px; font-weight:bold; display:none; background:rgba(227,24,37,0.1); padding:10px 20px; border-radius:8px; border:1px solid rgba(227,24,37,0.3);"></p>
+        <p id="loginErrorMsg" style="color:#ff3333; margin-top:14px; font-weight:bold; display:none; background:rgba(227,24,37,0.1); padding:9px 15px; border-radius:7px; border:1px solid rgba(227,24,37,0.3);"></p>
     </div>
 
     <!-- MAIN ADMIN PANEL -->
@@ -190,9 +203,9 @@
             </div>
             <ul class="nav-links">
                 <li class="active" onclick="switchTab('dashboard', this)"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
-                <li onclick="switchTab('finance', this)"><i class="fa-solid fa-chart-line"></i> Manage Finance</li>
+                <li onclick="switchTab('voting', this)" style="color: #00d2ff;"><i class="fa-solid fa-trophy"></i> Voting Board <span class="nav-badge" id="votingPendingBadge">0</span></li>
                 <li onclick="switchTab('customers', this)"><i class="fa-solid fa-users"></i> Access Tracker</li>
-                <li onclick="switchTab('orders', this)" style="color: #FFD700;"><i class="fa-solid fa-gift"></i> Live Orders & Drop</li>
+                <li onclick="switchTab('orders', this)" style="color: #FFD700;"><i class="fa-solid fa-gift"></i> Live Orders &amp; Drop</li>
                 <li onclick="switchTab('manage', this)"><i class="fa-solid fa-cloud-arrow-up"></i> Games DB</li>
                 <li onclick="switchTab('managepo', this)"><i class="fa-solid fa-calendar-plus"></i> Pre-Orders DB</li>
                 <li onclick="switchTab('reviews', this)"><i class="fa-solid fa-comments"></i> Reviews</li>
@@ -203,9 +216,9 @@
 
         <div class="main-content">
             <div class="header">
-                <h1 id="pageTitle">Dashboard & Report</h1>
-                <div style="display: flex; gap: 15px; align-items: center;">
-                    <label style="color: var(--text-gray); font-size: 12px; font-weight:700; text-transform:uppercase;">Select Month:</label>
+                <h1 id="pageTitle">Dashboard &amp; Report</h1>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <label style="color: var(--text-gray); font-size: 10.5px; font-weight:700; text-transform:uppercase;">Select Month:</label>
                     <input type="month" id="monthPicker" class="month-filter" onchange="filterDashboardData()">
                 </div>
             </div>
@@ -215,7 +228,7 @@
                 <div class="stats-grid">
                     <div class="stat-card">
                         <h4>Live Visitors</h4>
-                        <h2 id="statLiveUsers" style="color: var(--ps5-blue); text-shadow: 0 0 10px rgba(0,210,255,0.4);">0 <span style="font-size: 12px; color: gray; font-weight:700; font-family:'Montserrat', sans-serif;">Online Now</span></h2>
+                        <h2 id="statLiveUsers" style="color: var(--ps5-blue); text-shadow: 0 0 8px rgba(0,210,255,0.35);">0 <span style="font-size: 10.5px; color: gray; font-weight:700; font-family:'Montserrat', sans-serif;">Online Now</span></h2>
                         <p>Total Registered: <span id="statTotalRegUsers" style="color:white;">0</span></p>
                     </div>
                     <div class="stat-card">
@@ -225,14 +238,14 @@
                     </div>
                     <div class="stat-card">
                         <h4>Sales Revenue</h4>
-                        <h2 id="statRevenue" style="color: #00e676; text-shadow: 0 0 10px rgba(0,230,118,0.4);">₹0</h2>
+                        <h2 id="statRevenue" style="color: #00e676; text-shadow: 0 0 8px rgba(0,230,118,0.35);">₹0</h2>
                         <p>Overall Sales: <span style="color:white;">₹</span><span id="statTotalRevenue" style="color:white;">0</span></p>
                     </div>
                 </div>
 
                 <div class="card dark-mode" id="pdfExportArea">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
-                        <h3 id="reportTitle">Detailed Profit & Sales Report</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
+                        <h3 id="reportTitle" style="margin:0;">Detailed Profit &amp; Sales Report</h3>
                         <button class="btn-pdf" id="pdfDownloadBtn" onclick="downloadPDF()"><i class="fa-solid fa-file-pdf"></i> Download PDF Report</button>
                     </div>
                     <div class="table-responsive">
@@ -246,10 +259,150 @@
                 </div>
             </div>
 
+            <!-- VOTING BOARD MANAGER SECTION -->
+            <div id="votingSection" class="section animate-fade-up" style="display: none;">
+                <!-- Voting Overview Stats -->
+                <div class="stats-grid-4">
+                    <div class="stat-card" style="border-left-color: #ffb703;">
+                        <h4>Pending Requests</h4>
+                        <h2 id="voteStatPending" style="color: #ffb703;">0</h2>
+                        <p style="color: var(--text-gray);">Game nominations</p>
+                    </div>
+                    <div class="stat-card" style="border-left-color: var(--ps5-blue);">
+                        <h4>Live Slots Used</h4>
+                        <h2 id="voteStatLive" style="color: var(--ps5-blue);">0 / 5</h2>
+                        <p style="color: var(--text-gray);">Max 5 PS5/PS4 games</p>
+                    </div>
+                    <div class="stat-card" style="border-left-color: var(--primary-red);">
+                        <h4>Total Live Votes</h4>
+                        <h2 id="voteStatTotal" style="color: #ff4d5a;">0</h2>
+                        <p style="color: var(--text-gray);">Across live nominees</p>
+                    </div>
+                    <div class="stat-card" style="border-left-color: #00e676;">
+                        <h4>Current #1 Leader</h4>
+                        <h2 id="voteStatLeader" style="font-size: 13px; color: #00e676; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">None</h2>
+                        <p id="voteStatLeaderVotes" style="color: white;">0 Votes</p>
+                    </div>
+                </div>
+
+                <!-- SUNDAY OFFER PAYMENT APPROVALS (Direct QR Payments from vote.html) -->
+                <div class="card" style="border-color: rgba(0, 230, 118, 0.45);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                        <h3 style="color:#00e676; margin:0;"><i class="fa-solid fa-money-check-dollar" style="margin-right:6px;"></i> Sunday Offer Payment Approvals</h3>
+                        <span style="font-size:10.5px; color:var(--text-gray); font-weight:600;">Approve karte hi user ke Order History aur Dashboard revenue mein save ho jayega</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>Customer</th>
+                                    <th>Sunday Winner Game</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sundayVotePaymentsTable">
+                                <tr><td colspan="6" style="text-align: center; color: gray;">No Sunday Offer payments yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- STEP 1: PENDING USER GAME REQUESTS -->
+                <div class="card" style="border-color: rgba(255, 183, 3, 0.45);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                        <h3 style="color:#ffb703; margin:0;"><i class="fa-solid fa-inbox" style="margin-right:6px;"></i> Step 1: Pending User Game Requests</h3>
+                        <span style="font-size:10.5px; color:var(--text-gray); font-weight:600;">Photo URL paste karke Approve karein taaki game vote.html par live ho</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Requested Game &amp; User</th>
+                                    <th>Cover Image URL</th>
+                                    <th>Tagline (Optional)</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pendingVotesTable">
+                                <tr><td colspan="4" style="text-align: center; color: gray;">Loading pending requests...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- STEP 2: LIVE VOTING BOARD CONTROL -->
+                <div class="card" style="border-color: rgba(0, 210, 255, 0.45);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                        <div>
+                            <h3 style="color:var(--ps5-blue); margin:0;"><i class="fa-solid fa-fire" style="color:var(--primary-red); margin-right:6px;"></i> Step 2: Live Voting Board &amp; Sunday Price</h3>
+                            <p style="font-size:10.5px; color:var(--text-gray); margin:3px 0 0 0;">Live votes ghata/badha sakte ho; #1 winner par Sunday Price set karte hi Sunday ko Buy Now QR dikhega.</p>
+                        </div>
+                        <button class="btn-delete" style="padding:6px 11px; font-size:10.5px;" onclick="resetVotingBoard()">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Weekly Board
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rank &amp; Game</th>
+                                    <th>Photo URL &amp; Tagline</th>
+                                    <th>Live Votes</th>
+                                    <th>Sunday Price (₹)</th>
+                                    <th>Del</th>
+                                </tr>
+                            </thead>
+                            <tbody id="liveVotesTable">
+                                <tr><td colspan="5" style="text-align: center; color: gray;">Loading live voting board...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- STEP 3: DIRECT ADD GAME TO VOTING BOARD -->
+                <div class="card">
+                    <h3 style="margin-bottom: 12px;"><i class="fa-solid fa-plus-circle" style="color:#00e676; margin-right:6px;"></i> Direct Add PS5/PS4 Game to Live Board</h3>
+                    <form id="adminDirectVoteForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Quick Auto-Fill from Games DB (Optional)</label>
+                                <select id="voteQuickPick" onchange="autoFillVoteFromDB(this.value)">
+                                    <option value="">-- Select a PlayStation Game --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Game Title *</label>
+                                <input type="text" id="dvTitle" required placeholder="e.g. Spider-Man 2">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cover Image URL *</label>
+                                <input type="url" id="dvImage" required placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label>Short Tagline (Optional)</label>
+                                <input type="text" id="dvDesc" placeholder="e.g. Most demanded PlayStation hit!">
+                            </div>
+                            <div class="form-group" style="max-width: 130px; min-width: 110px;">
+                                <label>Starting Votes</label>
+                                <input type="number" id="dvVotes" value="0" min="0" placeholder="0">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" id="dvSubmitBtn" style="width: 100%; background: #00c853; color: black; box-shadow: 0 3px 10px rgba(0, 200, 83, 0.3);">
+                            <i class="fa-solid fa-bolt"></i> Publish Directly to Voting Board
+                        </button>
+                    </form>
+                </div>
+            </div>
+
             <!-- CUSTOMER ACCESS TRACKER -->
             <div id="customersSection" class="section animate-fade-up" style="display: none;">
                 <div class="card">
-                    <h3 style="text-align: center; margin-bottom: 25px; color:white; font-size:20px;">
+                    <h3 style="text-align: center; margin-bottom: 14px; color:white; font-size:15px;">
                         <i class="fa-solid fa-user-plus" style="color:var(--ps5-blue);"></i> Track Customer Access
                     </h3>
                     <form id="customerForm">
@@ -305,13 +458,13 @@
                         <button type="submit" class="btn-primary" id="saveCustBtn" style="width: 100%; background: var(--ps5-blue); color: black;">
                             <i class="fa-solid fa-floppy-disk"></i> Save Customer Record
                         </button>
-                        <button type="button" class="btn-primary" id="cancelCustEditBtn" style="display:none; width: 100%; margin-top:10px; background:#444; box-shadow:none;" onclick="cancelCustEdit()">Cancel Edit</button>
+                        <button type="button" class="btn-primary" id="cancelCustEditBtn" style="display:none; width: 100%; margin-top:8px; background:#444; box-shadow:none;" onclick="cancelCustEdit()">Cancel Edit</button>
                     </form>
                 </div>
 
                 <div class="card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:20px;">
-                        <h3 style="margin: 0;"><i class="fa-solid fa-users" style="color:var(--text-gray); margin-right:8px;"></i> Customer Access Database</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                        <h3 style="margin: 0;"><i class="fa-solid fa-users" style="color:var(--text-gray); margin-right:6px;"></i> Customer Access Database</h3>
                         <div class="game-search-box" style="margin-bottom: 0;">
                             <i class="fa-solid fa-magnifying-glass"></i>
                             <input type="text" id="custSearch" placeholder="Search by name or number..." oninput="filterCustomerTable()">
@@ -322,7 +475,7 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Customer & Contact</th>
+                                    <th>Customer &amp; Contact</th>
                                     <th>Platform</th>
                                     <th>Games Owned/Rented</th>
                                     <th>Access Details</th>
@@ -337,89 +490,13 @@
                 </div>
             </div>
 
-            <!-- FINANCE MANAGER -->
-            <div id="financeSection" class="section animate-fade-up" style="display: none;">
-                <div class="card" id="financeFormCard">
-                    <h3 style="text-align: center; margin-bottom: 25px; color:white; font-size:20px;">
-                        <i class="fa-solid fa-money-bill-trend-up" style="color:var(--finance-green);"></i> Record New Transaction
-                    </h3>
-                    <form id="financeForm">
-                        <input type="hidden" id="editFinId" value="">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Date</label>
-                                <input type="date" id="finDate" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Record Title / Month Name</label>
-                                <input type="text" id="finCampaignName" required placeholder="e.g. Sales Report for Sept 2026">
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label style="color: #00e676;">Income / Money Added (+) ₹</label>
-                                <input type="number" id="finIncome" oninput="calculateNetProfit()" placeholder="e.g. 50000" style="border-color: #00e676;">
-                            </div>
-                            <div class="form-group">
-                                <label style="color: #ff3333;">Ad Spend (-) ₹</label>
-                                <input type="number" id="finAdSpend" oninput="calculateNetProfit()" placeholder="e.g. 5000" style="border-color: #ff3333;">
-                            </div>
-                            <div class="form-group">
-                                <label style="color: #ff3333;">Other Expenses (-) ₹</label>
-                                <input type="number" id="finOtherExpense" oninput="calculateNetProfit()" placeholder="e.g. 1000" style="border-color: #ff3333;">
-                            </div>
-                        </div>
-                        
-                        <div class="form-row">
-                            <div class="form-group" style="flex:1;">
-                                <label>Final Net Profit / Loss</label>
-                                <input type="text" id="finNetProfit" readonly style="color: #00e676; font-weight: 900; background:rgba(0,230,118,0.05); border-color:rgba(0,230,118,0.3); font-size: 18px; text-align:center;">
-                            </div>
-                        </div>
-                        
-                        <button type="submit" class="btn-primary" id="saveFinanceBtn" style="width: 100%; background: #00e676; box-shadow: 0 4px 15px rgba(0, 230, 118, 0.3); color: black;">
-                            <i class="fa-solid fa-floppy-disk"></i> Save Transaction Record
-                        </button>
-                        <button type="button" class="btn-primary" id="cancelFinEditBtn" style="display:none; width: 100%; margin-top:10px; background:#444; box-shadow:none;" onclick="cancelFinEdit()">Cancel Edit</button>
-                    </form>
-                </div>
-
-                <div class="card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:20px;">
-                        <h3 style="margin: 0;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--text-gray); margin-right:8px;"></i> Financial History</h3>
-                        <div style="background: rgba(255,255,255,0.05); padding: 10px 20px; border-radius: 8px; font-weight: bold; border: 1px solid rgba(255,255,255,0.1);">
-                            Net Balance: <span id="finTotalBalance" style="color: #00e676;">₹0</span>
-                        </div>
-                    </div>
-                    
-                    <div class="table-responsive">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Title</th>
-                                    <th style="color:#00e676;">Income</th>
-                                    <th style="color:#ff3333;">Expenses</th>
-                                    <th>Net Profit</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="financeTableBody">
-                                <tr><td colspan="6" style="text-align: center; color: gray;">Loading history...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 🚀 2. LIVE ORDERS & LOOTDROP APPROVALS 🚀 -->
+            <!-- LIVE ORDERS & LOOTDROP APPROVALS -->
             <div id="ordersSection" class="section animate-fade-up" style="display: none;">
                 
-                <!-- 🚀 NEW: STEP 1 - LOOTDROP PAYMENT APPROVALS 🚀 -->
-                <div class="card" style="border-color: #e31825; box-shadow: 0 5px 20px rgba(227,24,37,0.1);">
-                    <h3 style="color:#e31825;"><i class="fa-solid fa-money-check-dollar" style="margin-right:8px;"></i> Step 1: LootDrop Payment Approvals</h3>
-                    <p style="font-size:12px; color:gray; margin-top:-5px; margin-bottom:15px;">Verify payment first. Once approved, the request will move to the 'Assign Games' table below.</p>
+                <!-- STEP 1 - LOOTDROP PAYMENT APPROVALS -->
+                <div class="card" style="border-color: #e31825;">
+                    <h3 style="color:#e31825;"><i class="fa-solid fa-money-check-dollar" style="margin-right:6px;"></i> Step 1: LootDrop Payment Approvals</h3>
+                    <p style="font-size:10.5px; color:gray; margin-top:-4px; margin-bottom:10px;">Verify payment first. Once approved, the request will move to the 'Assign Games' table below.</p>
                     <div class="table-responsive">
                         <table>
                             <thead><tr><th>Time</th><th>Customer Details</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
@@ -430,13 +507,13 @@
                     </div>
                 </div>
 
-                <!-- 🚀 NEW: STEP 2 - LOOTDROP GAME ASSIGNMENTS 🚀 -->
-                <div class="card" style="border-color: #FFD700; box-shadow: 0 5px 20px rgba(255,215,0,0.1);">
-                    <h3 style="color:#FFD700;"><i class="fa-solid fa-gift" style="margin-right:8px;"></i> Step 2: Live LootDrops (Assign Games)</h3>
-                    <p style="font-size:12px; color:gray; margin-top:-5px; margin-bottom:15px;">Search your database and assign a game. The user's screen is shaking and waiting for your drop!</p>
+                <!-- STEP 2 - LOOTDROP GAME ASSIGNMENTS -->
+                <div class="card" style="border-color: #FFD700;">
+                    <h3 style="color:#FFD700;"><i class="fa-solid fa-gift" style="margin-right:6px;"></i> Step 2: Live LootDrops (Assign Games)</h3>
+                    <p style="font-size:10.5px; color:gray; margin-top:-4px; margin-bottom:10px;">Search your database and assign a game. The user's screen is shaking and waiting for your drop!</p>
                     <div class="table-responsive">
                         <table>
-                            <thead><tr><th>Time</th><th>Customer Details</th><th>Platform / Amount</th><th>Search & Select Game</th><th>Action</th></tr></thead>
+                            <thead><tr><th>Time</th><th>Customer Details</th><th>Platform / Amount</th><th>Search &amp; Select Game</th><th>Action</th></tr></thead>
                             <tbody id="lootRequestsTable">
                                 <tr><td colspan="5" style="text-align: center; color: gray;">Scanning for approved requests...</td></tr>
                             </tbody>
@@ -446,7 +523,7 @@
 
                 <!-- Regular Store Orders -->
                 <div class="card">
-                    <h3><i class="fa-solid fa-receipt" style="color:var(--primary-red); margin-right:8px;"></i> All-Time Store Orders</h3>
+                    <h3><i class="fa-solid fa-receipt" style="color:var(--primary-red); margin-right:6px;"></i> All-Time Store Orders</h3>
                     <div class="table-responsive">
                         <table>
                             <thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Status</th><th>Total</th><th>Action</th></tr></thead>
@@ -458,10 +535,10 @@
                 </div>
             </div>
 
-            <!-- 3. MANAGE & UPLOAD GAMES -->
+            <!-- MANAGE & UPLOAD GAMES -->
             <div id="manageSection" class="section animate-fade-up" style="display: none;">
                 <div class="card" id="formCard">
-                    <h3 style="text-align: center; margin-bottom: 25px; color:white; font-size:20px;" id="formHeading"><i class="fa-solid fa-cloud-arrow-up" style="color:var(--primary-red);"></i> Upload New Game</h3>
+                    <h3 style="text-align: center; margin-bottom: 14px; color:white; font-size:15px;" id="formHeading"><i class="fa-solid fa-cloud-arrow-up" style="color:var(--primary-red);"></i> Upload New Game</h3>
                     <form id="gameForm">
                         <input type="hidden" id="editGameId" value="">
                         <input type="hidden" id="existingImage" value="">
@@ -512,7 +589,7 @@
                             </div>
                         </div>
 
-                        <div class="form-row" id="ps5PricingBlock" style="display: none; background: rgba(0,210,255,0.02); padding: 20px; border-radius: 8px; border: 1px dashed rgba(0,210,255,0.3);">
+                        <div class="form-row" id="ps5PricingBlock" style="display: none; background: rgba(0,210,255,0.02); padding: 12px; border-radius: 7px; border: 1px dashed rgba(0,210,255,0.3);">
                             <div class="form-group" style="margin-bottom:0;">
                                 <label style="color:var(--ps5-blue);">Console 1-Month Rental (₹)</label>
                                 <input type="number" id="gRentalPrice" placeholder="e.g. 500">
@@ -526,27 +603,27 @@
                         <div class="form-group">
                             <label>Game Cover Image (Choose ONE option)</label>
                             <div class="drop-zone" id="dropZone">
-                                <span id="dropZoneText" style="font-size:13px; font-weight:600;"><i class="fa-solid fa-cloud-arrow-up" style="font-size:24px; display:block; margin-bottom:10px;"></i> Option 1: Drag & Drop Image Here (Max 800KB)</span>
+                                <span id="dropZoneText" style="font-size:11.5px; font-weight:600;"><i class="fa-solid fa-cloud-arrow-up" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> Option 1: Drag &amp; Drop Image Here (Max 800KB)</span>
                                 <input type="file" id="gImageFile" accept="image/*">
                             </div>
-                            <div style="text-align: center; margin: 15px 0; color: var(--text-gray); font-size: 11px; font-weight:800;">--- OR ---</div>
+                            <div style="text-align: center; margin: 8px 0; color: var(--text-gray); font-size: 10px; font-weight:800;">--- OR ---</div>
                             <input type="url" id="gImageUrlFallback" placeholder="Option 2: Paste Image URL Directly (e.g., https://...)">
                         </div>
                         
                         <div class="form-group">
                             <label>Description</label>
-                            <textarea id="gDesc" rows="3" required placeholder="Write a short description about the game..."></textarea>
+                            <textarea id="gDesc" rows="2" required placeholder="Write a short description about the game..."></textarea>
                         </div>
                         
                         <button type="submit" class="btn-primary" id="uploadBtn" style="width: 100%;"><i class="fa-solid fa-database"></i> Upload Game to Database</button>
-                        <button type="button" class="btn-primary" id="cancelEditBtn" style="display:none; width: 100%; margin-top:10px; background:#444; box-shadow:none;" onclick="cancelEdit()">Cancel Edit</button>
+                        <button type="button" class="btn-primary" id="cancelEditBtn" style="display:none; width: 100%; margin-top:8px; background:#444; box-shadow:none;" onclick="cancelEdit()">Cancel Edit</button>
                     </form>
                 </div>
 
                 <div class="card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:20px;">
-                        <h3 style="margin: 0;"><i class="fa-solid fa-server" style="color:var(--ps5-blue); margin-right:8px;"></i> Uploaded Games Database</h3>
-                        <div class="game-search-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                        <h3 style="margin: 0;"><i class="fa-solid fa-server" style="color:var(--ps5-blue); margin-right:6px;"></i> Uploaded Games Database</h3>
+                        <div class="game-search-box" style="margin-bottom:0;">
                             <i class="fa-solid fa-magnifying-glass"></i>
                             <input type="text" id="adminGameSearch" placeholder="Search by game title...">
                         </div>
@@ -563,10 +640,10 @@
                 </div>
             </div>
 
-            <!-- 3.5. MANAGE PRE-ORDERS SECTION -->
+            <!-- MANAGE PRE-ORDERS SECTION -->
             <div id="managepoSection" class="section animate-fade-up" style="display: none;">
                 <div class="card" id="poFormCard">
-                    <h3 style="text-align: center; margin-bottom: 25px; color:white; font-size:20px;" id="poFormHeading"><i class="fa-solid fa-calendar-plus" style="color:var(--primary-red);"></i> Add Upcoming Pre-Order</h3>
+                    <h3 style="text-align: center; margin-bottom: 14px; color:white; font-size:15px;" id="poFormHeading"><i class="fa-solid fa-calendar-plus" style="color:var(--primary-red);"></i> Add Upcoming Pre-Order</h3>
                     <form id="poForm">
                         <input type="hidden" id="editPoId" value="">
                         <input type="hidden" id="existingPoImage" value="">
@@ -581,7 +658,7 @@
                                 <select id="poPlatform" onchange="togglePOPS5Fields()">
                                     <option value="PS5">PlayStation 5</option>
                                     <option value="PC">PC</option>
-                                    <option value="PS5/PC">PS5 & PC</option>
+                                    <option value="PS5/PC">PS5 &amp; PC</option>
                                 </select>
                             </div>
                         </div>
@@ -601,7 +678,7 @@
                             </div>
                         </div>
 
-                        <div class="form-row" id="poPs5PricingBlock" style="display: none; background: rgba(0,210,255,0.02); padding: 20px; border-radius: 8px; border: 1px dashed rgba(0,210,255,0.3);">
+                        <div class="form-row" id="poPs5PricingBlock" style="display: none; background: rgba(0,210,255,0.02); padding: 12px; border-radius: 7px; border: 1px dashed rgba(0,210,255,0.3);">
                             <div class="form-group" style="margin-bottom:0;">
                                 <label style="color:var(--ps5-blue);">Console 1-Month Rental (₹) <small style="color:gray;">(After Release)</small></label>
                                 <input type="number" id="poRentalPrice" placeholder="e.g. 500">
@@ -625,9 +702,9 @@
                             </div>
                         </div>
 
-                        <div class="form-group" style="background: rgba(31,106,255,0.05); padding: 15px; border-radius: 8px; border: 1px solid rgba(31,106,255,0.2);">
-                            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px; color:white; text-transform:none;">
-                                <input type="checkbox" id="poBonus" style="width:20px; height:20px; accent-color:var(--ps5-blue);"> 
+                        <div class="form-group" style="background: rgba(31,106,255,0.05); padding: 10px; border-radius: 6px; border: 1px solid rgba(31,106,255,0.2);">
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; color:white; text-transform:none; margin:0;">
+                                <input type="checkbox" id="poBonus" style="width:15px; height:15px; accent-color:var(--ps5-blue);"> 
                                 <strong>Show "Bonus Content" Badge on Card?</strong>
                             </label>
                         </div>
@@ -635,10 +712,10 @@
                         <div class="form-group">
                             <label>Game Poster Image</label>
                             <div class="drop-zone" id="poDropZone">
-                                <span id="poDropZoneText" style="font-size:13px; font-weight:600;"><i class="fa-solid fa-cloud-arrow-up" style="font-size:24px; display:block; margin-bottom:10px;"></i> Option 1: Drag & Drop Image Here (Max 600KB)</span>
+                                <span id="poDropZoneText" style="font-size:11.5px; font-weight:600;"><i class="fa-solid fa-cloud-arrow-up" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> Option 1: Drag &amp; Drop Image Here (Max 600KB)</span>
                                 <input type="file" id="poImageFile" accept="image/*">
                             </div>
-                            <div style="text-align: center; margin: 15px 0; color: var(--text-gray); font-size: 11px; font-weight:800;">--- OR ---</div>
+                            <div style="text-align: center; margin: 8px 0; color: var(--text-gray); font-size: 10px; font-weight:800;">--- OR ---</div>
                             <input type="url" id="poImageUrlFallback" placeholder="Option 2: Paste Image URL Directly (e.g., https://...)">
                         </div>
                         
@@ -648,14 +725,14 @@
                         </div>
                         
                         <button type="submit" class="btn-primary" id="poUploadBtn" style="width: 100%;"><i class="fa-solid fa-calendar-check"></i> Add Pre-Order to Database</button>
-                        <button type="button" class="btn-primary" id="poCancelEditBtn" style="display:none; width: 100%; margin-top:10px; background:#444; box-shadow:none;" onclick="cancelPOEdit()">Cancel Edit</button>
+                        <button type="button" class="btn-primary" id="poCancelEditBtn" style="display:none; width: 100%; margin-top:8px; background:#444; box-shadow:none;" onclick="cancelPOEdit()">Cancel Edit</button>
                     </form>
                 </div>
 
                 <div class="card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-bottom:20px;">
-                        <h3 style="margin: 0;"><i class="fa-solid fa-server" style="color:var(--ps5-blue); margin-right:8px;"></i> Pre-Orders Database</h3>
-                        <div class="game-search-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                        <h3 style="margin: 0;"><i class="fa-solid fa-server" style="color:var(--ps5-blue); margin-right:6px;"></i> Pre-Orders Database</h3>
+                        <div class="game-search-box" style="margin-bottom:0;">
                             <i class="fa-solid fa-magnifying-glass"></i>
                             <input type="text" id="adminPOSearch" placeholder="Search pre-orders...">
                         </div>
@@ -672,10 +749,10 @@
                 </div>
             </div>
 
-            <!-- 4. MANAGE REVIEWS SECTION -->
+            <!-- MANAGE REVIEWS SECTION -->
             <div id="reviewsSection" class="section animate-fade-up" style="display: none;">
                 <div class="card">
-                    <h3><i class="fa-solid fa-comments" style="color:var(--primary-red); margin-right:8px;"></i> Community Reviews Moderation</h3>
+                    <h3><i class="fa-solid fa-comments" style="color:var(--primary-red); margin-right:6px;"></i> Community Reviews Moderation</h3>
                     <div class="table-responsive">
                         <table>
                             <thead><tr><th>Customer</th><th>Rating</th><th>Game / Context</th><th>Review Comment</th><th>Action</th></tr></thead>
@@ -687,12 +764,12 @@
                 </div>
             </div>
 
-            <!-- 5. MANAGE OFFERS BANNER SECTION -->
+            <!-- MANAGE OFFERS BANNER SECTION -->
             <div id="offerbannerSection" class="section animate-fade-up" style="display: none;">
                 <div class="card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;">
-                        <h3 style="margin: 0;"><i class="fa-solid fa-bullhorn" style="color:var(--primary-red); margin-right:8px;"></i> Live Offer Banner Configuration</h3>
-                        <select id="obBannerSlot" onchange="loadBannerSettings()" style="padding: 12px; border-radius: 8px; border: 1px solid var(--border-dark); background: rgba(255,255,255,0.05); color: white; outline: none; font-weight: bold; width: 100%; max-width: 300px; font-family:inherit;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                        <h3 style="margin: 0;"><i class="fa-solid fa-bullhorn" style="color:var(--primary-red); margin-right:6px;"></i> Live Offer Banner Configuration</h3>
+                        <select id="obBannerSlot" onchange="loadBannerSettings()" style="padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border-dark); background: rgba(255,255,255,0.05); color: white; outline: none; font-weight: bold; width: 100%; max-width: 240px; font-family:inherit; font-size:11.5px;">
                             <option value="offerBanner1">Slide 1 (Main Offer Banner)</option>
                             <option value="offerBanner2">Slide 2 (Secondary Banner)</option>
                             <option value="offerBanner3">Slide 3 (Event Banner)</option>
@@ -701,8 +778,8 @@
 
                     <form id="offerBannerForm">
                         <div class="banner-text-box">
-                            <h4 style="color: var(--ps5-blue); margin-top: 0; margin-bottom: 10px; font-size: 14px; font-family:'Orbitron', sans-serif; text-transform:uppercase;"><i class="fa-solid fa-pen"></i> Display Text Settings</h4>
-                            <p style="font-size: 11px; color: var(--text-gray); margin-bottom: 20px; font-weight:600;">Leave fields blank if you don't want any text to appear on the banner.</p>
+                            <h4 style="color: var(--ps5-blue); margin: 0 0 5px 0; font-size: 12px; font-family:'Orbitron', sans-serif; text-transform:uppercase;"><i class="fa-solid fa-pen"></i> Display Text Settings</h4>
+                            <p style="font-size: 10.5px; color: var(--text-gray); margin: 0 0 12px 0; font-weight:600;">Leave fields blank if you don't want any text to appear on the banner.</p>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label>Tagline (Small top text)</label>
@@ -726,8 +803,8 @@
                         </div>
 
                         <div class="form-row">
-                            <div class="form-group" style="background: rgba(227,24,37,0.05); padding:15px; border-radius:8px; border:1px dashed rgba(227,24,37,0.3);">
-                                <label style="color: var(--primary-red);"><i class="fa-solid fa-clock"></i> Select Offer Expiry Date & Time (Optional)</label>
+                            <div class="form-group" style="background: rgba(227,24,37,0.05); padding:10px; border-radius:6px; border:1px dashed rgba(227,24,37,0.3);">
+                                <label style="color: var(--primary-red);"><i class="fa-solid fa-clock"></i> Select Offer Expiry Date &amp; Time (Optional)</label>
                                 <input type="datetime-local" id="obTimer" step="any" style="border-color: rgba(227,24,37,0.5); background:black;">
                             </div>
                         </div>
@@ -735,30 +812,30 @@
                         <div class="form-group">
                             <label>Hero Banner Image</label>
                             <div class="drop-zone" id="obDropZone">
-                                <span id="obDropZoneText" style="font-size:13px; font-weight:600;"><i class="fa-solid fa-image" style="font-size:24px; display:block; margin-bottom:10px;"></i> Option 1: Drag & Drop Image Here (Max 800KB)</span>
+                                <span id="obDropZoneText" style="font-size:11.5px; font-weight:600;"><i class="fa-solid fa-image" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> Option 1: Drag &amp; Drop Image Here (Max 800KB)</span>
                                 <input type="file" id="obImageFile" accept="image/*">
                             </div>
-                            <div style="text-align: center; margin: 15px 0; color: var(--text-gray); font-size: 11px; font-weight:800;">--- OR ---</div>
+                            <div style="text-align: center; margin: 8px 0; color: var(--text-gray); font-size: 10px; font-weight:800;">--- OR ---</div>
                             <input type="url" id="obImageUrlFallback" placeholder="Option 2: Paste Image URL Directly (e.g., https://...)">
                         </div>
 
-                        <div style="margin-top: 35px; margin-bottom: 25px;">
-                            <label style="color: white; font-size: 15px; font-weight:800; margin-bottom: 15px; display: block; text-transform:uppercase; letter-spacing:0.5px;">Select Games & Apply Sale Price for this Banner:</label>
+                        <div style="margin-top: 18px; margin-bottom: 14px;">
+                            <label style="color: white; font-size: 12px; font-weight:800; margin-bottom: 10px; display: block; text-transform:uppercase;">Select Games &amp; Apply Sale Price for this Banner:</label>
                             <div class="offer-games-flex">
-                                <div style="flex: 1; background: rgba(255,255,255,0.02); padding: 20px; border-radius: 10px; border: 1px solid var(--border-dark);">
-                                    <h4 style="color: var(--primary-red); margin-top: 0; margin-bottom: 15px; font-size: 14px; text-transform:uppercase; font-family:'Orbitron', sans-serif;"><i class="fa-solid fa-desktop"></i> PC Games</h4>
-                                    <div id="obPcGamesList" class="game-list-scroll" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right:5px;"></div>
+                                <div style="flex: 1; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 7px; border: 1px solid var(--border-dark);">
+                                    <h4 style="color: var(--primary-red); margin: 0 0 10px 0; font-size: 11.5px; text-transform:uppercase; font-family:'Orbitron', sans-serif;"><i class="fa-solid fa-desktop"></i> PC Games</h4>
+                                    <div id="obPcGamesList" class="game-list-scroll" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right:4px;"></div>
                                 </div>
-                                <div style="flex: 1; background: rgba(255,255,255,0.02); padding: 20px; border-radius: 10px; border: 1px solid var(--border-dark);">
-                                    <h4 style="color: var(--ps5-blue); margin-top: 0; margin-bottom: 15px; font-size: 14px; text-transform:uppercase; font-family:'Orbitron', sans-serif;"><i class="fa-brands fa-playstation"></i> PlayStation Games</h4>
-                                    <div id="obPsGamesList" class="game-list-scroll" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right:5px;"></div>
+                                <div style="flex: 1; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 7px; border: 1px solid var(--border-dark);">
+                                    <h4 style="color: var(--ps5-blue); margin: 0 0 10px 0; font-size: 11.5px; text-transform:uppercase; font-family:'Orbitron', sans-serif;"><i class="fa-brands fa-playstation"></i> PlayStation Games</h4>
+                                    <div id="obPsGamesList" class="game-list-scroll" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right:4px;"></div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="banner-action-btns">
                             <button type="submit" class="btn-update" id="updateBannerBtn">
-                                <i class="fa-solid fa-floppy-disk"></i> Save & Update Banner
+                                <i class="fa-solid fa-floppy-disk"></i> Save &amp; Update Banner
                             </button>
                             <button type="button" class="btn-remove" onclick="deleteBanner()">
                                 <i class="fa-solid fa-trash"></i> Delete / Clear Banner
@@ -768,12 +845,11 @@
                 </div>
             </div>
 
-            <!-- 6. COUPON MANAGEMENT SECTION -->
+            <!-- COUPON MANAGEMENT SECTION -->
             <div id="couponsSection" class="section animate-fade-up" style="display: none;">
-                <!-- Create Coupon Form -->
                 <div class="card">
-                    <h3 style="margin-top: 0; color: gray;"><i class="fa-solid fa-plus-circle" style="color:var(--ps5-blue); margin-right:8px;"></i> Create New Promo / Giveaway</h3>
-                    <form id="createCouponForm" style="margin-top:20px;">
+                    <h3 style="color: gray;"><i class="fa-solid fa-plus-circle" style="color:var(--ps5-blue); margin-right:6px;"></i> Create New Promo / Giveaway</h3>
+                    <form id="createCouponForm" style="margin-top:12px;">
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Coupon Code Name</label>
@@ -788,15 +864,14 @@
                                 <input type="number" id="cpnLimit" placeholder="e.g. 1 (Single use) or 100" required min="1">
                             </div>
                         </div>
-                        <button type="submit" class="btn-primary" style="width: 100%; background: var(--ps5-blue); color: black; box-shadow: 0 4px 15px rgba(0,210,255,0.3);">
+                        <button type="submit" class="btn-primary" style="width: 100%; background: var(--ps5-blue); color: black; box-shadow: 0 3px 10px rgba(0,210,255,0.3);">
                             <i class="fa-solid fa-ticket"></i> Generate Coupon Code
                         </button>
                     </form>
                 </div>
 
-                <!-- Active Coupons Table -->
                 <div class="card">
-                    <h3 style="margin-top: 0; color: gray;"><i class="fa-solid fa-ticket" style="color:var(--primary-red); margin-right:8px;"></i> Active Custom Coupons</h3>
+                    <h3 style="color: gray;"><i class="fa-solid fa-ticket" style="color:var(--primary-red); margin-right:6px;"></i> Active Custom Coupons</h3>
                     <div class="table-responsive">
                         <table>
                             <thead><tr><th>Coupon Code</th><th>Discount</th><th>Usage Limit</th><th>Used Count</th><th>Status</th><th>Action</th></tr></thead>
@@ -807,9 +882,8 @@
                     </div>
                 </div>
 
-                <!-- Coupon Usage History Table -->
                 <div class="card">
-                    <h3 style="margin-top: 0; color: gray;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--text-gray); margin-right:8px;"></i> Coupon Usage History</h3>
+                    <h3 style="color: gray;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--text-gray); margin-right:6px;"></i> Coupon Usage History</h3>
                     <div class="table-responsive">
                         <table>
                             <thead><tr><th>Date</th><th>Customer</th><th>Coupon Used</th><th>Order Details</th><th>Discount Given</th></tr></thead>
@@ -862,6 +936,27 @@
         
         let adminDataLoaded = false;
 
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function isSundayOfferBooking(order) {
+            if (!order) return false;
+            if (order.source === 'sunday_vote') return true;
+            if (Array.isArray(order.items)) {
+                return order.items.some(i => {
+                    const t = (i.title || '').toLowerCase();
+                    return t.includes('sunday') || t.includes('vote');
+                });
+            }
+            return false;
+        }
+
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 const userEmail = user.email ? user.email.trim().toLowerCase() : "";
@@ -881,7 +976,7 @@
                 } else {
                     document.getElementById('adminWrapper').style.display = 'none';
                     document.getElementById('loginOverlay').style.display = 'flex';
-                    document.getElementById('loginErrorMsg').innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Access Denied!<br><span style="font-size:12px; color:gray; font-weight:normal; letter-spacing:0;">Only authorized GameFlex personnel can access this portal.</span>`;
+                    document.getElementById('loginErrorMsg').innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Access Denied!<br><span style="font-size:11px; color:gray; font-weight:normal;">Only authorized GameFlex personnel can access this portal.</span>`;
                     document.getElementById('loginErrorMsg').style.display = 'block';
                     await signOut(auth);
                 }
@@ -894,21 +989,20 @@
         document.getElementById('adminLoginBtn').addEventListener('click', () => {
             document.getElementById('loginErrorMsg').style.display = 'none';
             signInWithPopup(auth, provider).catch(error => {
-                document.getElementById('loginErrorMsg').innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Login Failed: <br><span style="font-size:12px; color:gray; font-weight:normal; letter-spacing:0;">${error.message}</span>`;
+                document.getElementById('loginErrorMsg').innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Login Failed: <br><span style="font-size:11px; color:gray; font-weight:normal;">${error.message}</span>`;
                 document.getElementById('loginErrorMsg').style.display = 'block';
             });
         });
 
         let allOrders = [], allGames = [], allPreOrders = [];
+        let allVoteDocs = [];
         window.allUsers = []; 
         window.currentFeaturedGames = []; 
         let bannerUnsubscribe = null;
-        let financeLogsArray = [];
         let customersArray = []; 
         
         const today = new Date();
         document.getElementById('monthPicker').value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
-        document.getElementById('finDate').valueAsDate = new Date();
         document.getElementById('custStartDate').valueAsDate = new Date();
 
         window.switchTab = function(tabId, element) {
@@ -918,7 +1012,7 @@
             element.classList.add('active');
             const titles = { 
                 'dashboard': 'Dashboard & Report', 
-                'finance': 'Manage Finance', 
+                'voting': 'Voting Board & Requests',
                 'customers': 'Customer Access Tracker', 
                 'orders': 'Live Orders & LootDrop', 
                 'manage': 'Manage Games Database',
@@ -942,8 +1036,8 @@
                 margin:        0.5,
                 filename:      `GameFlex_Report_${document.getElementById('monthPicker').value}.pdf`,
                 image:         { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+                html2canvas:   { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF:         { unit: 'in', format: 'letter', orientation: 'portrait' }
             };
 
             html2pdf().set(opt).from(element).save().then(() => {
@@ -955,49 +1049,18 @@
 
         window.togglePS5Fields = function() {
             const platform = document.getElementById('gPlatform').value;
-            if (platform === 'PS5' || platform === 'PS4' || platform === 'PS4/PS5') {
-                document.getElementById('ps5PricingBlock').style.display = 'flex';
-            } else {
-                document.getElementById('ps5PricingBlock').style.display = 'none';
-            }
+            document.getElementById('ps5PricingBlock').style.display = (platform === 'PS5' || platform === 'PS4' || platform === 'PS4/PS5') ? 'flex' : 'none';
         };
 
         window.togglePOPS5Fields = function() {
             const platform = document.getElementById('poPlatform').value;
-            if (platform === 'PS5' || platform === 'PS5/PC') {
-                document.getElementById('poPs5PricingBlock').style.display = 'flex';
-            } else {
-                document.getElementById('poPs5PricingBlock').style.display = 'none';
-            }
+            document.getElementById('poPs5PricingBlock').style.display = (platform === 'PS5' || platform === 'PS5/PC') ? 'flex' : 'none';
         };
 
         window.calculateDiscount = function() {
             const orig = parseFloat(document.getElementById('gOriginalPrice').value) || 0;
             const sell = parseFloat(document.getElementById('gSellingPrice').value) || 0;
             document.getElementById('gDiscount').value = (orig > 0 && sell < orig) ? Math.round(((orig - sell) / orig) * 100) + "% OFF" : "0%";
-        };
-
-        window.calculateNetProfit = function() {
-            const income = parseFloat(document.getElementById('finIncome').value) || 0;
-            const adSpend = parseFloat(document.getElementById('finAdSpend').value) || 0;
-            const extraExpense = parseFloat(document.getElementById('finOtherExpense').value) || 0;
-            
-            const totalExpense = adSpend + extraExpense;
-            const netProfit = income - totalExpense;
-            
-            const netInput = document.getElementById('finNetProfit');
-            
-            if (netProfit < 0) {
-                netInput.value = "LOSS: -₹" + Math.abs(netProfit);
-                netInput.style.color = "#ff3333";
-                netInput.style.backgroundColor = "rgba(227,24,37,0.05)";
-                netInput.style.borderColor = "rgba(227,24,37,0.3)";
-            } else {
-                netInput.value = "PROFIT: +₹" + netProfit;
-                netInput.style.color = "#00e676";
-                netInput.style.backgroundColor = "rgba(0,230,118,0.05)";
-                netInput.style.borderColor = "rgba(0,230,118,0.3)";
-            }
         };
 
         window.toggleRentalDate = function() {
@@ -1012,7 +1075,416 @@
             }
         };
 
-        // 🚀 LIVE LOOTDROP DROPDOWN LOGIC 🚀
+        // ==========================================
+        // VOTING BOARD & SUNDAY PAYMENT APPROVALS
+        // ==========================================
+        function updateVotingSidebarBadge() {
+            const pendingGameReqs = allVoteDocs.filter(d => d.status !== 'approved').length;
+            const pendingSundayPays = allOrders.filter(o => isSundayOfferBooking(o) && o.status === "Pending Verification").length;
+            const totalPending = pendingGameReqs + pendingSundayPays;
+            const badge = document.getElementById('votingPendingBadge');
+            if (badge) {
+                if (totalPending > 0) {
+                    badge.innerText = totalPending;
+                    badge.style.display = 'inline-block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        function renderSundayVotePayments() {
+            const tbody = document.getElementById('sundayVotePaymentsTable');
+            if (!tbody) return;
+
+            const sundayOrders = allOrders.filter(o => isSundayOfferBooking(o));
+            tbody.innerHTML = '';
+
+            if (sundayOrders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:gray;">No Sunday Offer payments received yet.</td></tr>';
+                return;
+            }
+
+            sundayOrders.forEach(order => {
+                const itemsStr = order.items ? order.items.map(i => escapeHtml(i.title)).join(', ') : 'Sunday Special Offer';
+                const dateStr = order.dateObj ? `${order.dateObj.toLocaleDateString()} ${order.dateObj.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}` : 'Just now';
+
+                let statusHtml = '';
+                let actionHtml = '';
+
+                if (order.status === "Pending Verification") {
+                    statusHtml = `<span class="status-badge status-pending"><i class="fa-regular fa-clock"></i> Pending</span>`;
+                    actionHtml = `
+                        <button class="btn-approve" onclick="approveSundayPayment('${order.id}', '${order.userId || ''}', ${Number(order.totalAmount || 0)})">
+                            <i class="fa-solid fa-check"></i> Approve
+                        </button>
+                        <button class="btn-delete" style="margin-left:4px;" onclick="rejectSundayPayment('${order.id}')">
+                            <i class="fa-solid fa-xmark"></i> Reject
+                        </button>
+                    `;
+                } else if (order.status === "Cancelled" || order.status === "Rejected") {
+                    statusHtml = `<span class="status-badge status-cancelled"><i class="fa-solid fa-ban"></i> Cancelled</span>`;
+                    actionHtml = `<button class="btn-delete" onclick="deleteSundayBooking('${order.id}')" title="Delete Record"><i class="fa-solid fa-trash"></i></button>`;
+                } else {
+                    statusHtml = `<span class="status-badge status-completed"><i class="fa-solid fa-check-double"></i> Approved</span>`;
+                    actionHtml = `<span style="color:#00e676; font-size:10.5px; font-weight:700;">Saved in History &amp; Dashboard</span>`;
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td style="font-size:10.5px; white-space:nowrap;">${dateStr}</td>
+                        <td><strong>${escapeHtml(order.userName || 'Guest')}</strong><br><small style="color:gray;">${escapeHtml(order.userEmail || '')}</small></td>
+                        <td style="font-size:11px; color:#ddd; max-width:200px;">${itemsStr}</td>
+                        <td style="color:#00e676; font-weight:800;">₹${Number(order.totalAmount || 0).toLocaleString('en-IN')}</td>
+                        <td>${statusHtml}</td>
+                        <td style="white-space:nowrap;">${actionHtml}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        window.approveSundayPayment = async function(bookingId, userId, totalAmount) {
+            if (!confirm(`Confirm payment of ₹${totalAmount} received?\n\nApprove hote hi ye user ke Order History mein save hoga, tokens milenge aur Dashboard revenue mein count ho jayega.`)) return;
+            try {
+                await window.updateDoc(window.doc(window.db, "bookings", bookingId), { status: "Completed" });
+                const earnedTokens = Math.floor(totalAmount / 100) * 10;
+                if (earnedTokens > 0 && userId) {
+                    await window.setDoc(window.doc(window.db, "users", userId), { tokens: window.increment(earnedTokens) }, { merge: true });
+                }
+                alert(`✅ Payment Approved! User ke history aur Dashboard dono mein save ho gaya (+${earnedTokens} tokens credited).`);
+            } catch (error) {
+                console.error(error);
+                alert("❌ Failed to approve Sunday payment.");
+            }
+        };
+
+        window.rejectSundayPayment = async function(bookingId) {
+            if (!confirm("Reject / Cancel this Sunday Offer payment? Ye Dashboard revenue mein count nahi hoga.")) return;
+            try {
+                await window.updateDoc(window.doc(window.db, "bookings", bookingId), { status: "Cancelled" });
+            } catch (error) {
+                alert("❌ Failed to reject payment.");
+            }
+        };
+
+        window.deleteSundayBooking = async function(bookingId) {
+            if (!confirm("Permanently delete this cancelled record?")) return;
+            try {
+                await window.deleteDoc(window.doc(window.db, "bookings", bookingId));
+            } catch (error) {
+                alert("❌ Failed to delete record.");
+            }
+        };
+
+        function renderVotingAdmin() {
+            const pendingList = allVoteDocs
+                .filter(d => d.status !== 'approved')
+                .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+
+            const liveList = allVoteDocs
+                .filter(d => d.status === 'approved')
+                .sort((a, b) => (b.votes || 0) - (a.votes || 0));
+
+            updateVotingSidebarBadge();
+
+            const totalVotes = liveList.reduce((acc, g) => acc + (Number(g.votes) || 0), 0);
+            document.getElementById('voteStatPending').innerText = pendingList.length;
+            document.getElementById('voteStatLive').innerText = `${liveList.length} / 5`;
+            document.getElementById('voteStatTotal').innerText = totalVotes;
+
+            if (liveList.length > 0) {
+                document.getElementById('voteStatLeader').innerText = liveList[0].title;
+                document.getElementById('voteStatLeaderVotes').innerText = `${liveList[0].votes || 0} Votes 🔥`;
+            } else {
+                document.getElementById('voteStatLeader').innerText = 'None';
+                document.getElementById('voteStatLeaderVotes').innerText = '0 Votes';
+            }
+
+            const pendTbody = document.getElementById('pendingVotesTable');
+            pendTbody.innerHTML = '';
+            if (pendingList.length === 0) {
+                pendTbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:gray;">No pending user game requests right now.</td></tr>';
+            } else {
+                pendingList.forEach(item => {
+                    const timeStr = item.createdAt && typeof item.createdAt.toDate === 'function'
+                        ? item.createdAt.toDate().toLocaleString()
+                        : 'Just now';
+                    pendTbody.innerHTML += `
+                        <tr>
+                            <td>
+                                <strong style="color:white; font-size:12.5px;">${escapeHtml(item.title)}</strong>
+                                <span style="background:rgba(0,210,255,0.12); color:var(--ps5-blue); padding:1px 5px; border-radius:4px; font-size:9px; font-weight:800; margin-left:4px;">PS5/PS4</span><br>
+                                <small style="color:var(--text-gray);">By: ${escapeHtml(item.requestedBy || 'User')}</small><br>
+                                <small style="color:#666; font-size:9.5px;">${timeStr}</small>
+                            </td>
+                            <td>
+                                <input type="url" id="pend_img_${item.id}" class="v-input-sm" style="width:100%;" placeholder="Paste Cover Image URL..." value="${escapeHtml(item.image || '')}">
+                            </td>
+                            <td>
+                                <input type="text" id="pend_desc_${item.id}" class="v-input-sm" style="width:100%;" placeholder="Short tagline..." value="${escapeHtml(item.desc || '')}">
+                            </td>
+                            <td style="white-space:nowrap;">
+                                <button class="btn-approve" onclick="approveVoteRequest('${item.id}')"><i class="fa-solid fa-check"></i> Approve</button>
+                                <button class="btn-delete" style="margin-left:4px;" onclick="deleteVoteItem('${item.id}')"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            const liveTbody = document.getElementById('liveVotesTable');
+            liveTbody.innerHTML = '';
+            if (liveList.length === 0) {
+                liveTbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:gray;">No live games on voting board yet. Approve a request above or add directly below.</td></tr>';
+            } else {
+                liveList.forEach((item, idx) => {
+                    const isTop = idx === 0;
+                    const rankBadge = isTop
+                        ? `<span style="color:#ffb703; font-family:'Orbitron',sans-serif; font-weight:900; font-size:11.5px;"><i class="fa-solid fa-crown"></i> #1</span>`
+                        : `<span style="color:var(--text-gray); font-family:'Orbitron',sans-serif; font-weight:800; font-size:10.5px;">#${idx + 1}</span>`;
+                    const thumbSrc = item.image || 'logo.png';
+                    const currVotes = Number(item.votes || 0);
+                    const offerPrice = Number(item.offerPrice || 0);
+                    const origPrice = Number(item.originalPrice || 0);
+                    const priceNote = offerPrice > 0
+                        ? `<div style="font-size:9.5px; color:#00e676; font-weight:700; margin-top:2px;"><i class="fa-solid fa-circle-check"></i> ₹${offerPrice} Active</div>`
+                        : `<div style="font-size:9.5px; color:var(--text-gray); margin-top:2px;">Hidden (Set ₹)</div>`;
+
+                    liveTbody.innerHTML += `
+                        <tr class="${isTop ? 'winner-row' : ''}">
+                            <td>
+                                <div style="display:flex; align-items:center; gap:7px;">
+                                    ${rankBadge}
+                                    <img src="${escapeHtml(thumbSrc)}" onerror="this.src='logo.png'" style="width:38px; height:28px; border-radius:4px; object-fit:cover; border:1px solid var(--border-dark);">
+                                    <div>
+                                        <strong style="color:white; font-size:11.5px;">${escapeHtml(item.title)}</strong><br>
+                                        <span style="font-size:9px; color:var(--ps5-blue); font-weight:700;">PS5 / PS4</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="display:flex; flex-direction:column; gap:4px; max-width:200px;">
+                                    <input type="url" id="live_img_${item.id}" class="v-input-sm" placeholder="Photo URL..." value="${escapeHtml(item.image || '')}">
+                                    <div style="display:flex; gap:4px;">
+                                        <input type="text" id="live_desc_${item.id}" class="v-input-sm" style="flex:1; min-width:0;" placeholder="Tagline..." value="${escapeHtml(item.desc || '')}">
+                                        <button class="btn-edit" style="margin:0; padding:3px 7px;" onclick="saveVoteDetails('${item.id}')" title="Save Photo & Tagline"><i class="fa-solid fa-floppy-disk"></i></button>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="vote-ctrl-wrap">
+                                    <div style="font-family:'Orbitron',sans-serif; font-size:13px; font-weight:900; color:white;">
+                                        <i class="fa-solid fa-fire" style="color:var(--primary-red); font-size:11px;"></i> ${currVotes}
+                                    </div>
+                                    <div class="vote-quick-btns">
+                                        <button class="v-mini-btn minus" onclick="adjustVoteCount('${item.id}', -10)">-10</button>
+                                        <button class="v-mini-btn minus" onclick="adjustVoteCount('${item.id}', -1)">-1</button>
+                                        <button class="v-mini-btn plus" onclick="adjustVoteCount('${item.id}', 1)">+1</button>
+                                        <button class="v-mini-btn plus" onclick="adjustVoteCount('${item.id}', 10)">+10</button>
+                                    </div>
+                                    <div style="display:flex; gap:4px;">
+                                        <input type="number" id="exact_vote_${item.id}" class="v-input-sm" style="width:60px;" min="0" value="${currVotes}">
+                                        <button class="btn-edit" style="margin:0; padding:3px 7px;" onclick="setExactVotes('${item.id}')">Set</button>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="display:flex; flex-direction:column; gap:4px; max-width:134px;">
+                                    <div style="display:flex; gap:4px;">
+                                        <input type="number" id="sunday_price_${item.id}" class="v-input-sm" style="width:64px;" min="0" placeholder="Offer" value="${offerPrice > 0 ? offerPrice : ''}">
+                                        <input type="number" id="sunday_mrp_${item.id}" class="v-input-sm" style="width:64px;" min="0" placeholder="MRP" value="${origPrice > 0 ? origPrice : ''}">
+                                    </div>
+                                    <button class="btn-approve" style="padding:4px 8px; width:100%;" onclick="saveSundayOfferPrice('${item.id}')">
+                                        <i class="fa-solid fa-tag"></i> Save ₹
+                                    </button>
+                                    ${priceNote}
+                                </div>
+                            </td>
+                            <td>
+                                <button class="btn-delete" onclick="deleteVoteItem('${item.id}')" title="Delete Game"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+
+        function populateVoteQuickPick() {
+            const sel = document.getElementById('voteQuickPick');
+            if (!sel) return;
+            sel.innerHTML = '<option value="">-- Select a PlayStation Game --</option>';
+            allGames
+                .filter(g => g.platform !== 'PC')
+                .forEach(g => {
+                    const opt = document.createElement('option');
+                    opt.value = g.id;
+                    opt.textContent = `${g.title} (${g.platform})`;
+                    sel.appendChild(opt);
+                });
+        }
+
+        window.autoFillVoteFromDB = function(gameId) {
+            if (!gameId) return;
+            const g = allGames.find(x => x.id === gameId);
+            if (!g) return;
+            document.getElementById('dvTitle').value = g.title || '';
+            document.getElementById('dvImage').value = g.image || '';
+            document.getElementById('dvDesc').value = (g.description || '').substring(0, 70);
+        };
+
+        window.approveVoteRequest = async function(docId) {
+            const liveCount = allVoteDocs.filter(d => d.status === 'approved').length;
+            if (liveCount >= 5) {
+                alert("❌ Maximum 5 games can be live on the voting board at once! Delete an existing live game first.");
+                return;
+            }
+            const imgUrl = document.getElementById('pend_img_' + docId).value.trim();
+            const desc = document.getElementById('pend_desc_' + docId).value.trim();
+
+            if (!imgUrl) {
+                if (!confirm("You haven't added a Photo URL. Approve without photo?")) return;
+            }
+
+            try {
+                await window.updateDoc(window.doc(window.db, "game_requests", docId), {
+                    status: "approved",
+                    image: imgUrl,
+                    desc: desc,
+                    platform: "PS5 / PS4"
+                });
+                alert("✅ Game Approved! It is now LIVE on vote.html.");
+            } catch (err) {
+                console.error(err);
+                alert("❌ Failed to approve game.");
+            }
+        };
+
+        window.saveVoteDetails = async function(docId) {
+            const imgUrl = document.getElementById('live_img_' + docId).value.trim();
+            const desc = document.getElementById('live_desc_' + docId).value.trim();
+            try {
+                await window.updateDoc(window.doc(window.db, "game_requests", docId), {
+                    image: imgUrl,
+                    desc: desc
+                });
+                alert("✅ Photo & tagline updated on vote.html!");
+            } catch (err) {
+                alert("❌ Failed to update details.");
+            }
+        };
+
+        window.adjustVoteCount = async function(docId, delta) {
+            const item = allVoteDocs.find(d => d.id === docId);
+            if (!item) return;
+            const current = Number(item.votes || 0);
+            const nextVotes = Math.max(0, current + delta);
+            try {
+                await window.updateDoc(window.doc(window.db, "game_requests", docId), { votes: nextVotes });
+            } catch (err) {
+                alert("❌ Failed to update votes.");
+            }
+        };
+
+        window.setExactVotes = async function(docId) {
+            const val = parseInt(document.getElementById('exact_vote_' + docId).value, 10);
+            if (isNaN(val) || val < 0) {
+                alert("Please enter a valid number (0 or more).");
+                return;
+            }
+            try {
+                await window.updateDoc(window.doc(window.db, "game_requests", docId), { votes: val });
+            } catch (err) {
+                alert("❌ Failed to set vote count.");
+            }
+        };
+
+        window.saveSundayOfferPrice = async function(docId) {
+            const offerPrice = Number(document.getElementById('sunday_price_' + docId).value) || 0;
+            const originalPrice = Number(document.getElementById('sunday_mrp_' + docId).value) || 0;
+            try {
+                await window.updateDoc(window.doc(window.db, "game_requests", docId), {
+                    offerPrice: offerPrice,
+                    originalPrice: originalPrice
+                });
+                if (offerPrice > 0) {
+                    alert(`✅ Sunday Offer Price set to ₹${offerPrice}! Buy Now + QR will show on Sunday.`);
+                } else {
+                    alert("✅ Offer price cleared. Buy Now button will stay hidden.");
+                }
+            } catch (err) {
+                alert("❌ Failed to save Sunday offer price.");
+            }
+        };
+
+        window.deleteVoteItem = async function(docId) {
+            if (!confirm("Delete this game from the Voting Board permanently?")) return;
+            try {
+                await window.deleteDoc(window.doc(window.db, "game_requests", docId));
+            } catch (err) {
+                alert("❌ Failed to delete.");
+            }
+        };
+
+        window.resetVotingBoard = async function() {
+            if (allVoteDocs.length === 0) {
+                alert("Voting board is already empty.");
+                return;
+            }
+            if (!confirm(`⚠️ Reset Weekly Board?\n\nThis will delete all ${allVoteDocs.length} games (Live & Pending) so you can start fresh for Monday!`)) return;
+            try {
+                for (const item of allVoteDocs) {
+                    await window.deleteDoc(window.doc(window.db, "game_requests", item.id));
+                }
+                alert("✅ Weekly Voting Board cleared! Ready for the new week.");
+            } catch (err) {
+                console.error(err);
+                alert("❌ Error resetting board.");
+            }
+        };
+
+        document.getElementById('adminDirectVoteForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const liveCount = allVoteDocs.filter(d => d.status === 'approved').length;
+            if (liveCount >= 5) {
+                alert("❌ Maximum 5 games are already live! Remove one before adding another.");
+                return;
+            }
+            const btn = document.getElementById('dvSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Publishing...';
+
+            const title = document.getElementById('dvTitle').value.trim();
+            const image = document.getElementById('dvImage').value.trim();
+            const desc = document.getElementById('dvDesc').value.trim();
+            const votes = Math.max(0, parseInt(document.getElementById('dvVotes').value, 10) || 0);
+
+            try {
+                await window.addDoc(window.collection(window.db, "game_requests"), {
+                    title,
+                    platform: "PS5 / PS4",
+                    image,
+                    desc,
+                    votes,
+                    voters: [],
+                    offerPrice: 0,
+                    originalPrice: 0,
+                    status: "approved",
+                    requestedBy: "Admin",
+                    requestedByEmail: "",
+                    createdAt: window.serverTimestamp()
+                });
+                alert(`✅ "${title}" is now LIVE on vote.html!`);
+                document.getElementById('adminDirectVoteForm').reset();
+            } catch (err) {
+                console.error(err);
+                alert("❌ Failed to publish game.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-bolt"></i> Publish Directly to Voting Board';
+            }
+        });
+
+        // LIVE LOOTDROP DROPDOWN LOGIC
         window.filterLootGames = function(queryStr, platform, dropId, selId, searchId) {
             const dropBox = document.getElementById(dropId);
             dropBox.innerHTML = '';
@@ -1029,7 +1501,7 @@
             );
 
             if(filtered.length === 0) {
-                dropBox.innerHTML = '<div style="padding:10px; color:gray; font-size:12px; text-align:center;">No games found</div>';
+                dropBox.innerHTML = '<div style="padding:8px; color:gray; font-size:11px; text-align:center;">No games found</div>';
                 dropBox.style.display = 'block';
                 return;
             }
@@ -1050,9 +1522,9 @@
                 };
 
                 const div = document.createElement('div');
-                div.style.cssText = 'padding:10px; border-bottom:1px solid var(--border-dark); cursor:pointer; display:flex; align-items:center; gap:10px; font-size:12px; transition:0.3s;';
-                div.innerHTML = `<img src="${g.image}" style="width:30px; height:30px; object-fit:cover; border-radius:4px;"> 
-                                 <span style="color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:140px;">${g.title}</span> 
+                div.style.cssText = 'padding:7px 9px; border-bottom:1px solid var(--border-dark); cursor:pointer; display:flex; align-items:center; gap:8px; font-size:11px; transition:0.2s;';
+                div.innerHTML = `<img src="${g.image}" style="width:24px; height:24px; object-fit:cover; border-radius:4px;"> 
+                                 <span style="color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:130px;">${g.title}</span> 
                                  <span style="color:#00e676; margin-left:auto; font-weight:bold;">₹${price}</span>`;
                 
                 div.onclick = function() {
@@ -1237,21 +1709,21 @@
 
                     if (isExpiringSoon) {
                         badgeClass = 'status-pending urgent-pending';
-                        actionBadge = `<br><span class="status-badge urgent-pending" style="margin-top:5px; box-shadow: 0 0 10px rgba(227,24,37,0.5);">🚨 PENDING REMOVAL</span>`;
+                        actionBadge = `<br><span class="status-badge urgent-pending" style="margin-top:3px;">🚨 PENDING REMOVAL</span>`;
                         rowStyle = `background: rgba(227, 24, 37, 0.05);`; 
                     }
                 }
 
                 tbody.innerHTML += `<tr style="${rowStyle}">
-                    <td><strong>${cust.name}</strong><br><a href="https://wa.me/91${cust.contact}" target="_blank" style="color:var(--finance-green); text-decoration:none; font-size:11px;"><i class="fa-brands fa-whatsapp"></i> ${cust.contact}</a></td>
-                    <td><span style="background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:4px; font-size:10px; font-weight:bold;">${cust.platform}</span></td>
-                    <td style="max-width:200px; color:#ccc; font-size:11px;">${cust.games}</td>
-                    <td style="font-size:11px; line-height: 1.5;">
-                        <span class="status-badge ${badgeClass}" style="margin-bottom:5px;">${cust.accessType}</span>
+                    <td><strong>${cust.name}</strong><br><a href="https://wa.me/91${cust.contact}" target="_blank" style="color:var(--finance-green); text-decoration:none; font-size:10.5px;"><i class="fa-brands fa-whatsapp"></i> ${cust.contact}</a></td>
+                    <td><span style="background:rgba(255,255,255,0.1); padding:2px 6px; border-radius:4px; font-size:9.5px; font-weight:bold;">${cust.platform}</span></td>
+                    <td style="max-width:180px; color:#ccc; font-size:10.5px;">${cust.games}</td>
+                    <td style="font-size:10.5px; line-height: 1.4;">
+                        <span class="status-badge ${badgeClass}" style="margin-bottom:3px;">${cust.accessType}</span>
                         ${actionBadge}<br>
                         ${accessDetails}
                     </td>
-                    <td>
+                    <td style="white-space:nowrap;">
                         <button class="btn-edit" onclick="editCustomer('${cust.id}')"><i class="fa-solid fa-pen"></i></button>
                         <button class="btn-delete" onclick="deleteCustomer('${cust.id}')"><i class="fa-solid fa-trash"></i></button>
                     </td>
@@ -1261,11 +1733,19 @@
 
         const fileInput = document.getElementById('gImageFile');
         fileInput.addEventListener('change', () => {
-            if(fileInput.files.length > 0) document.getElementById('dropZoneText').innerHTML = `<span style="color:#00e676;"><i class="fa-solid fa-check-circle" style="font-size:24px; display:block; margin-bottom:10px;"></i> File Ready (${(fileInput.files[0].size/1024).toFixed(0)} KB)</span>`;
+            if(fileInput.files.length > 0) document.getElementById('dropZoneText').innerHTML = `<span style="color:#00e676;"><i class="fa-solid fa-check-circle" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> File Ready (${(fileInput.files[0].size/1024).toFixed(0)} KB)</span>`;
         });
 
         function initializeAdminPanelData() {
             
+            onSnapshot(collection(db, "game_requests"), (snapshot) => {
+                allVoteDocs = [];
+                snapshot.forEach(docSnap => {
+                    allVoteDocs.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                renderVotingAdmin();
+            });
+
             onSnapshot(query(collection(db, "customer_access"), orderBy("createdAt", "desc")), (snapshot) => {
                 customersArray = [];
                 snapshot.forEach(docSnap => {
@@ -1287,7 +1767,6 @@
                 renderCustomerTable(customersArray);
             });
 
-            // 🚀 FIXED: LIVE VISITORS TRACKING FROM 'live_visitors' COLLECTION 🚀
             onSnapshot(collection(db, "live_visitors"), (snapshot) => {
                 let liveCount = 0;
                 const fiveMinsAgo = new Date(Date.now() - 5 * 60 * 1000); 
@@ -1297,10 +1776,9 @@
                         if (data.timestamp.toDate() > fiveMinsAgo) liveCount++;
                     }
                 });
-                document.getElementById('statLiveUsers').innerHTML = `${liveCount} <span style="font-size: 12px; color: gray; font-weight:700; font-family:'Montserrat', sans-serif;">Online Now</span>`;
+                document.getElementById('statLiveUsers').innerHTML = `${liveCount} <span style="font-size: 10.5px; color: gray; font-weight:700; font-family:'Montserrat', sans-serif;">Online Now</span>`;
             });
 
-            // Total registered users from 'users' collection
             onSnapshot(collection(db, "users"), (snapshot) => {
                 window.allUsers = []; 
                 snapshot.forEach(doc => {
@@ -1314,13 +1792,15 @@
                 allOrders = [];
                 snapshot.forEach(doc => {
                     const data = doc.data(); 
-                    if(data.createdAt) allOrders.push({ id: doc.id, ...data, dateObj: data.createdAt.toDate() });
+                    const dateObj = data.createdAt && typeof data.createdAt.toDate === 'function' ? data.createdAt.toDate() : new Date();
+                    allOrders.push({ id: doc.id, ...data, dateObj });
                 });
                 renderAllOrdersTable(); 
+                renderSundayVotePayments();
+                updateVotingSidebarBadge();
                 filterDashboardData();
             });
 
-            // 🚀 STEP 1: LOOTDROP PAYMENT APPROVALS FETCH 🚀
             onSnapshot(query(collection(db, "gacha_requests"), where("status", "==", "pending")), (snapshot) => {
                 const tbody = document.getElementById('gachaPaymentTable');
                 if(!tbody) return;
@@ -1334,19 +1814,18 @@
                     const timeStr = req.createdAt ? req.createdAt.toDate().toLocaleTimeString() : 'Just now';
                     tbody.innerHTML += `
                     <tr>
-                        <td style="font-size:11px;">${timeStr}</td>
+                        <td style="font-size:10.5px;">${timeStr}</td>
                         <td><strong>${req.userName}</strong><br><small style="color:gray;">${req.userEmail}</small></td>
                         <td style="color:var(--primary-red); font-weight:bold;">₹${req.amountPaid}</td>
                         <td><span class="status-badge status-pending">Checking Payment</span></td>
-                        <td>
+                        <td style="white-space:nowrap;">
                             <button class="btn-approve" onclick="approveGachaPayment('${docSnap.id}')"><i class="fa-solid fa-check"></i> Approve</button>
-                            <button class="btn-delete" style="margin-left:5px;" onclick="cancelGachaPayment('${docSnap.id}')"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                            <button class="btn-delete" style="margin-left:4px;" onclick="cancelGachaPayment('${docSnap.id}')"><i class="fa-solid fa-xmark"></i> Cancel</button>
                         </td>
                     </tr>`;
                 });
             });
 
-            // 🚀 STEP 2: LOOTDROP GAME ASSIGNMENTS FETCH (status: approved) 🚀
             onSnapshot(query(collection(db, "gacha_requests"), where("status", "==", "approved")), (snapshot) => {
                 const tbody = document.getElementById('lootRequestsTable');
                 if(!tbody) return;
@@ -1365,76 +1844,23 @@
 
                     tbody.innerHTML += `
                     <tr>
-                        <td style="font-size:11px;">${timeStr}</td>
+                        <td style="font-size:10.5px;">${timeStr}</td>
                         <td><strong>${req.userName}</strong><br><small style="color:gray;">${req.userEmail}</small></td>
-                        <td><span style="background:rgba(255,255,255,0.1); padding:4px 8px; border-radius:4px; font-size:11px; font-weight:bold; color: ${req.platform==='PC' ? 'var(--primary-red)' : 'var(--ps5-blue)'}">${req.platform} (₹${req.amountPaid})</span></td>
-                        <td style="position:relative; width: 300px;">
+                        <td><span style="background:rgba(255,255,255,0.1); padding:3px 6px; border-radius:4px; font-size:10px; font-weight:bold; color: ${req.platform==='PC' ? 'var(--primary-red)' : 'var(--ps5-blue)'}">${req.platform} (₹${req.amountPaid})</span></td>
+                        <td style="position:relative; width: 230px;">
                             <div style="position:relative;">
-                                <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:gray; font-size:12px;"></i>
-                                <input type="text" id="${searchId}" placeholder="Search games..." onfocus="filterLootGames(this.value, '${req.platform}', '${dropId}', '${selId}', '${searchId}')" oninput="filterLootGames(this.value, '${req.platform}', '${dropId}', '${selId}', '${searchId}')" style="width:100%; padding:10px 10px 10px 35px; border-radius:6px; background:rgba(0,0,0,0.5); color:white; border:1px solid var(--border-dark); outline:none;">
+                                <i class="fa-solid fa-magnifying-glass" style="position:absolute; left:9px; top:50%; transform:translateY(-50%); color:gray; font-size:10.5px;"></i>
+                                <input type="text" id="${searchId}" placeholder="Search games..." onfocus="filterLootGames(this.value, '${req.platform}', '${dropId}', '${selId}', '${searchId}')" oninput="filterLootGames(this.value, '${req.platform}', '${dropId}', '${selId}', '${searchId}')" style="width:100%; padding:6px 8px 6px 28px; border-radius:5px; background:rgba(0,0,0,0.5); color:white; border:1px solid var(--border-dark); outline:none; font-size:11px;">
                             </div>
-                            <div id="${dropId}" style="position:absolute; top:100%; left:0; width:100%; max-height:200px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border-dark); z-index:100; display:none; box-shadow: 0 10px 30px rgba(0,0,0,0.8);"></div>
+                            <div id="${dropId}" style="position:absolute; top:100%; left:0; width:100%; max-height:170px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border-dark); z-index:100; display:none; box-shadow: 0 8px 25px rgba(0,0,0,0.8);"></div>
                             <input type="hidden" id="${selId}" value="">
                         </td>
                         <td>
-                            <button class="btn-approve" onclick="sendLootGame('${docSnap.id}', '${selId}')" style="background:#FFD700; color:black; font-weight:900; box-shadow: 0 0 15px rgba(255,215,0,0.4);"><i class="fa-solid fa-paper-plane"></i> Send Game</button>
+                            <button class="btn-approve" onclick="sendLootGame('${docSnap.id}', '${selId}')" style="background:#FFD700; color:black; font-weight:900;"><i class="fa-solid fa-paper-plane"></i> Send</button>
                         </td>
                     </tr>
                     `;
                 });
-            });
-
-            onSnapshot(query(collection(db, "finance_logs"), orderBy("createdAt", "desc")), (snapshot) => {
-                const tbody = document.getElementById('financeTableBody');
-                tbody.innerHTML = '';
-                financeLogsArray = [];
-                let totalBalance = 0;
-
-                if(snapshot.empty) {
-                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: gray;">No finance logs found. Add one above.</td></tr>';
-                    document.getElementById('finTotalBalance').innerText = '₹0';
-                    return;
-                }
-                
-                snapshot.forEach(docSnap => {
-                    const log = docSnap.data();
-                    const logId = docSnap.id;
-                    financeLogsArray.push({ id: logId, ...log });
-
-                    let income = log.income || 0;
-                    let adSpend = log.adSpend || 0;
-                    let extraExpense = log.extraExpense || 0;
-
-                    if(log.amount !== undefined && log.type !== undefined) {
-                        if(log.type === 'add') income = log.amount;
-                        else adSpend = log.amount;
-                    }
-
-                    let totalExpense = adSpend + extraExpense;
-                    let netForLog = income - totalExpense;
-                    totalBalance += netForLog;
-
-                    let netColor = netForLog < 0 ? '#ff3333' : '#00e676';
-                    let netDisplay = netForLog < 0 ? `- ₹${Math.abs(netForLog)}` : `+ ₹${netForLog}`;
-                    
-                    let incomeHtml = income > 0 ? `+ ₹${income}` : '-';
-                    let expenseHtml = totalExpense > 0 ? `- ₹${totalExpense}` : '-';
-                    
-                    tbody.innerHTML += `<tr>
-                        <td style="font-size:11px;">${log.date}</td>
-                        <td style="font-weight:bold;">${log.title}</td>
-                        <td style="color: #00e676; font-weight:bold;">${incomeHtml}</td>
-                        <td style="color: #ff3333; font-weight:bold;">${expenseHtml}</td>
-                        <td style="color: ${netColor}; font-weight:900;">${netDisplay}</td>
-                        <td>
-                            <button class="btn-edit" onclick="editFinanceLog('${logId}')"><i class="fa-solid fa-pen"></i></button>
-                            <button class="btn-delete" onclick="deleteFinanceLog('${logId}')"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>`;
-                });
-
-                document.getElementById('finTotalBalance').innerText = '₹' + totalBalance.toLocaleString('en-IN');
-                document.getElementById('finTotalBalance').style.color = totalBalance >= 0 ? '#00e676' : '#ff3333';
             });
 
             onSnapshot(query(collection(db, "reviews"), orderBy("createdAt", "desc")), (snapshot) => {
@@ -1450,8 +1876,8 @@
                         <tr>
                             <td><strong>${rev.userName || 'Anonymous'}</strong></td>
                             <td style="color: #FFD700; font-weight: bold;">${rev.rating || 5} / 5 ⭐</td>
-                            <td><span style="background:rgba(255,255,255,0.1); padding:4px 8px; border-radius:4px; font-size:10px;">${rev.gameName || 'Store'}</span></td>
-                            <td style="max-width: 300px; word-break: break-word;">"${rev.reviewText}"</td>
+                            <td><span style="background:rgba(255,255,255,0.1); padding:3px 6px; border-radius:4px; font-size:9.5px;">${rev.gameName || 'Store'}</span></td>
+                            <td style="max-width: 260px; word-break: break-word;">"${rev.reviewText}"</td>
                             <td>
                                 <button class="btn-delete" onclick="deleteReview('${docSnap.id}')"><i class="fa-solid fa-trash"></i> Delete</button>
                             </td>
@@ -1460,7 +1886,6 @@
                 });
             });
 
-            // FETCH REGULAR GAMES
             onSnapshot(query(collection(db, "games"), orderBy("addedOn", "desc")), (snapshot) => {
                 allGames = [];
                 if(snapshot.empty) { 
@@ -1470,9 +1895,9 @@
                 }
                 renderAdminGamesTable(); 
                 renderOfferGameSelection(); 
+                populateVoteQuickPick();
             });
 
-            // FETCH PRE-ORDERS
             onSnapshot(query(collection(db, "preorders"), orderBy("addedOn", "desc")), (snapshot) => {
                 allPreOrders = [];
                 if(snapshot.empty) { 
@@ -1497,7 +1922,7 @@
                         : `<span class="status-badge status-pending" style="color:#ff3333; border-color:#ff3333;">Expired</span>`;
                     
                     tbody.innerHTML += `<tr>
-                        <td style="font-weight:900; font-size: 14px; color:var(--primary-red); letter-spacing: 1px; font-family:'Orbitron', sans-serif;">${cpn.code}</td>
+                        <td style="font-weight:900; font-size: 12.5px; color:var(--primary-red); letter-spacing: 1px; font-family:'Orbitron', sans-serif;">${cpn.code}</td>
                         <td style="font-weight:bold; color: var(--ps5-blue);">${cpn.discountPercent}% OFF</td>
                         <td>${cpn.usageLimit} Max</td>
                         <td>${cpn.usedCount || 0} Used</td>
@@ -1518,10 +1943,10 @@
                     const usage = docSnap.data();
                     const dateStr = usage.usedAt ? usage.usedAt.toDate().toLocaleString() : 'N/A';
                     tbody.innerHTML += `<tr>
-                        <td style="font-size: 11px;">${dateStr}</td>
+                        <td style="font-size: 10.5px;">${dateStr}</td>
                         <td><strong>${usage.userName || 'Unknown'}</strong><br><small style="color:gray;">${usage.userEmail}</small></td>
                         <td style="color:var(--primary-red); font-weight:800; letter-spacing: 1px; font-family:'Orbitron', sans-serif;">${usage.couponUsed}</td>
-                        <td style="font-size:11px; max-width:200px; color: #ccc;">${usage.gamesPurchased}</td>
+                        <td style="font-size:10.5px; max-width:190px; color: #ccc;">${usage.gamesPurchased}</td>
                         <td style="color:#00e676; font-weight:bold;">₹${usage.discountAmount} Saved</td>
                     </tr>`;
                 });
@@ -1541,16 +1966,15 @@
                 return;
             }
             filteredGames.forEach(game => {
-                let pBadge = game.platform === 'PC' ? `<span style="background:rgba(227,24,37,0.1); color:var(--primary-red); padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold;">PC</span>` : `<span style="background:rgba(31,106,255,0.1); color:var(--ps5-blue); padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold;">${game.platform}</span>`;
-                
+                let pBadge = game.platform === 'PC' ? `<span style="background:rgba(227,24,37,0.1); color:var(--primary-red); padding:2px 6px; border-radius:4px; font-size:9.5px; font-weight:bold;">PC</span>` : `<span style="background:rgba(31,106,255,0.1); color:var(--ps5-blue); padding:2px 6px; border-radius:4px; font-size:9.5px; font-weight:bold;">${game.platform}</span>`;
                 let displayPrice = game.platform === 'PC' ? `₹${game.price || 0}` : `₹${game.rentalPrice || game.rentPrice || 0} (Rent)`;
                 
                 tbody.innerHTML += `<tr>
-                    <td><img src="${game.image}" style="width: 45px; height: 45px; border-radius: 6px; object-fit: cover; border:1px solid var(--border-dark);"></td>
-                    <td style="font-weight:600; font-size:13px;">${game.title}</td>
+                    <td><img src="${game.image}" style="width: 34px; height: 34px; border-radius: 5px; object-fit: cover; border:1px solid var(--border-dark);"></td>
+                    <td style="font-weight:600; font-size:11.5px;">${game.title}</td>
                     <td>${pBadge}</td>
                     <td style="font-weight:700;">${displayPrice}</td>
-                    <td>
+                    <td style="white-space:nowrap;">
                         <button class="btn-edit" onclick="editGame('${game.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
                         <button class="btn-delete" onclick="deleteGame('${game.id}')"><i class="fa-solid fa-trash"></i></button>
                     </td>
@@ -1569,14 +1993,14 @@
                 return;
             }
             filteredPOs.forEach(game => {
-                let pBadge = game.platform.includes('PC') ? `<span style="background:rgba(227,24,37,0.1); color:var(--primary-red); padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold;">${game.platform}</span>` : `<span style="background:rgba(31,106,255,0.1); color:var(--ps5-blue); padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold;">${game.platform}</span>`;
+                let pBadge = game.platform.includes('PC') ? `<span style="background:rgba(227,24,37,0.1); color:var(--primary-red); padding:2px 6px; border-radius:4px; font-size:9.5px; font-weight:bold;">${game.platform}</span>` : `<span style="background:rgba(31,106,255,0.1); color:var(--ps5-blue); padding:2px 6px; border-radius:4px; font-size:9.5px; font-weight:bold;">${game.platform}</span>`;
                 tbody.innerHTML += `<tr>
-                    <td><img src="${game.image}" style="width: 45px; height: 45px; border-radius: 6px; object-fit: cover; border:1px solid var(--border-dark);"></td>
-                    <td style="font-weight:600; font-size:13px;">${game.title}</td>
+                    <td><img src="${game.image}" style="width: 34px; height: 34px; border-radius: 5px; object-fit: cover; border:1px solid var(--border-dark);"></td>
+                    <td style="font-weight:600; font-size:11.5px;">${game.title}</td>
                     <td>${pBadge}</td>
-                    <td style="color:#00e676; font-weight:bold; font-size:11px;">${game.releaseDate}</td>
+                    <td style="color:#00e676; font-weight:bold; font-size:10.5px;">${game.releaseDate}</td>
                     <td style="font-weight:700;">₹${game.price}</td>
-                    <td>
+                    <td style="white-space:nowrap;">
                         <button class="btn-edit" onclick="editPO('${game.id}')"><i class="fa-solid fa-pen"></i> Edit</button>
                         <button class="btn-delete" onclick="deletePO('${game.id}')"><i class="fa-solid fa-trash"></i></button>
                     </td>
@@ -1595,14 +2019,15 @@
             
             allOrders.forEach(order => {
                 const orderMonthStr = order.dateObj.getFullYear() + '-' + String(order.dateObj.getMonth() + 1).padStart(2, '0');
-                if (order.status !== "Pending Verification") {
-                    totalRevenue += order.totalAmount || 0;
+                const isApprovedSale = order.status !== "Pending Verification" && order.status !== "Cancelled" && order.status !== "Rejected";
+                if (isApprovedSale) {
+                    totalRevenue += Number(order.totalAmount || 0);
                     if(order.userId) totalBuyers.add(order.userId);
                     if(orderMonthStr === selectedMonthStr) {
-                        monthRevenue += order.totalAmount || 0;
+                        monthRevenue += Number(order.totalAmount || 0);
                         if(order.userId) monthBuyers.add(order.userId);
-                        let itemsStr = order.items ? order.items.map(i => `<span style="display:block; margin-bottom:3px; background:rgba(255,255,255,0.05); padding:3px 6px; border-radius:4px;">${i.title} (x${i.qty})</span>`).join('') : "Game Item";
-                        reportTable.innerHTML += `<tr><td style="font-size:11px;">${order.dateObj.toLocaleDateString()}</td><td><strong>${order.userName || 'Guest'}</strong><br><small style="color:gray;">${order.userEmail || ''}</small></td><td style="font-size:11px; color:#ccc;">${itemsStr}</td><td style="color: #00e676; font-weight: bold;">₹${order.totalAmount.toLocaleString()}</td></tr>`;
+                        let itemsStr = order.items ? order.items.map(i => `<span style="display:block; margin-bottom:2px; background:rgba(255,255,255,0.05); padding:2px 6px; border-radius:4px;">${i.title} (x${i.qty})</span>`).join('') : "Game Item";
+                        reportTable.innerHTML += `<tr><td style="font-size:10.5px;">${order.dateObj.toLocaleDateString()}</td><td><strong>${order.userName || 'Guest'}</strong><br><small style="color:gray;">${order.userEmail || ''}</small></td><td style="font-size:10.5px; color:#ccc;">${itemsStr}</td><td style="color: #00e676; font-weight: bold;">₹${Number(order.totalAmount || 0).toLocaleString()}</td></tr>`;
                     }
                 }
             });
@@ -1622,17 +2047,20 @@
                 let statusHtml = ''; let actionHtml = '';
                 if (order.status === "Pending Verification") {
                     statusHtml = `<span class="status-badge status-pending"><i class="fa-regular fa-clock"></i> Pending</span>`;
-                    actionHtml = `<button class="btn-approve" onclick="approveOrder('${order.id}', '${order.userId}', ${order.totalAmount})"><i class="fa-solid fa-check"></i> Approve & Give Tokens</button>`;
+                    actionHtml = `<button class="btn-approve" onclick="approveOrder('${order.id}', '${order.userId || ''}', ${Number(order.totalAmount || 0)})"><i class="fa-solid fa-check"></i> Approve &amp; Tokens</button>`;
+                } else if (order.status === "Cancelled" || order.status === "Rejected") {
+                    statusHtml = `<span class="status-badge status-cancelled"><i class="fa-solid fa-ban"></i> Cancelled</span>`;
+                    actionHtml = `<span style="color:#ff4d5a; font-size:10.5px; font-weight:bold;">Rejected</span>`;
                 } else {
                     statusHtml = `<span class="status-badge status-completed"><i class="fa-solid fa-check-double"></i> Completed</span>`;
-                    actionHtml = `<span style="color:var(--text-gray); font-size:11px; font-weight:bold;">Tokens Sent</span>`;
+                    actionHtml = `<span style="color:var(--text-gray); font-size:10.5px; font-weight:bold;">Tokens Sent</span>`;
                 }
                 tbody.innerHTML += `<tr>
-                    <td style="font-size:11px;">${order.dateObj.toLocaleDateString()}</td>
+                    <td style="font-size:10.5px;">${order.dateObj.toLocaleDateString()}</td>
                     <td><strong>${order.userName || 'Guest'}</strong></td>
-                    <td style="font-size:11px; max-width:200px; color:#ccc;">${itemsStr}</td>
+                    <td style="font-size:10.5px; max-width:190px; color:#ccc;">${itemsStr}</td>
                     <td>${statusHtml}</td>
-                    <td style="color:var(--primary-red); font-weight:800;">₹${order.totalAmount.toLocaleString()}</td>
+                    <td style="color:var(--primary-red); font-weight:800;">₹${Number(order.totalAmount || 0).toLocaleString()}</td>
                     <td>${actionHtml}</td>
                 </tr>`;
             });
@@ -1643,99 +2071,11 @@
                 try {
                     await window.updateDoc(window.doc(window.db, "bookings", bookingId), { status: "Completed" });
                     const earnedTokens = Math.floor(totalAmount / 100) * 10;
-                    if (earnedTokens > 0) {
+                    if (earnedTokens > 0 && userId) {
                         await window.setDoc(window.doc(window.db, "users", userId), { tokens: window.increment(earnedTokens) }, { merge: true });
                     }
                     alert(`✅ Order Approved! ${earnedTokens} tokens added to user.`);
                 } catch (error) { alert("❌ Failed to approve order."); }
-            }
-        };
-
-        document.getElementById('financeForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('saveFinanceBtn');
-            const editId = document.getElementById('editFinId').value;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...'; btn.disabled = true;
-
-            const logData = {
-                date: document.getElementById('finDate').value,
-                title: document.getElementById('finCampaignName').value,
-                income: Number(document.getElementById('finIncome').value) || 0,
-                adSpend: Number(document.getElementById('finAdSpend').value) || 0,
-                extraExpense: Number(document.getElementById('finOtherExpense').value) || 0
-            };
-
-            if(!logData.title) {
-                alert("Please enter a valid title.");
-                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Transaction Record'; btn.disabled = false;
-                return;
-            }
-
-            try {
-                if (editId) {
-                    await window.updateDoc(window.doc(window.db, "finance_logs", editId), logData);
-                    alert("✅ Transaction updated successfully!");
-                } else {
-                    logData.createdAt = window.serverTimestamp();
-                    await window.addDoc(window.collection(window.db, "finance_logs"), logData);
-                    alert("✅ Record saved successfully!");
-                }
-                window.cancelFinEdit();
-            } catch(error) {
-                console.error("Finance save error:", error);
-                alert("❌ Failed to save log.");
-            } finally {
-                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Transaction Record'; btn.disabled = false;
-            }
-        });
-
-        window.editFinanceLog = function(logId) {
-            const log = financeLogsArray.find(l => l.id === logId);
-            if(!log) return;
-            
-            document.getElementById('editFinId').value = log.id;
-            document.getElementById('finDate').value = log.date;
-            document.getElementById('finCampaignName').value = log.title;
-            
-            if(log.amount !== undefined && log.type !== undefined) {
-                if(log.type === 'add') {
-                    document.getElementById('finIncome').value = log.amount;
-                    document.getElementById('finAdSpend').value = '';
-                } else {
-                    document.getElementById('finIncome').value = '';
-                    document.getElementById('finAdSpend').value = log.amount;
-                }
-                document.getElementById('finOtherExpense').value = '';
-            } else {
-                document.getElementById('finIncome').value = log.income || '';
-                document.getElementById('finAdSpend').value = log.adSpend || '';
-                document.getElementById('finOtherExpense').value = log.extraExpense || '';
-            }
-            
-            window.calculateNetProfit();
-
-            document.getElementById('saveFinanceBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Transaction';
-            document.getElementById('cancelFinEditBtn').style.display = 'block';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        window.cancelFinEdit = function() {
-            document.getElementById('financeForm').reset();
-            document.getElementById('editFinId').value = '';
-            document.getElementById('finDate').valueAsDate = new Date();
-            document.getElementById('finNetProfit').value = '';
-            document.getElementById('finNetProfit').style.backgroundColor = "rgba(0,230,118,0.05)";
-            document.getElementById('finNetProfit').style.borderColor = "rgba(0,230,118,0.3)";
-            document.getElementById('saveFinanceBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Transaction Record';
-            document.getElementById('cancelFinEditBtn').style.display = 'none';
-        };
-
-        window.deleteFinanceLog = async function(logId) {
-            if(confirm("Delete this financial record permanently?")) {
-                try {
-                    await window.deleteDoc(window.doc(window.db, "finance_logs", logId));
-                    if(document.getElementById('editFinId').value === logId) window.cancelFinEdit();
-                } catch(e) { alert("Failed to delete."); }
             }
         };
 
@@ -1760,7 +2100,7 @@
                 document.getElementById('gPermanentPrice').value = game.permanentPrice || '';
             }
             document.querySelectorAll('.cat-check').forEach(chk => { chk.checked = game.categories && game.categories.includes(chk.value); });
-            document.getElementById('dropZoneText').innerHTML = `<span style="color:var(--ps5-blue);"><i class="fa-solid fa-image" style="font-size:24px; display:block; margin-bottom:10px;"></i> Using Existing Database Image</span>`;
+            document.getElementById('dropZoneText').innerHTML = `<span style="color:var(--ps5-blue);"><i class="fa-solid fa-image" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> Using Existing Database Image</span>`;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
@@ -1771,7 +2111,7 @@
             document.getElementById('formHeading').innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="color:var(--primary-red);"></i> Upload New Game`;
             document.getElementById('uploadBtn').innerHTML = `<i class="fa-solid fa-database"></i> Upload Game to Database`;
             document.getElementById('cancelEditBtn').style.display = 'none';
-            document.getElementById('dropZoneText').innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="font-size:24px; display:block; margin-bottom:10px;"></i> Option 1: Drag & Drop Image Here (Max 800KB)`;
+            document.getElementById('dropZoneText').innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> Option 1: Drag &amp; Drop Image Here (Max 800KB)`;
             document.getElementById('ps5PricingBlock').style.display = 'none';
             calculateDiscount();
         };
@@ -1867,7 +2207,7 @@
             togglePOPS5Fields();
 
             document.querySelectorAll('.po-cat-check').forEach(chk => { chk.checked = game.categories && game.categories.includes(chk.value); });
-            document.getElementById('poDropZoneText').innerHTML = `<span style="color:var(--ps5-blue);"><i class="fa-solid fa-image" style="font-size:24px; display:block; margin-bottom:10px;"></i> Using Existing Database Image</span>`;
+            document.getElementById('poDropZoneText').innerHTML = `<span style="color:var(--ps5-blue);"><i class="fa-solid fa-image" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> Using Existing Database Image</span>`;
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
@@ -1878,7 +2218,7 @@
             document.getElementById('poFormHeading').innerHTML = `<i class="fa-solid fa-calendar-plus" style="color:var(--primary-red);"></i> Add Upcoming Pre-Order`;
             document.getElementById('poUploadBtn').innerHTML = `<i class="fa-solid fa-calendar-check"></i> Add Pre-Order to Database`;
             document.getElementById('poCancelEditBtn').style.display = 'none';
-            document.getElementById('poDropZoneText').innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="font-size:24px; display:block; margin-bottom:10px;"></i> Option 1: Drag & Drop Image Here (Max 800KB)`;
+            document.getElementById('poDropZoneText').innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> Option 1: Drag &amp; Drop Image Here (Max 600KB)`;
             document.getElementById('poPs5PricingBlock').style.display = 'none';
         };
 
@@ -1894,7 +2234,7 @@
         const poFileInput = document.getElementById('poImageFile');
         poFileInput.addEventListener('change', () => {
             if(poFileInput.files.length > 0) {
-                document.getElementById('poDropZoneText').innerHTML = `<span style="color:#00e676;"><i class="fa-solid fa-check-circle" style="font-size:24px; display:block; margin-bottom:10px;"></i> File Ready (${(poFileInput.files[0].size/1024).toFixed(0)} KB)</span>`;
+                document.getElementById('poDropZoneText').innerHTML = `<span style="color:#00e676;"><i class="fa-solid fa-check-circle" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> File Ready (${(poFileInput.files[0].size/1024).toFixed(0)} KB)</span>`;
             }
         });
 
@@ -1999,19 +2339,19 @@
                 
                 const isChecked = window.currentFeaturedGames.includes(game.id) ? "checked" : "";
                 const cbHtml = `
-                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.05); margin-bottom:8px; transition:0.3s;">
-                    <label style="font-size:11px; font-weight:700; color:white; display:flex; align-items:center; gap:10px; cursor:pointer; flex: 1;">
-                        <input type="checkbox" value="${game.id}" class="offer-game-cb" style="accent-color:var(--primary-red); transform:scale(1.2);" ${isChecked}> 
-                        <img src="${game.image}" style="width:28px; height:28px; object-fit:cover; border-radius:4px; border:1px solid rgba(255,255,255,0.1);">
-                        <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:120px;">${game.title}</span> 
+                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:7px; border-radius:6px; border:1px solid rgba(255,255,255,0.05); margin-bottom:4px;">
+                    <label style="font-size:10.5px; font-weight:700; color:white; display:flex; align-items:center; gap:7px; cursor:pointer; flex: 1;">
+                        <input type="checkbox" value="${game.id}" class="offer-game-cb" style="accent-color:var(--primary-red);" ${isChecked}> 
+                        <img src="${game.image}" style="width:22px; height:22px; object-fit:cover; border-radius:4px;">
+                        <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:105px;">${game.title}</span> 
                         <span style="color:var(--text-gray); font-size:9px;">(₹${displayPrice})</span>
                     </label>
-                    <input type="number" id="salePrice_${game.id}" placeholder="Sale Price ₹" title="Original: ₹${origPrice}" style="width:90px; padding:8px; border-radius:6px; border:1px solid var(--border-dark); background:black; color:white; font-size:11px; font-weight:bold; outline:none; text-align:center;">
+                    <input type="number" id="salePrice_${game.id}" placeholder="Sale ₹" title="Original: ₹${origPrice}" style="width:72px; padding:5px; border-radius:5px; border:1px solid var(--border-dark); background:black; color:white; font-size:10.5px; font-weight:bold; outline:none; text-align:center;">
                 </div>`;
                 if(game.platform === 'PC') { pcList.innerHTML += cbHtml; pcCount++; } else { psList.innerHTML += cbHtml; psCount++; }
             });
-            if(pcCount === 0) pcList.innerHTML = '<span style="color:gray; font-size:11px;">No PC games found</span>';
-            if(psCount === 0) psList.innerHTML = '<span style="color:gray; font-size:11px;">No PS games found</span>';
+            if(pcCount === 0) pcList.innerHTML = '<span style="color:gray; font-size:10.5px;">No PC games found</span>';
+            if(psCount === 0) psList.innerHTML = '<span style="color:gray; font-size:10.5px;">No PS games found</span>';
         }
 
         window.loadBannerSettings = function() {
@@ -2042,7 +2382,7 @@
 
         const obFileInput = document.getElementById('obImageFile');
         obFileInput.addEventListener('change', () => {
-            if(obFileInput.files.length > 0) document.getElementById('obDropZoneText').innerHTML = `<span style="color:#00e676;"><i class="fa-solid fa-check-circle" style="font-size:24px; display:block; margin-bottom:10px;"></i> Image Ready (${(obFileInput.files[0].size/1024).toFixed(0)} KB)</span>`;
+            if(obFileInput.files.length > 0) document.getElementById('obDropZoneText').innerHTML = `<span style="color:#00e676;"><i class="fa-solid fa-check-circle" style="font-size:18px; display:block; margin-bottom:5px; text-align:center;"></i> Image Ready (${(obFileInput.files[0].size/1024).toFixed(0)} KB)</span>`;
         });
 
         document.getElementById('offerBannerForm').addEventListener('submit', async (e) => {
@@ -2108,7 +2448,7 @@
                 console.error("Banner Update Error: ", error);
                 alert("❌ Update Failed!"); 
             } finally { 
-                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save & Update Banner'; btn.disabled = false; 
+                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save &amp; Update Banner'; btn.disabled = false; 
             }
         });
 
