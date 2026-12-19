@@ -47,11 +47,11 @@
         .delay-2 { animation-delay: 0.2s; }
 
         /* TOP BAR */
-        .top-bar { background-color: #000; color: var(--text-gray); font-size: 11px; text-align: center; padding: 6px 10px; display: flex; justify-content: center; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        .top-bar { background-color: #000; color: var(--text-gray); font-size: 11px; text-align: center; padding: 6px 10px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.04); }
         .top-bar i, .top-bar a { color: var(--primary-red); text-decoration: none; font-weight: 700; }
 
         /* NAVBAR */
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 5%; background: rgba(11, 12, 16, 0.92); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-dark); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 5%; background: rgba(11, 12, 16, 0.94); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-dark); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
         .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
         .logo-icon { width: 40px; height: 40px; display: flex; justify-content: center; align-items: center; background: rgba(255, 255, 255, 0.03); border-radius: 9px; border: 1px solid rgba(227, 24, 37, 0.35); padding: 4px; transition: var(--hover-transition); }
         .logo:hover .logo-icon { transform: scale(1.05) rotate(5deg); border-color: var(--primary-red); box-shadow: var(--theme-glow); }
@@ -220,30 +220,87 @@
         .toast.show { transform: translateX(0); }
         .toast.error { border-left-color: var(--primary-red); }
 
+        /* PRO MOBILE UI (CLEAN FIT - NO SLIDING) */
         @media (max-width: 860px) {
-            .navbar { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "logo actions" "links links"; gap: 10px; padding: 10px 4% 0 4%; }
-            .logo { grid-area: logo; }
+            .top-bar { font-size: 10px; padding: 6px 8px; gap: 5px; line-height: 1.4; }
+
+            .navbar {
+                display: grid; grid-template-columns: 1fr auto;
+                grid-template-areas: "logo actions" "links links";
+                gap: 8px; padding: 10px 4% 0 4%;
+            }
+            .logo { grid-area: logo; gap: 8px; }
             .logo-icon { width: 32px; height: 32px; }
             .logo-text .top { font-size: 16px; }
+            .logo-text .bottom { font-size: 8px; letter-spacing: 2px; }
             .nav-actions { grid-area: actions; }
-            .nav-links { grid-area: links; display: flex; overflow-x: auto; gap: 18px; padding: 6px 0 10px 0; border-top: 1px solid rgba(255,255,255,0.06); scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
+            .login-btn { padding: 7px 12px; font-size: 11px; }
+
+            .nav-links {
+                grid-area: links; display: flex; flex-wrap: wrap; justify-content: center;
+                align-items: center; overflow-x: visible; gap: 8px 12px;
+                padding: 8px 0 10px 0; border-top: 1px solid rgba(255,255,255,0.06);
+            }
             .nav-links li { flex: 0 0 auto; }
-            .nav-links li a { font-size: 12px; white-space: nowrap; }
-            .hero-section { padding: 34px 4% 52px 4%; }
-            .hero-ps-badge { display: none; }
-            .hero-spiderman-wrap { width: 100%; opacity: 0.35; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); }
-            .hero-gamepad-box { width: 48px; height: 48px; font-size: 24px; border-radius: 12px; }
-            .hero-heading { font-size: 24px; }
-            .hero-sub { font-size: 12px; }
-            .request-cta-btn { width: 100%; justify-content: center; }
-            .board-container { grid-template-columns: 1fr; margin-top: -18px; padding: 0 4%; }
-            .top-card { position: static; order: -1; }
-            .request-row { flex-wrap: wrap; gap: 10px; }
-            .req-thumb { width: 72px; height: 48px; }
-            .req-votes { margin-left: auto; }
-            .vote-btn { width: 100%; justify-content: center; }
-            .toast { top: 18px; left: 5%; right: 5%; width: 90%; justify-content: center; }
+            .nav-links li a { font-size: 11.5px; }
+
+            .hero-section { padding: 26px 4% 42px 4%; }
+            .hero-ps-badge, .hero-ps-watermark { display: none; }
+            .hero-spiderman-wrap {
+                width: 100%; opacity: 0.32;
+                -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+                mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+            }
+            .hero-inner { align-items: center; text-align: center; }
+            .hero-title-row { justify-content: center; gap: 12px; margin-bottom: 10px; }
+            .hero-gamepad-box { width: 46px; height: 46px; font-size: 22px; border-radius: 12px; }
+            .hero-heading { font-size: 23px; text-align: left; }
+            .hero-sub { font-size: 12px; margin-bottom: 16px; }
+
+            .hero-controls-row { width: 100%; flex-direction: column; gap: 8px; }
+            .schedule-bar, .slots-pill { width: 100%; justify-content: center; padding: 9px 12px; font-size: 11.5px; }
+            .request-cta-btn { width: 100%; justify-content: center; padding: 12px 18px; font-size: 12.5px; }
+
+            .board-container { grid-template-columns: 1fr; margin: -18px auto 40px auto; padding: 0 4%; gap: 16px; }
+            .top-card { position: static; order: -1; padding: 16px; }
+            .top-header { font-size: 15px; margin-bottom: 12px; }
+            .top-banner-wrap { height: 155px; margin-bottom: 12px; }
+            .top-game-name { font-size: 16px; }
+            .sunday-curr-price { font-size: 24px; }
+
+            .requests-panel { padding: 16px 12px; }
+            .panel-header { padding-bottom: 12px; margin-bottom: 12px; gap: 8px; }
+            .panel-title { font-size: 14px; }
+            .ps-only-badge { font-size: 10px; padding: 4px 10px; }
+            .vote-rule-bar { font-size: 11px; padding: 8px 10px; }
+
+            .request-row {
+                display: grid;
+                grid-template-columns: 22px 62px 1fr auto;
+                align-items: center;
+                gap: 10px 9px;
+                padding: 12px;
+            }
+            .request-row:hover { transform: none; }
+            .rank-num { width: 22px; font-size: 12px; }
+            .req-thumb { width: 62px; height: 46px; border-radius: 7px; }
+            .req-title { font-size: 12.5px; gap: 5px; }
+            .plat-badge { font-size: 8px; padding: 2px 5px; }
+            .req-desc { font-size: 10.5px; margin-bottom: 5px; }
+            .req-votes { min-width: 44px; margin-left: 0; }
+            .req-votes .num { font-size: 14px; }
+            .req-votes .lbl { font-size: 9.5px; }
+            .vote-btn {
+                grid-column: 1 / -1;
+                width: 100%; justify-content: center;
+                padding: 10px; font-size: 12px; border-radius: 8px;
+            }
+
+            .modal-box, .payment-modal { padding: 22px 16px; }
+            .qr-container { width: 175px; height: 175px; }
+            .footer-section { padding: 34px 5% 24px 5%; }
+            .floating-wa { bottom: 16px; right: 16px; width: 46px; height: 46px; font-size: 24px; }
+            .toast { top: 14px; left: 4%; right: 4%; width: 92%; justify-content: center; font-size: 12px; }
         }
     </style>
 </head>
@@ -447,7 +504,6 @@
             setTimeout(() => t.classList.remove('show'), 3500);
         };
 
-        // Helper: Check if current user already nominated a game this week
         function getUserNomination() {
             if (!currentUser) return null;
             return allDocs.find(d =>
@@ -456,7 +512,6 @@
             ) || null;
         }
 
-        // Helper: Check which game current user already voted for
         function getUserVotedGame() {
             if (!currentUser) return null;
             return approvedGames.find(g => (g.voters || []).includes(currentUser.uid)) || null;
@@ -525,6 +580,7 @@
             }
 
             if (userVoted) {
+                localStorage.setItem('gf_has_voted', '1');
                 ruleText.innerHTML = `You voted for <strong>${userVoted.title}</strong>. To vote for another game, remove your current vote first.`;
             } else {
                 ruleText.innerHTML = `Each user can cast <strong>1 vote</strong> and nominate <strong>1 game</strong> per week.`;
@@ -741,7 +797,6 @@
                 if (!currentUser) return;
             }
 
-            // Re-check live state so user can NEVER vote on 2 games
             const existingVotedGame = getUserVotedGame();
             if (!hasVotedThis && existingVotedGame && existingVotedGame.id !== docId) {
                 showToast(`You already voted for "${existingVotedGame.title}". Remove that vote first to vote here.`, true);
@@ -755,9 +810,11 @@
             try {
                 if (hasVotedThis) {
                     await updateDoc(ref, { votes: increment(-1), voters: arrayRemove(currentUser.uid) });
+                    localStorage.removeItem('gf_has_voted');
                     showToast("Vote removed. You can now vote for another game.");
                 } else {
                     await updateDoc(ref, { votes: increment(1), voters: arrayUnion(currentUser.uid) });
+                    localStorage.setItem('gf_has_voted', '1');
                     showToast("Vote counted! 🔥");
                 }
             } catch (err) {
@@ -853,7 +910,6 @@
             e.preventDefault();
             if (!currentUser) return showToast("Please login first!", true);
 
-            // Strict double-check: 1 nomination per user
             const existingNom = getUserNomination();
             if (existingNom) {
                 showToast(`You already nominated "${existingNom.title}" this week!`, true);
