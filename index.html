@@ -343,6 +343,7 @@
         .copyright { margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 12px; color: #666; }
         .floating-wa { position: fixed; bottom: 22px; right: 22px; background: #25D366; color: #000; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; text-decoration: none; box-shadow: 0 5px 25px rgba(37,211,102,0.6); z-index: 1000; }
 
+        /* MOBILE UI (PERFECT FIT - NO SLIDING ON NAVBAR) */
         @media (max-width: 768px) {
             .navbar { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "logo actions" "search search" "links links"; gap: 10px; padding: 10px 4% 0; }
             .logo { grid-area: logo; }
@@ -352,9 +353,12 @@
             .hide-mobile, .token-text { display: none !important; }
             .login-btn, .admin-link-btn, .icon-btn { padding: 7px; border-radius: 50%; width: 36px; height: 36px; justify-content: center; font-size: 14px; background: rgba(255,255,255,0.05); border: 1px solid transparent; color: #fff; }
             .search-container { grid-area: search; width: 100%; margin: 0; max-width: 100%; }
-            .nav-links { grid-area: links; overflow-x: auto; padding: 4px 0 9px; border-top: 1px solid rgba(255,255,255,0.05); gap: 14px; scrollbar-width: none; }
-            .nav-links::-webkit-scrollbar { display: none; }
+
+            .nav-links { grid-area: links; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; overflow-x: visible; padding: 8px 0 10px; border-top: 1px solid rgba(255,255,255,0.05); gap: 8px 12px; }
             .nav-links li { flex: 0 0 auto; }
+            .nav-links li a { font-size: 11.5px; }
+            .nav-vote-btn { padding: 3px 9px; font-size: 11px !important; }
+
             .hero { padding: 28px 5%; height: 390px; text-align: center; }
             .hero-content h1 { font-size: 25px; }
             .hero-btns { flex-direction: column; width: 100%; gap: 8px; }
@@ -724,6 +728,8 @@
 
     <!-- UI ANIMATIONS & VOTING POPUP / SCHEDULE SCRIPT -->
     <script>
+        window.userHasVoted = false;
+
         window.observeAnimations = function() {
             const els = document.querySelectorAll('.animate-fade-up:not(.observed)');
             const obs = new IntersectionObserver((entries, o) => {
@@ -748,10 +754,10 @@
         };
 
         window.addEventListener('load', () => {
-            if (!sessionStorage.getItem('gf_vote_popup_closed')) {
+            if (!sessionStorage.getItem('gf_vote_popup_closed') && !localStorage.getItem('gf_has_voted')) {
                 setTimeout(() => {
                     const obOpen = document.getElementById('onboardingOverlay').style.display === 'flex';
-                    if (!obOpen && !sessionStorage.getItem('gf_vote_popup_closed')) {
+                    if (!obOpen && !window.userHasVoted && !sessionStorage.getItem('gf_vote_popup_closed') && !localStorage.getItem('gf_has_voted')) {
                         document.getElementById('votePopupOverlay').style.display = 'flex';
                     }
                 }, 2500);
@@ -823,9 +829,18 @@
         let isSpinning = false;
         let gachaUnsub = null;
         let currentUser = null;
+        let latestApprovedVotes = [];
 
         const MY_WHATSAPP_NUMBER = "919310885368";
         const MY_UPI_ID = "8307105368@fam";
+
+        function syncUserVoteStatus() {
+            if (currentUser && latestApprovedVotes.some(g => (g.voters || []).includes(currentUser.uid))) {
+                window.userHasVoted = true;
+                localStorage.setItem('gf_has_voted', '1');
+                document.getElementById('votePopupOverlay').style.display = 'none';
+            }
+        }
 
         window.showTokenInfo = function() {
             const needed = Math.max(0, 500 - window.currentTokens);
@@ -842,6 +857,8 @@
                 if (x.status === "approved") list.push(x);
             });
             list.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+            latestApprovedVotes = list;
+            syncUserVoteStatus();
 
             const img = document.getElementById('homeLeaderImg');
             const ph = document.getElementById('homeLeaderPlaceholder');
@@ -1073,6 +1090,7 @@
                 const authBtn = document.getElementById('authBtn');
                 if (user) {
                     currentUser = user;
+                    syncUserVoteStatus();
                     authBtn.innerHTML = `<i class="fa-solid fa-circle-user"></i> <span class="hide-mobile">Hi, ${user.displayName.split(' ')[0]}</span>`;
                     authBtn.onclick = () => window.location.href = "profile.html";
 
