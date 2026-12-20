@@ -39,7 +39,7 @@
         @keyframes votePop { 0% { transform: scale(1); } 45% { transform: scale(1.14); } 100% { transform: scale(1); } }
         @keyframes winnerBorderPulse {
             0%, 100% { box-shadow: 0 18px 45px rgba(0,0,0,0.65), 0 0 25px rgba(255, 183, 3, 0.25); }
-            50% { box-shadow: 0 18px 45px rgba(0,0,0,0.65), 0 0 42px rgba(255, 183, 3, 0.5); }
+            50% { box-shadow: 0 18px 45px rgba(0,0,0,0.65), 0 0 42px rgba(255, 183, 3, 0.55); }
         }
 
         .animate-fade-up { animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; opacity: 0; }
@@ -114,6 +114,7 @@
         .request-row { display: flex; align-items: center; gap: 14px; background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(0,0,0,0.35)); border: 1px solid rgba(255,255,255,0.07); padding: 12px 15px; border-radius: 12px; transition: var(--hover-transition); animation: fadeInUp 0.45s ease both; }
         .request-row:hover { border-color: rgba(227, 24, 37, 0.5); background: rgba(227, 24, 37, 0.05); transform: translateX(4px); }
         .request-row.user-voted-row { border-color: rgba(227, 24, 37, 0.75); background: rgba(227, 24, 37, 0.08); box-shadow: 0 0 18px rgba(227, 24, 37, 0.15); }
+        .request-row.winner-highlight-row { border-color: rgba(255, 183, 3, 0.75); background: rgba(255, 183, 3, 0.08); box-shadow: 0 0 18px rgba(255, 183, 3, 0.16); }
 
         .rank-num { font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 900; color: var(--text-gray); width: 24px; text-align: center; flex-shrink: 0; }
         .rank-num.rank-1 { color: var(--gold); text-shadow: 0 0 10px rgba(255, 183, 3, 0.5); font-size: 15px; }
@@ -141,6 +142,9 @@
         .vote-btn.locked-other { opacity: 0.42; background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.1); color: var(--text-gray); cursor: not-allowed; }
         .vote-btn.locked-other i { color: var(--text-gray); }
         .vote-btn.locked-other:hover { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.1); box-shadow: none; transform: none; }
+        .vote-btn.sunday-row-buy { background: linear-gradient(90deg, #00c853, #00e676); border-color: #00e676; color: #000; font-weight: 900; opacity: 1 !important; cursor: pointer !important; box-shadow: 0 4px 16px rgba(0, 230, 118, 0.35); }
+        .vote-btn.sunday-row-buy i { color: #000; }
+        .vote-btn.sunday-row-buy:hover { background: #00e676; transform: translateY(-2px) scale(1.03); box-shadow: 0 6px 20px rgba(0, 230, 118, 0.55); }
         .vote-btn.pop { animation: votePop 0.35s ease; }
         .vote-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
@@ -149,16 +153,16 @@
         .empty-state-box h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
         .empty-state-box p { font-size: 12px; color: var(--text-gray); margin-bottom: 16px; line-height: 1.5; }
 
-        /* RIGHT CARD: TOP VOTED / SUNDAY WINNER */
-        .top-card { background: linear-gradient(160deg, rgba(22, 24, 32, 0.96), rgba(12, 13, 18, 0.96)); border: 1px solid rgba(227, 24, 37, 0.45); border-radius: 16px; padding: 22px; text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,0.65), 0 0 28px rgba(227, 24, 37, 0.14); position: sticky; top: 82px; transition: var(--hover-transition); }
-        .top-card.sunday-winner-mode { border-color: var(--gold); animation: winnerBorderPulse 2.4s ease-in-out infinite; }
+        /* RIGHT CARD: TOP VOTED / SUNDAY WINNER (ALWAYS VISIBLE - FIXED OPACITY BUG) */
+        .top-card { background: linear-gradient(160deg, rgba(22, 24, 32, 0.96), rgba(12, 13, 18, 0.96)); border: 1px solid rgba(227, 24, 37, 0.45); border-radius: 16px; padding: 22px; text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,0.65), 0 0 28px rgba(227, 24, 37, 0.14); position: sticky; top: 82px; transition: var(--hover-transition); opacity: 1 !important; }
+        .top-card.sunday-winner-mode { border-color: var(--gold); opacity: 1 !important; animation: winnerBorderPulse 2.4s ease-in-out infinite; }
         .top-header { font-family: 'Orbitron', sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 800; margin-bottom: 16px; text-transform: uppercase; }
         .top-header i { color: var(--gold); font-size: 20px; animation: floatTrophy 3s ease-in-out infinite; }
         .top-header span { color: var(--primary-red); }
         .top-card.sunday-winner-mode .top-header span { color: var(--gold); }
 
-        .winner-ribbon { display: none; position: absolute; top: 10px; left: 10px; z-index: 4; background: linear-gradient(90deg, #ffb703, #ff8800); color: #000; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
-        .top-banner-wrap { width: 100%; height: 170px; border-radius: 12px; overflow: hidden; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.1); background: radial-gradient(circle at center, rgba(227,24,37,0.18), #14161e); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+        .winner-ribbon { display: none; position: absolute; top: 10px; left: 10px; z-index: 4; background: linear-gradient(90deg, #ffb703, #ff8800); color: #000; font-size: 10px; font-weight: 900; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; box-shadow: 0 3px 12px rgba(255, 183, 3, 0.45); }
+        .top-banner-wrap { width: 100%; height: 175px; border-radius: 12px; overflow: hidden; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.1); background: radial-gradient(circle at center, rgba(227,24,37,0.18), #14161e); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
         .top-banner { width: 100%; height: 100%; object-fit: cover; display: none; }
         .top-empty-art { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-gray); }
         .top-empty-art i { font-size: 40px; color: rgba(255, 183, 3, 0.55); }
@@ -169,15 +173,18 @@
         .top-vote-count i { color: var(--primary-red); }
         .offer-pill-box { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 13px; font-size: 12px; color: #d1d5db; line-height: 1.5; }
         .offer-pill-box strong { display: block; font-size: 15px; color: var(--primary-red); margin-top: 4px; font-weight: 800; text-transform: uppercase; }
+        .top-card.sunday-winner-mode .offer-pill-box strong { color: var(--gold); }
 
         /* SUNDAY ONLY: PRICE + DIRECT BUY NOW */
-        .sunday-buy-box { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255, 183, 3, 0.35); animation: fadeInUp 0.5s ease; }
+        .sunday-buy-box { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255, 183, 3, 0.35); }
         .sunday-price-label { font-size: 10px; font-weight: 800; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
         .sunday-price-row { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin-bottom: 12px; }
         .sunday-curr-price { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900; color: #00e676; text-shadow: 0 0 14px rgba(0, 230, 118, 0.4); }
         .sunday-old-price { font-size: 14px; color: var(--text-gray); text-decoration: line-through; font-weight: 600; }
         .sunday-buy-btn { width: 100%; border: none; padding: 14px; border-radius: 10px; background: linear-gradient(90deg, #00c853, #00e676); color: #000; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.3s; box-shadow: 0 6px 22px rgba(0, 230, 118, 0.4); display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .sunday-buy-btn:hover { transform: translateY(-3px) scale(1.02); }
+        .sunday-buy-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 28px rgba(0, 230, 118, 0.6); }
+
+        .sunday-pending-note { display: none; margin-top: 12px; padding: 11px; border-radius: 10px; background: rgba(255, 183, 3, 0.1); border: 1px dashed rgba(255, 183, 3, 0.4); color: #fcd34d; font-size: 11.5px; font-weight: 700; line-height: 1.45; }
 
         /* NOMINATE MODAL */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10000; display: none; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 15px; }
@@ -394,7 +401,7 @@
             </div>
         </section>
 
-        <aside class="top-card animate-fade-up delay-2" id="topWinnerCard">
+        <aside class="top-card" id="topWinnerCard">
             <div class="top-header" id="topCardHeader"><i class="fa-solid fa-trophy"></i> Top Voted <span>Game</span></div>
             <div class="top-banner-wrap">
                 <span class="winner-ribbon" id="winnerRibbon"><i class="fa-solid fa-crown"></i> WINNER</span>
@@ -415,6 +422,10 @@
                     <span class="sunday-old-price" id="sundayOldPrice" style="display:none;">₹0</span>
                 </div>
                 <button class="sunday-buy-btn" onclick="buySundayWinner()"><i class="fa-solid fa-bolt"></i> Buy Now</button>
+            </div>
+
+            <div class="sunday-pending-note" id="sundayPendingNote">
+                <i class="fa-solid fa-clock"></i> Sunday Special Offer price is being updated by Admin. Check back shortly!
             </div>
         </aside>
     </main>
@@ -579,7 +590,9 @@
                 reqBtn.innerHTML = `<i class="fa-solid fa-plus"></i> Nominate Game (${remaining} Left)`;
             }
 
-            if (userVoted) {
+            if (isSunday) {
+                ruleText.innerHTML = `🏆 <strong>Voting is closed today!</strong> Grab Sunday's Special Winner Offer before midnight.`;
+            } else if (userVoted) {
                 localStorage.setItem('gf_has_voted', '1');
                 ruleText.innerHTML = `You voted for <strong>${userVoted.title}</strong>. To vote for another game, remove your current vote first.`;
             } else {
@@ -642,13 +655,20 @@
             });
         });
 
-        // FIRESTORE REALTIME LISTENER
+        // FIRESTORE REALTIME LISTENER (Tie-breaker prefers game with Sunday Offer Price set)
         onSnapshot(collection(db, "game_requests"), (snapshot) => {
             allDocs = [];
             snapshot.forEach(docSnap => allDocs.push({ id: docSnap.id, ...docSnap.data() }));
             approvedGames = allDocs
                 .filter(item => item.status === "approved")
-                .sort((a, b) => (b.votes || 0) - (a.votes || 0))
+                .sort((a, b) => {
+                    const voteDiff = (Number(b.votes) || 0) - (Number(a.votes) || 0);
+                    if (voteDiff !== 0) return voteDiff;
+                    const hasPriceA = Number(a.offerPrice || 0) > 0 ? 1 : 0;
+                    const hasPriceB = Number(b.offerPrice || 0) > 0 ? 1 : 0;
+                    if (hasPriceB !== hasPriceA) return hasPriceB - hasPriceA;
+                    return (a.title || '').localeCompare(b.title || '');
+                })
                 .slice(0, MAX_GAMES);
 
             updateControlsState();
@@ -663,6 +683,7 @@
             const topHeader = document.getElementById('topCardHeader');
             const ribbon = document.getElementById('winnerRibbon');
             const buyBox = document.getElementById('sundayBuyBox');
+            const pendingNote = document.getElementById('sundayPendingNote');
             const currPriceEl = document.getElementById('sundayCurrPrice');
             const oldPriceEl = document.getElementById('sundayOldPrice');
 
@@ -673,6 +694,7 @@
                 imgEl.style.display = 'none';
                 emptyEl.style.display = 'flex';
                 buyBox.style.display = 'none';
+                pendingNote.style.display = 'none';
                 document.getElementById('topGameTitle').innerText = 'No Nominees Yet';
                 document.getElementById('topGameVotes').innerText = '0';
                 document.getElementById('topGameOfferName').innerText = 'TBA';
@@ -711,14 +733,17 @@
                         oldPriceEl.style.display = 'none';
                     }
                     buyBox.style.display = 'block';
+                    pendingNote.style.display = 'none';
                 } else {
                     buyBox.style.display = 'none';
+                    pendingNote.style.display = 'block';
                 }
             } else {
                 topCard.classList.remove('sunday-winner-mode');
                 topHeader.innerHTML = `<i class="fa-solid fa-trophy"></i> Top Voted <span>Game</span>`;
                 ribbon.style.display = 'none';
                 buyBox.style.display = 'none';
+                pendingNote.style.display = 'none';
             }
         }
 
@@ -747,19 +772,34 @@
                 const hasVotedOther = Boolean(userVotedGame && userVotedGame.id !== item.id);
                 const imgUrl = item.image || 'logo.png';
                 const pct = Math.round(((item.votes || 0) / totalVotes) * 100);
+                const offerPrice = Number(item.offerPrice || 0);
+                const isSundayWinnerRow = isSunday && idx === 0;
 
-                let btnClass = 'vote-btn';
-                let btnContent = '<i class="fa-solid fa-arrow-up"></i> Vote';
-                if (hasVotedThis) {
-                    btnClass += ' voted';
-                    btnContent = '<i class="fa-solid fa-check"></i> Voted';
-                } else if (hasVotedOther) {
-                    btnClass += ' locked-other';
-                    btnContent = '<i class="fa-solid fa-lock"></i> Locked';
+                let btnHtml = '';
+                if (isSundayWinnerRow && offerPrice > 0) {
+                    btnHtml = `<button class="vote-btn sunday-row-buy" onclick="buySundayWinner()">
+                        <i class="fa-solid fa-bolt"></i> Buy ₹${offerPrice.toLocaleString('en-IN')}
+                    </button>`;
+                } else {
+                    let btnClass = 'vote-btn';
+                    let btnContent = '<i class="fa-solid fa-arrow-up"></i> Vote';
+                    if (isSunday) {
+                        btnClass += ' locked-other';
+                        btnContent = isSundayWinnerRow ? '<i class="fa-solid fa-crown"></i> Winner' : '<i class="fa-solid fa-lock"></i> Closed';
+                    } else if (hasVotedThis) {
+                        btnClass += ' voted';
+                        btnContent = '<i class="fa-solid fa-check"></i> Voted';
+                    } else if (hasVotedOther) {
+                        btnClass += ' locked-other';
+                        btnContent = '<i class="fa-solid fa-lock"></i> Locked';
+                    }
+                    btnHtml = `<button class="${btnClass}" ${isSunday ? 'disabled' : ''} onclick="toggleVote('${item.id}', ${hasVotedThis}, this)">${btnContent}</button>`;
                 }
 
+                const rowHighlight = isSundayWinnerRow ? 'winner-highlight-row' : (hasVotedThis ? 'user-voted-row' : '');
+
                 list.innerHTML += `
-                    <div class="request-row ${hasVotedThis ? 'user-voted-row' : ''}" style="animation-delay: ${idx * 0.07}s;">
+                    <div class="request-row ${rowHighlight}" style="animation-delay: ${idx * 0.07}s;">
                         <div class="rank-num ${idx === 0 ? 'rank-1' : ''}">#${idx + 1}</div>
                         <img src="${imgUrl}" class="req-thumb" alt="${item.title}" onerror="this.src='logo.png'">
                         <div class="req-info">
@@ -776,9 +816,7 @@
                             <div class="num"><i class="fa-solid fa-fire"></i> ${item.votes || 0}</div>
                             <div class="lbl">${pct}%</div>
                         </div>
-                        <button class="${btnClass}" ${isSunday ? 'disabled' : ''} onclick="toggleVote('${item.id}', ${hasVotedThis}, this)">
-                            ${btnContent}
-                        </button>
+                        ${btnHtml}
                     </div>`;
             });
         }
@@ -829,7 +867,7 @@
             if (!isSunday || approvedGames.length === 0) return;
             const winner = approvedGames[0];
             const offerPrice = Number(winner.offerPrice || 0);
-            if (offerPrice <= 0) return;
+            if (offerPrice <= 0) return showToast("Sunday Offer price is not set yet!", true);
 
             if (!currentUser) {
                 showToast("Please login with Google first to buy!", true);
