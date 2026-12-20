@@ -51,6 +51,10 @@
         @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
         @keyframes bowFloat { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -54%) scale(1.06); } }
         @keyframes glossSweep { 0% { left: -120%; } 100% { left: 160%; } }
+        @keyframes timerUrgent {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,0.65), 0 0 18px rgba(227, 24, 37, 0.45); border-color: #ff3b47; }
+            50% { box-shadow: 0 10px 34px rgba(0,0,0,0.65), 0 0 36px rgba(227, 24, 37, 0.9); border-color: #ffb703; }
+        }
         @keyframes giftShake {
             0% { transform: translate(0, 0) rotate(0deg); }
             20% { transform: translate(-4px, 2px) rotate(-1.5deg); }
@@ -130,16 +134,21 @@
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 6px 24px rgba(227, 24, 37, 0.45));
         }
-        .flash-subtitle { font-size: 14px; color: #c7ccd6; max-width: 620px; margin: 0 auto 22px auto; font-weight: 500; line-height: 1.55; }
+        .flash-subtitle { font-size: 14px; color: #c7ccd6; max-width: 620px; margin: 0 auto 20px auto; font-weight: 500; line-height: 1.55; }
 
         /* HOLOGRAPHIC TIMER + ACTION PILLS */
-        .timer-row { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .timer-row { display: flex; flex-direction: column; align-items: center; gap: 13px; }
+        .timer-caption { font-size: 10.5px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--gold); }
+        .timer-caption.live-cap { color: #ff6b74; }
+
         .holo-timer {
             display: inline-flex; align-items: center; justify-content: center; gap: 10px;
             background: linear-gradient(155deg, rgba(22, 24, 34, 0.94), rgba(11, 12, 16, 0.94));
             border: 1.5px solid rgba(227, 24, 37, 0.6); border-radius: 14px;
             padding: 12px 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.65), inset 0 0 18px rgba(227, 24, 37, 0.14);
+            transition: border-color 0.3s ease;
         }
+        .holo-timer.urgent-ending { animation: timerUrgent 1.1s ease-in-out infinite; }
         .time-block { text-align: center; min-width: 48px; }
         .time-val { font-family: 'Orbitron', sans-serif; font-size: 26px; font-weight: 900; color: #fff; line-height: 1; }
         .time-lbl { font-size: 8.5px; font-weight: 800; color: var(--text-gray); letter-spacing: 1px; margin-top: 5px; text-transform: uppercase; }
@@ -172,6 +181,7 @@
         }
         .drop-card.pc-card { border: 1.5px solid rgba(227, 24, 37, 0.65); animation: borderGlowRed 3.2s ease-in-out infinite; }
         .drop-card.ps-card { border: 1.5px solid rgba(31, 106, 255, 0.7); animation: borderGlowBlue 3.2s ease-in-out infinite; }
+        .drop-card:hover { transform: translateY(-3px); }
 
         .card-top-tag {
             position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
@@ -229,7 +239,7 @@
 
         .wrap-half::after {
             content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.13), transparent);
             transform: skewX(-20deg); animation: glossSweep 4.5s ease-in-out infinite;
         }
 
@@ -363,8 +373,9 @@
         .how-card {
             background: rgba(18, 20, 28, 0.88); border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px; padding: 18px; display: flex; align-items: flex-start; gap: 13px;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px); transition: 0.25s;
         }
+        .how-card:hover { border-color: rgba(255,255,255,0.18); transform: translateY(-2px); }
         .how-icon {
             width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
             background: rgba(227, 24, 37, 0.14); border: 1px solid rgba(227, 24, 37, 0.4);
@@ -447,9 +458,9 @@
             .flash-hero { padding: 22px 4% 18px; }
             .live-status-pill { font-size: 9.5px; padding: 5px 12px; letter-spacing: 0.5px; margin-bottom: 12px; }
             .flash-heading { font-size: 26px; letter-spacing: 1px; margin-bottom: 8px; }
-            .flash-subtitle { font-size: 12px; margin-bottom: 16px; padding: 0 4px; }
+            .flash-subtitle { font-size: 12px; margin-bottom: 15px; padding: 0 4px; }
 
-            .timer-row { width: 100%; gap: 12px; }
+            .timer-row { width: 100%; gap: 11px; }
             .holo-timer { width: 100%; max-width: 340px; padding: 10px 12px; gap: 6px; }
             .time-val { font-size: 20px; }
             .time-block { min-width: 42px; flex: 1; }
@@ -457,10 +468,11 @@
 
             .hero-action-row { width: 100%; max-width: 340px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
             .hero-action-row.single-action { grid-template-columns: 1fr; }
-            .remind-btn, .share-btn { width: 100%; font-size: 10.5px; padding: 10px 10px; border-radius: 10px; }
+            .remind-btn, .share-btn { width: 100%; font-size: 10.5px; padding: 10px; border-radius: 10px; }
 
             .drops-arena { grid-template-columns: 1fr; padding: 0 4%; gap: 28px; margin: 14px auto 26px; }
             .drop-card { padding: 22px 14px 15px; border-radius: 16px; }
+            .drop-card:hover { transform: none; }
             .card-top-tag { font-size: 10px; padding: 5px 14px; top: -13px; }
             .card-stage { height: 200px; margin-bottom: 13px; border-radius: 12px; }
             .ribbon-v { width: 28px; }
@@ -564,7 +576,8 @@
         <p class="flash-subtitle" id="heroSubtitle">Two Wrapped Mystery AAA Drops — 1 PC &amp; 1 PlayStation &bull; Unwraps Every Saturday at 8:00 PM for 1 Hour Only!</p>
 
         <div class="timer-row">
-            <div class="holo-timer">
+            <div class="timer-caption" id="timerCaption">Unwraps In</div>
+            <div class="holo-timer" id="holoTimer">
                 <div class="time-block" id="daysBlock">
                     <div class="time-val" id="tDays">00</div>
                     <div class="time-lbl">DAYS</div>
@@ -587,9 +600,9 @@
             </div>
 
             <div class="hero-action-row" id="heroActionRow">
-                <a href="#" id="calendarRemindBtn" target="_blank" rel="noopener" class="remind-btn">
+                <button type="button" id="calendarRemindBtn" class="remind-btn" onclick="openNativeCalendarReminder()">
                     <i class="fa-regular fa-bell"></i> Set Reminder
-                </a>
+                </button>
                 <button type="button" class="share-btn" onclick="shareFlashDrop()">
                     <i class="fa-brands fa-whatsapp"></i> Share Drop
                 </button>
@@ -714,7 +727,7 @@
 
     </main>
 
-    <!-- HOW FLASH DROP WORKS (3-STEP TRUST STRIP) -->
+    <!-- HOW FLASH DROP WORKS -->
     <section class="how-section">
         <div class="how-grid">
             <div class="how-card">
@@ -806,7 +819,7 @@
             startHour: 20,        // Saturday 8:00 PM IST
             durationMinutes: 60,  // Strictly 1 Hour (8:00 PM - 9:00 PM IST)
             forceLive: false,     // Admin toggle from admin.html
-            forceEndTime: 0,      // Optional timestamp when admin manually unwraps
+            forceEndTime: 0,      // Auto-lock timestamp when admin manually unwraps
             pc: {
                 title: "RED DEAD REDEMPTION 2",
                 sub: "Full PC Digital Access • Instant Delivery",
@@ -828,6 +841,7 @@
         let hasUnwrapped = false;
         let activeCheckout = null;
         let isSubmittingOrder = false;
+        let nextReminderStartIstMs = 0;
 
         // Live Visitor Ping
         let visitorId = localStorage.getItem('visitorId');
@@ -863,15 +877,61 @@
 
         function pad(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
 
-        function updateCalendarLink(nextStartIstMs) {
-            const startUtc = new Date(nextStartIstMs - IST_OFFSET_MS);
+        // NATIVE PHONE CALENDAR REMINDER (.ics WITH 2 AUTO ALARMS)
+        window.openNativeCalendarReminder = function() {
+            if (!nextReminderStartIstMs) return;
+
+            const startUtc = new Date(nextReminderStartIstMs - IST_OFFSET_MS);
             const endUtc = new Date(startUtc.getTime() + dropData.durationMinutes * 60000);
             const fmt = (dt) => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-            const text = encodeURIComponent("GameFlex Saturday Flash Drop (PC + PS5 Deals!)");
-            const details = encodeURIComponent("Both Mystery AAA Gifts unwrap for 1 hour only! Visit now: " + window.location.href);
-            document.getElementById('calendarRemindBtn').href =
-                `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${fmt(startUtc)}/${fmt(endUtc)}&details=${details}`;
-        }
+            const pageUrl = window.location.href;
+
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//GameFlex Store//Weekend Flash Drop//EN',
+                'CALSCALE:GREGORIAN',
+                'METHOD:PUBLISH',
+                'BEGIN:VEVENT',
+                `UID:gameflex-flashdrop-${startUtc.getTime()}@gameflexstore`,
+                `DTSTAMP:${fmt(new Date())}`,
+                `DTSTART:${fmt(startUtc)}`,
+                `DTEND:${fmt(endUtc)}`,
+                'SUMMARY:GameFlex Saturday Flash Drop (PC + PS5 Deals!)',
+                `DESCRIPTION:Both Mystery AAA Gifts unwrap for 1 hour only! Open GameFlex Store: ${pageUrl}`,
+                `URL:${pageUrl}`,
+                'BEGIN:VALARM',
+                'TRIGGER:-PT10M',
+                'ACTION:DISPLAY',
+                'DESCRIPTION:GameFlex Flash Drop starts in 10 minutes!',
+                'END:VALARM',
+                'BEGIN:VALARM',
+                'TRIGGER:PT0M',
+                'ACTION:DISPLAY',
+                'DESCRIPTION:GameFlex Flash Drop is LIVE NOW!',
+                'END:VALARM',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+            if (isIOS) {
+                window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsContent);
+                showToast("📅 Opening your phone's Calendar...");
+            } else {
+                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'GameFlex-FlashDrop-Reminder.ics';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                showToast("📅 Reminder ready! Tap 'Open' to save in your phone's Calendar app.");
+            }
+        };
 
         window.shareFlashDrop = function() {
             const msg = isLiveNow
@@ -958,9 +1018,10 @@
             document.getElementById('psGameTitle').innerText = 'Mystery PS5 Game';
         }
 
-        // Playful shake when user clicks wrapped gift before 8 PM
+        // Playful shake + subtle haptic tap when user clicks wrapped gift before 8 PM
         window.teaseLockedGift = function(wrapperId, label) {
             if (isLiveNow) return;
+            if (navigator.vibrate) navigator.vibrate(35);
             const el = document.getElementById(wrapperId);
             el.classList.remove('tease-shake');
             void el.offsetWidth;
@@ -1029,6 +1090,7 @@
             psWrap.classList.add('shaking');
 
             setTimeout(() => {
+                if (navigator.vibrate) navigator.vibrate([45, 40, 60]);
                 pcWrap.classList.remove('shaking');
                 pcWrap.classList.add('unwrapped');
                 pcCard.classList.add('is-unwrapped');
@@ -1063,7 +1125,6 @@
         }
 
         // STRICT SATURDAY 8:00 PM – 9:00 PM (1 HR ONLY) IST OR ADMIN FORCE-LIVE
-        let lastCalTarget = 0;
         function tickSchedule() {
             const p = getISTParts();
             const daysUntilSat = (6 - p.day + 7) % 7;
@@ -1078,10 +1139,7 @@
             if (p.day === 6 && p.nowMs >= satEndMs) {
                 nextDropStartMs = satStartMs + 7 * 86400000;
             }
-            if (lastCalTarget !== nextDropStartMs) {
-                lastCalTarget = nextDropStartMs;
-                updateCalendarLink(nextDropStartMs);
-            }
+            nextReminderStartIstMs = nextDropStartMs;
 
             const pill = document.getElementById('liveStatusPill');
             const statusLbl = document.getElementById('liveStatusLabel');
@@ -1091,6 +1149,8 @@
             const daysSep = document.getElementById('daysSep');
             const remindBtn = document.getElementById('calendarRemindBtn');
             const actionRow = document.getElementById('heroActionRow');
+            const caption = document.getElementById('timerCaption');
+            const holoTimer = document.getElementById('holoTimer');
 
             if (shouldBeLive) {
                 isLiveNow = true;
@@ -1098,6 +1158,8 @@
                 statusLbl.innerText = 'GIFTS UNWRAPPED • LIVE FOR 1 HOUR ONLY';
                 sub.innerText = 'Both Mystery Drops Are Live — 1 PC & 1 PlayStation • Grab Your Deal Before the Timer Ends!';
                 strip.innerText = '⚡ FLASH DROP IS LIVE NOW! GRAB BEFORE TIME RUNS OUT ⚡';
+                caption.innerText = 'Offer Disappears In';
+                caption.classList.add('live-cap');
                 daysBlock.style.display = 'none';
                 daysSep.style.display = 'none';
                 remindBtn.style.display = 'none';
@@ -1111,6 +1173,7 @@
                 } else {
                     remMs = dropData.durationMinutes * 60000;
                 }
+                holoTimer.classList.toggle('urgent-ending', remMs <= 300000);
                 document.getElementById('tHours').innerText = pad(remMs / 3600000);
                 document.getElementById('tMins').innerText = pad((remMs / 60000) % 60);
                 document.getElementById('tSecs').innerText = pad((remMs / 1000) % 60);
@@ -1131,6 +1194,9 @@
                 statusLbl.innerText = 'MYSTERY GIFTS WRAPPED • SATURDAY 8:00 PM (1 HR ONLY)';
                 sub.innerText = 'Two Wrapped Mystery AAA Drops — 1 PC & 1 PlayStation • Unwraps Every Saturday at 8:00 PM for 1 Hour Only!';
                 strip.innerText = 'NEXT DUAL GIFT UNWRAP: SATURDAY 8:00 PM – 9:00 PM IST';
+                caption.innerText = 'Unwraps In';
+                caption.classList.remove('live-cap');
+                holoTimer.classList.remove('urgent-ending');
                 daysBlock.style.display = 'block';
                 daysSep.style.display = 'inline';
                 remindBtn.style.display = 'inline-flex';
