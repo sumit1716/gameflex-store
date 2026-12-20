@@ -102,6 +102,19 @@
         .btn-approve { background: #00c853; color: white; padding: 7px 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 11.5px; font-weight: 800; transition: 0.2s; box-shadow: 0 2px 8px rgba(0, 200, 83, 0.3); }
         .btn-approve:hover { background: #00e676; transform: scale(1.03); }
 
+        /* FLASH DROP ADMIN STYLES */
+        .flash-dual-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 16px; }
+        .flash-panel { background: rgba(255,255,255,0.02); border-radius: 10px; padding: 18px; border: 1px solid var(--border-dark); }
+        .flash-panel.pc-panel { border-color: rgba(227, 24, 37, 0.55); }
+        .flash-panel.ps-panel { border-color: rgba(0, 210, 255, 0.55); }
+        .flash-preview-row { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,0.45); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 14px; }
+        .flash-preview-img { width: 72px; height: 48px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border-dark); background: #0b0c10; flex-shrink: 0; }
+        .flash-ctrl-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; background: rgba(255, 183, 3, 0.06); border: 1px dashed rgba(255, 183, 3, 0.45); padding: 16px; border-radius: 10px; margin-bottom: 16px; }
+        .btn-unwrap { background: linear-gradient(90deg, #ff9800, #ffb703); color: #000; border: none; padding: 11px 18px; border-radius: 7px; font-weight: 900; font-size: 12.5px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.6px; transition: 0.25s; box-shadow: 0 4px 16px rgba(255, 183, 3, 0.35); }
+        .btn-unwrap:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(255, 183, 3, 0.55); }
+        .btn-lock { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 11px 16px; border-radius: 7px; font-weight: 800; font-size: 12px; cursor: pointer; text-transform: uppercase; transition: 0.25s; }
+        .btn-lock:hover { background: var(--primary-red); border-color: var(--primary-red); }
+
         /* VOTING CONTROLS */
         .vote-ctrl-wrap { display: flex; flex-direction: column; gap: 6px; }
         .vote-quick-btns { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
@@ -147,7 +160,7 @@
         .game-search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-gray); font-size: 12px; }
 
         @media (max-width: 960px) {
-            .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid-4, .flash-dual-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 768px) {
@@ -166,7 +179,7 @@
             #pageTitle { font-size: 18px; }
 
             .card { padding: 16px 14px; }
-            .stats-grid, .stats-grid-4 { grid-template-columns: 1fr; gap: 12px; }
+            .stats-grid, .stats-grid-4, .flash-dual-grid { grid-template-columns: 1fr; gap: 12px; }
             .category-grid { grid-template-columns: repeat(2, 1fr); }
 
             .form-row { flex-direction: column; gap: 0; margin-bottom: 0; }
@@ -174,7 +187,7 @@
 
             .offer-games-flex { flex-direction: column; gap: 12px; }
             .banner-action-btns { flex-direction: column; gap: 8px; }
-            .btn-update, .btn-remove { width: 100%; font-size: 12.5px; padding: 10px; }
+            .btn-update, .btn-remove, .btn-unwrap, .btn-lock { width: 100%; font-size: 12px; padding: 10px; }
         }
     </style>
 </head>
@@ -199,6 +212,7 @@
             </div>
             <ul class="nav-links">
                 <li class="active" onclick="switchTab('dashboard', this)"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+                <li onclick="switchTab('flashdrop', this)" style="color: #ffb703;"><i class="fa-solid fa-bolt"></i> Flash Drop <span class="nav-badge" id="flashPendingBadge">0</span></li>
                 <li onclick="switchTab('voting', this)" style="color: #00d2ff;"><i class="fa-solid fa-trophy"></i> Voting Board <span class="nav-badge" id="votingPendingBadge">0</span></li>
                 <li onclick="switchTab('customers', this)"><i class="fa-solid fa-users"></i> Access Tracker</li>
                 <li onclick="switchTab('orders', this)" style="color: #FFD700;"><i class="fa-solid fa-gift"></i> Live Orders &amp; Drop</li>
@@ -252,6 +266,191 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
+            </div>
+
+            <!-- 1B. SATURDAY FLASH DROP MANAGER -->
+            <div id="flashdropSection" class="section animate-fade-up" style="display: none;">
+                <div class="stats-grid-4">
+                    <div class="stat-card" style="border-left-color: #ffb703;">
+                        <h4>Gift Status</h4>
+                        <h2 id="fdStatStatus" style="font-size: 17px; color: #ffb703; margin-top: 10px;">WRAPPED 🔒</h2>
+                        <p id="fdStatSub" style="color: var(--text-gray);">Auto: Sat 8 PM IST</p>
+                    </div>
+                    <div class="stat-card" style="border-left-color: var(--primary-red);">
+                        <h4>Pending Approvals</h4>
+                        <h2 id="fdStatPending" style="color: #ff4d5a;">0</h2>
+                        <p style="color: var(--text-gray);">Awaiting verification</p>
+                    </div>
+                    <div class="stat-card" style="border-left-color: var(--ps5-blue);">
+                        <h4>Approved Flash Orders</h4>
+                        <h2 id="fdStatOrders" style="color: var(--ps5-blue);">0</h2>
+                        <p style="color: var(--text-gray);">Verified buyers</p>
+                    </div>
+                    <div class="stat-card" style="border-left-color: #00e676;">
+                        <h4>Flash Drop Revenue</h4>
+                        <h2 id="fdStatRevenue" style="color: #00e676;">₹0</h2>
+                        <p style="color: var(--text-gray);">Counted in Dashboard</p>
+                    </div>
+                </div>
+
+                <!-- LIVE UNWRAP & LOCK CONTROLS -->
+                <div class="card" style="border-color: rgba(255, 183, 3, 0.55);">
+                    <h3 style="color:#ffb703;"><i class="fa-solid fa-bolt" style="margin-right:7px;"></i> Step 1: Live Unwrap Control (flashdrop.html)</h3>
+                    <div class="flash-ctrl-bar">
+                        <div>
+                            <strong style="font-size:13.5px; color:#fff;" id="fdLiveBannerText">Gifts are currently WRAPPED (Auto-unlocks Saturday 8:00 PM IST for 1 Hour)</strong>
+                            <div style="font-size:11.5px; color:var(--text-gray); margin-top:4px;">Yahan se aap kabhi bhi live gift unwrap animation chala sakte ho ya turant wapas lock kar sakte ho.</div>
+                        </div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="button" class="btn-unwrap" onclick="triggerFlashUnwrapNow()"><i class="fa-solid fa-gift"></i> Unwrap Live Now (1 Hr)</button>
+                            <button type="button" class="btn-lock" onclick="lockFlashDropNow()"><i class="fa-solid fa-lock"></i> Wrap &amp; Lock Back</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FLASH DROP PAYMENT APPROVALS -->
+                <div class="card" style="border-color: rgba(0, 230, 118, 0.45);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                        <h3 style="color:#00e676; margin:0;"><i class="fa-solid fa-money-check-dollar" style="margin-right:7px;"></i> Step 2: Flash Drop Buyer Orders &amp; Approvals</h3>
+                        <span style="font-size:11.5px; color:var(--text-gray); font-weight:600;">Approve karte hi user ko tokens milenge aur Dashboard total revenue mein jud jayega</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date &amp; Time</th>
+                                    <th>Customer Details</th>
+                                    <th>Flash Drop Game</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="flashDropPaymentsTable">
+                                <tr><td colspan="6" style="text-align: center; color: gray;">No Flash Drop orders yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CONFIGURE PC & PS5 FLASH DROP GAMES -->
+                <div class="card" style="border-color: rgba(0, 210, 255, 0.45);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <h3 style="color:var(--ps5-blue); margin:0;"><i class="fa-solid fa-gamepad" style="margin-right:7px;"></i> Step 3: Set PC &amp; PlayStation Mystery Games</h3>
+                            <p style="font-size:11.5px; color:var(--text-gray); margin:4px 0 0 0;">Games DB se select karo ya manually details bharo — save karte hi flashdrop.html par sync ho jayega.</p>
+                        </div>
+                        <button type="button" class="btn-delete" style="padding:8px 14px;" onclick="deleteFlashDropConfig()">
+                            <i class="fa-solid fa-trash"></i> Delete / Clear Drop
+                        </button>
+                    </div>
+
+                    <form id="flashDropConfigForm">
+                        <div class="flash-dual-grid">
+                            <!-- PC GAME CONFIG -->
+                            <div class="flash-panel pc-panel">
+                                <h4 style="font-family:'Orbitron',sans-serif; font-size:13px; color:var(--primary-red); margin:0 0 12px 0; text-transform:uppercase;"><i class="fa-solid fa-desktop"></i> PC Flash Drop Game</h4>
+                                <div class="flash-preview-row">
+                                    <img id="fdPcPreviewImg" class="flash-preview-img" src="logo.png" alt="PC Preview" onerror="this.src='logo.png'">
+                                    <div style="min-width:0; flex:1;">
+                                        <div id="fdPcPreviewTitle" style="font-weight:800; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Not Set</div>
+                                        <div id="fdPcPreviewPrice" style="font-size:11.5px; color:#00e676; font-weight:700;">₹0</div>
+                                    </div>
+                                    <button type="button" class="btn-delete" style="padding:5px 9px; font-size:10.5px;" onclick="clearSingleFlashSide('pc')" title="Clear PC Game"><i class="fa-solid fa-eraser"></i></button>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quick Pick from PC Games DB</label>
+                                    <select id="fdPcQuickPick" onchange="autoFillFlashGame('pc', this.value)">
+                                        <option value="">-- Select PC Game --</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>PC Game Title *</label>
+                                    <input type="text" id="fdPcTitle" required placeholder="e.g. RED DEAD REDEMPTION 2" oninput="updateFlashPreview('pc')">
+                                </div>
+                                <div class="form-group">
+                                    <label>Subtitle</label>
+                                    <input type="text" id="fdPcSub" placeholder="Full PC Digital Access • Instant Delivery">
+                                </div>
+                                <div class="form-group">
+                                    <label>Cover Image URL *</label>
+                                    <input type="url" id="fdPcImage" required placeholder="https://..." oninput="updateFlashPreview('pc')">
+                                </div>
+                                <div class="form-row" style="margin-bottom:0;">
+                                    <div class="form-group" style="min-width:120px; margin-bottom:0;">
+                                        <label style="color:#00e676;">Flash Price (₹) *</label>
+                                        <input type="number" id="fdPcPrice" required min="1" placeholder="199" oninput="updateFlashPreview('pc')">
+                                    </div>
+                                    <div class="form-group" style="min-width:120px; margin-bottom:0;">
+                                        <label>MRP (₹)</label>
+                                        <input type="number" id="fdPcMrp" min="0" placeholder="2999" oninput="updateFlashPreview('pc')">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PLAYSTATION GAME CONFIG -->
+                            <div class="flash-panel ps-panel">
+                                <h4 style="font-family:'Orbitron',sans-serif; font-size:13px; color:var(--ps5-blue); margin:0 0 12px 0; text-transform:uppercase;"><i class="fa-brands fa-playstation"></i> PS5 / PS4 Flash Drop Game</h4>
+                                <div class="flash-preview-row">
+                                    <img id="fdPsPreviewImg" class="flash-preview-img" src="logo.png" alt="PS Preview" onerror="this.src='logo.png'">
+                                    <div style="min-width:0; flex:1;">
+                                        <div id="fdPsPreviewTitle" style="font-weight:800; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Not Set</div>
+                                        <div id="fdPsPreviewPrice" style="font-size:11.5px; color:#00e676; font-weight:700;">₹0</div>
+                                    </div>
+                                    <button type="button" class="btn-delete" style="padding:5px 9px; font-size:10.5px;" onclick="clearSingleFlashSide('ps')" title="Clear PS Game"><i class="fa-solid fa-eraser"></i></button>
+                                </div>
+                                <div class="form-group">
+                                    <label>Quick Pick from PlayStation Games DB</label>
+                                    <select id="fdPsQuickPick" onchange="autoFillFlashGame('ps', this.value)">
+                                        <option value="">-- Select PS5 / PS4 Game --</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>PlayStation Game Title *</label>
+                                    <input type="text" id="fdPsTitle" required placeholder="e.g. GOD OF WAR RAGNAROK" oninput="updateFlashPreview('ps')">
+                                </div>
+                                <div class="form-group">
+                                    <label>Subtitle</label>
+                                    <input type="text" id="fdPsSub" placeholder="PS5 / PS4 Flash Edition • Instant Delivery">
+                                </div>
+                                <div class="form-group">
+                                    <label>Cover Image URL *</label>
+                                    <input type="url" id="fdPsImage" required placeholder="https://..." oninput="updateFlashPreview('ps')">
+                                </div>
+                                <div class="form-row" style="margin-bottom:0;">
+                                    <div class="form-group" style="min-width:120px; margin-bottom:0;">
+                                        <label style="color:#00e676;">Flash Price (₹) *</label>
+                                        <input type="number" id="fdPsPrice" required min="1" placeholder="399" oninput="updateFlashPreview('ps')">
+                                    </div>
+                                    <div class="form-group" style="min-width:120px; margin-bottom:0;">
+                                        <label>MRP (₹)</label>
+                                        <input type="number" id="fdPsMrp" min="0" placeholder="4999" oninput="updateFlashPreview('ps')">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SCHEDULE & UPI SETTINGS -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Saturday Auto-Start Hour (24-hr IST, 20 = 8 PM)</label>
+                                <input type="number" id="fdStartHour" min="0" max="23" value="20" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Duration (Minutes, 60 = 1 Hour)</label>
+                                <input type="number" id="fdDurationMins" min="10" max="180" value="60" required>
+                            </div>
+                            <div class="form-group">
+                                <label>UPI ID for Flash Checkout</label>
+                                <input type="text" id="fdUpiId" value="8307105368@fam" required placeholder="yourupi@bank">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="saveFlashDropBtn" style="width:100%; background:#00c853; color:#000; box-shadow: 0 4px 16px rgba(0,200,83,0.35);">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Flash Drop Games &amp; Settings
+                        </button>
+                    </form>
                 </div>
             </div>
 
@@ -774,6 +973,15 @@
             return false;
         }
 
+        function isFlashDropBooking(order) {
+            if (!order) return false;
+            if (order.source === 'flash_drop') return true;
+            if (Array.isArray(order.items)) {
+                return order.items.some(i => (i.title || '').toLowerCase().includes('flash drop'));
+            }
+            return false;
+        }
+
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 const userEmail = user.email ? user.email.trim().toLowerCase() : "";
@@ -804,6 +1012,7 @@
         });
 
         let allOrders = [], allGames = [], allPreOrders = [], allVoteDocs = [], customersArray = [];
+        let currentFlashDropDoc = null;
         window.allUsers = [];
         window.currentFeaturedGames = [];
         let bannerUnsubscribe = null;
@@ -819,6 +1028,7 @@
             element.classList.add('active');
             const titles = {
                 'dashboard': 'Dashboard & Report',
+                'flashdrop': 'Weekend Flash Drop Manager',
                 'voting': 'Voting Board & Requests',
                 'customers': 'Customer Access Tracker',
                 'orders': 'Live Orders & LootDrop',
@@ -874,6 +1084,267 @@
                 document.getElementById('rentalEndDateGroup').style.display = 'none';
             }
         };
+
+        // ==========================================
+        // FLASH DROP MANAGER & PAYMENT APPROVALS
+        // ==========================================
+        function populateFlashDropQuickPicks() {
+            const pcSel = document.getElementById('fdPcQuickPick');
+            const psSel = document.getElementById('fdPsQuickPick');
+            if (!pcSel || !psSel) return;
+            pcSel.innerHTML = '<option value="">-- Select PC Game --</option>';
+            psSel.innerHTML = '<option value="">-- Select PS5 / PS4 Game --</option>';
+
+            allGames.forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g.id;
+                opt.textContent = `${g.title} (${g.platform})`;
+                if (g.platform === 'PC') pcSel.appendChild(opt);
+                else psSel.appendChild(opt);
+            });
+        }
+
+        window.autoFillFlashGame = function(side, gameId) {
+            if (!gameId) return;
+            const g = allGames.find(x => x.id === gameId);
+            if (!g) return;
+            if (side === 'pc') {
+                document.getElementById('fdPcTitle').value = g.title || '';
+                document.getElementById('fdPcSub').value = 'Full PC Digital Access • Instant Delivery';
+                document.getElementById('fdPcImage').value = g.image || '';
+                document.getElementById('fdPcPrice').value = g.price || 199;
+                document.getElementById('fdPcMrp').value = g.originalPrice || g.price || 2999;
+                updateFlashPreview('pc');
+            } else {
+                document.getElementById('fdPsTitle').value = g.title || '';
+                document.getElementById('fdPsSub').value = `${g.platform || 'PS5 / PS4'} Flash Edition • Instant Delivery`;
+                document.getElementById('fdPsImage').value = g.image || '';
+                document.getElementById('fdPsPrice').value = g.rentalPrice || g.permanentPrice || g.price || 399;
+                document.getElementById('fdPsMrp').value = g.originalPrice || g.permanentPrice || 4999;
+                updateFlashPreview('ps');
+            }
+        };
+
+        window.updateFlashPreview = function(side) {
+            if (side === 'pc') {
+                const t = document.getElementById('fdPcTitle').value.trim() || 'Not Set';
+                const img = document.getElementById('fdPcImage').value.trim() || 'logo.png';
+                const pr = Number(document.getElementById('fdPcPrice').value || 0);
+                const mrp = Number(document.getElementById('fdPcMrp').value || 0);
+                document.getElementById('fdPcPreviewTitle').innerText = t;
+                document.getElementById('fdPcPreviewImg').src = img;
+                document.getElementById('fdPcPreviewPrice').innerText = mrp > pr ? `₹${pr} (MRP ₹${mrp})` : `₹${pr}`;
+            } else {
+                const t = document.getElementById('fdPsTitle').value.trim() || 'Not Set';
+                const img = document.getElementById('fdPsImage').value.trim() || 'logo.png';
+                const pr = Number(document.getElementById('fdPsPrice').value || 0);
+                const mrp = Number(document.getElementById('fdPsMrp').value || 0);
+                document.getElementById('fdPsPreviewTitle').innerText = t;
+                document.getElementById('fdPsPreviewImg').src = img;
+                document.getElementById('fdPsPreviewPrice').innerText = mrp > pr ? `₹${pr} (MRP ₹${mrp})` : `₹${pr}`;
+            }
+        };
+
+        window.clearSingleFlashSide = function(side) {
+            if (side === 'pc') {
+                document.getElementById('fdPcQuickPick').value = '';
+                document.getElementById('fdPcTitle').value = '';
+                document.getElementById('fdPcSub').value = '';
+                document.getElementById('fdPcImage').value = '';
+                document.getElementById('fdPcPrice').value = '';
+                document.getElementById('fdPcMrp').value = '';
+                updateFlashPreview('pc');
+            } else {
+                document.getElementById('fdPsQuickPick').value = '';
+                document.getElementById('fdPsTitle').value = '';
+                document.getElementById('fdPsSub').value = '';
+                document.getElementById('fdPsImage').value = '';
+                document.getElementById('fdPsPrice').value = '';
+                document.getElementById('fdPsMrp').value = '';
+                updateFlashPreview('ps');
+            }
+        };
+
+        function updateFlashDropStatusUI() {
+            const d = currentFlashDropDoc || {};
+            const isManualLive = Boolean(d.forceLive) && (!d.forceEndTime || Date.now() < Number(d.forceEndTime));
+            const stEl = document.getElementById('fdStatStatus');
+            const subEl = document.getElementById('fdStatSub');
+            const banEl = document.getElementById('fdLiveBannerText');
+            const hr = Number(d.startHour ?? 20);
+            const dur = Number(d.durationMinutes ?? 60);
+
+            if (isManualLive) {
+                stEl.innerText = 'LIVE UNWRAPPED ⚡';
+                stEl.style.color = '#00e676';
+                const minsLeft = d.forceEndTime ? Math.max(1, Math.ceil((Number(d.forceEndTime) - Date.now()) / 60000)) : dur;
+                subEl.innerText = `Manual Live (~${minsLeft}m left)`;
+                banEl.innerHTML = `<span style="color:#00e676;">⚡ GIFTS ARE CURRENTLY UNWRAPPED &amp; LIVE on flashdrop.html!</span>`;
+            } else {
+                stEl.innerText = 'WRAPPED 🔒';
+                stEl.style.color = '#ffb703';
+                subEl.innerText = `Auto: Sat ${hr}:00 IST (${dur}m)`;
+                banEl.innerText = `Gifts are currently WRAPPED (Auto-unlocks Saturday at ${hr}:00 IST for ${dur} mins)`;
+            }
+        }
+
+        function renderFlashDropPayments() {
+            const tbody = document.getElementById('flashDropPaymentsTable');
+            if (!tbody) return;
+            const flashOrders = allOrders.filter(o => isFlashDropBooking(o));
+
+            let pendingCount = 0, approvedCount = 0, flashRev = 0;
+            flashOrders.forEach(o => {
+                if (o.status === 'Pending Verification') pendingCount++;
+                else if (o.status !== 'Cancelled' && o.status !== 'Rejected') {
+                    approvedCount++;
+                    flashRev += Number(o.totalAmount || 0);
+                }
+            });
+
+            document.getElementById('fdStatPending').innerText = pendingCount;
+            document.getElementById('fdStatOrders').innerText = approvedCount;
+            document.getElementById('fdStatRevenue').innerText = '₹' + flashRev.toLocaleString('en-IN');
+
+            const badge = document.getElementById('flashPendingBadge');
+            if (badge) {
+                badge.innerText = pendingCount;
+                badge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+            }
+
+            tbody.innerHTML = '';
+            if (flashOrders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:gray;">No Flash Drop orders yet.</td></tr>';
+                return;
+            }
+
+            flashOrders.forEach(order => {
+                const itemsStr = order.items ? order.items.map(i => escapeHtml(i.title)).join(', ') : 'Saturday Flash Drop';
+                const dateStr = order.dateObj ? `${order.dateObj.toLocaleDateString()} ${order.dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'Just now';
+                let statusHtml = '', actionHtml = '';
+
+                if (order.status === "Pending Verification") {
+                    statusHtml = `<span class="status-badge status-pending"><i class="fa-regular fa-clock"></i> Pending</span>`;
+                    actionHtml = `<button class="btn-approve" onclick="approveFlashPayment('${order.id}', '${order.userId || ''}', ${Number(order.totalAmount || 0)})"><i class="fa-solid fa-check"></i> Approve</button>
+                                  <button class="btn-delete" style="margin-left:4px;" onclick="rejectFlashPayment('${order.id}')"><i class="fa-solid fa-xmark"></i> Reject</button>`;
+                } else if (order.status === "Cancelled" || order.status === "Rejected") {
+                    statusHtml = `<span class="status-badge status-cancelled"><i class="fa-solid fa-ban"></i> Cancelled</span>`;
+                    actionHtml = `<button class="btn-delete" onclick="deleteFlashBooking('${order.id}')"><i class="fa-solid fa-trash"></i></button>`;
+                } else {
+                    statusHtml = `<span class="status-badge status-completed"><i class="fa-solid fa-check-double"></i> Approved</span>`;
+                    actionHtml = `<span style="color:#00e676; font-size:11.5px; font-weight:700;">Added to Dashboard &amp; Tokens Sent</span>`;
+                }
+
+                tbody.innerHTML += `<tr>
+                    <td style="font-size:11.5px; white-space:nowrap;">${dateStr}</td>
+                    <td><strong>${escapeHtml(order.userName || 'Guest')}</strong><br><small style="color:gray;">${escapeHtml(order.userEmail || '')}</small></td>
+                    <td style="font-size:12px; color:#ddd; max-width:230px;">${itemsStr}</td>
+                    <td style="color:#00e676; font-weight:800;">₹${Number(order.totalAmount || 0).toLocaleString('en-IN')}</td>
+                    <td>${statusHtml}</td>
+                    <td style="white-space:nowrap;">${actionHtml}</td>
+                </tr>`;
+            });
+        }
+
+        window.approveFlashPayment = async function(bookingId, userId, totalAmount) {
+            if (!confirm(`Confirm Flash Drop payment of ₹${totalAmount} received?\n\nApprove karte hi order Completed hoga, tokens milenge aur Dashboard revenue mein add ho jayega.`)) return;
+            try {
+                await window.updateDoc(window.doc(window.db, "bookings", bookingId), { status: "Completed" });
+                const earnedTokens = Math.floor(totalAmount / 100) * 10;
+                if (earnedTokens > 0 && userId) {
+                    await window.setDoc(window.doc(window.db, "users", userId), { tokens: window.increment(earnedTokens) }, { merge: true });
+                }
+                alert(`✅ Flash Drop Payment Approved! Dashboard mein revenue update ho gaya (+${earnedTokens} tokens credited).`);
+            } catch (e) { alert("❌ Failed to approve Flash Drop payment."); }
+        };
+
+        window.rejectFlashPayment = async function(bookingId) {
+            if (!confirm("Reject / Cancel this Flash Drop order?")) return;
+            try { await window.updateDoc(window.doc(window.db, "bookings", bookingId), { status: "Cancelled" }); } catch (e) { alert("❌ Failed."); }
+        };
+
+        window.deleteFlashBooking = async function(bookingId) {
+            if (!confirm("Permanently delete this cancelled Flash Drop order?")) return;
+            try { await window.deleteDoc(window.doc(window.db, "bookings", bookingId)); } catch (e) { alert("❌ Failed."); }
+        };
+
+        window.triggerFlashUnwrapNow = async function() {
+            const pcTitle = document.getElementById('fdPcTitle').value.trim();
+            const psTitle = document.getElementById('fdPsTitle').value.trim();
+            if (!pcTitle || !psTitle) {
+                return alert("⚠️ Pehle neeche Step 3 mein PC aur PS5 dono games set karke Save kar lo!");
+            }
+            const durationMins = Number(document.getElementById('fdDurationMins').value) || 60;
+            if (!confirm(`🎁 Live Unwrap chalu karna hai?\n\nAbhi flashdrop.html par sabhi users ke liye dono gift wrappers unwrap ho jayenge aur ${durationMins} minute baad apne aap wapas lock ho jayenge!`)) return;
+            try {
+                await window.setDoc(window.doc(window.db, "settings", "flash_drop"), {
+                    forceLive: true,
+                    forceEndTime: Date.now() + (durationMins * 60 * 1000),
+                    updatedAt: window.serverTimestamp()
+                }, { merge: true });
+                alert("⚡ Gifts UNWRAPPED LIVE! Ab flashdrop.html par dono games live reveal ho rahe hain.");
+            } catch (e) { alert("❌ Failed to unwrap live."); }
+        };
+
+        window.lockFlashDropNow = async function() {
+            if (!confirm("🔒 Gifts wapas wrap/lock karne hain?\n\nflashdrop.html par turant offer chhup jayega aur wrapped gift box dikhne lagega.")) return;
+            try {
+                await window.setDoc(window.doc(window.db, "settings", "flash_drop"), {
+                    forceLive: false,
+                    forceEndTime: 0,
+                    updatedAt: window.serverTimestamp()
+                }, { merge: true });
+                alert("🔒 Flash Drop Wrapped & Locked!");
+            } catch (e) { alert("❌ Failed to lock."); }
+        };
+
+        window.deleteFlashDropConfig = async function() {
+            if (!confirm("⚠️ Delete / Clear Flash Drop?\n\nIsse dono saved games delete ho jayenge aur Flash Drop wapas locked default state mein chala jayega.")) return;
+            try {
+                await window.deleteDoc(window.doc(window.db, "settings", "flash_drop"));
+                document.getElementById('flashDropConfigForm').reset();
+                document.getElementById('fdStartHour').value = 20;
+                document.getElementById('fdDurationMins').value = 60;
+                document.getElementById('fdUpiId').value = '8307105368@fam';
+                updateFlashPreview('pc');
+                updateFlashPreview('ps');
+                alert("✅ Flash Drop games cleared!");
+            } catch (e) { alert("❌ Failed to delete."); }
+        };
+
+        document.getElementById('flashDropConfigForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('saveFlashDropBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+            const payload = {
+                pcTitle: document.getElementById('fdPcTitle').value.trim(),
+                pcSub: document.getElementById('fdPcSub').value.trim() || 'Full PC Digital Access • Instant Delivery',
+                pcImage: document.getElementById('fdPcImage').value.trim(),
+                pcPrice: Number(document.getElementById('fdPcPrice').value) || 0,
+                pcMrp: Number(document.getElementById('fdPcMrp').value) || 0,
+                psTitle: document.getElementById('fdPsTitle').value.trim(),
+                psSub: document.getElementById('fdPsSub').value.trim() || 'PS5 / PS4 Flash Edition • Instant Delivery',
+                psImage: document.getElementById('fdPsImage').value.trim(),
+                psPrice: Number(document.getElementById('fdPsPrice').value) || 0,
+                psMrp: Number(document.getElementById('fdPsMrp').value) || 0,
+                startHour: Number(document.getElementById('fdStartHour').value ?? 20),
+                durationMinutes: Number(document.getElementById('fdDurationMins').value ?? 60),
+                upiId: document.getElementById('fdUpiId').value.trim() || '8307105368@fam',
+                updatedAt: window.serverTimestamp()
+            };
+
+            try {
+                await window.setDoc(window.doc(window.db, "settings", "flash_drop"), payload, { merge: true });
+                alert("✅ Flash Drop Games & Settings Saved! Saturday 8 PM (ya Unwrap button dabate hi) live show honge.");
+            } catch (err) {
+                alert("❌ Failed to save Flash Drop settings.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Flash Drop Games &amp; Settings';
+            }
+        });
 
         // ==========================================
         // VOTING BOARD & SUNDAY PAYMENT APPROVALS
@@ -1257,6 +1728,35 @@
         fileInput.addEventListener('change', () => { if (fileInput.files.length > 0) document.getElementById('dropZoneText').innerHTML = `<span style="color:#00e676;"><i class="fa-solid fa-check-circle"></i> File Ready (${(fileInput.files[0].size / 1024).toFixed(0)} KB)</span>`; });
 
         function initializeAdminPanelData() {
+            // FLASH DROP REALTIME LISTENER
+            onSnapshot(doc(db, "settings", "flash_drop"), (snap) => {
+                if (snap.exists()) {
+                    const d = snap.data();
+                    currentFlashDropDoc = d;
+                    document.getElementById('fdPcTitle').value = d.pcTitle || '';
+                    document.getElementById('fdPcSub').value = d.pcSub || '';
+                    document.getElementById('fdPcImage').value = d.pcImage || '';
+                    document.getElementById('fdPcPrice').value = d.pcPrice ?? '';
+                    document.getElementById('fdPcMrp').value = d.pcMrp ?? '';
+
+                    document.getElementById('fdPsTitle').value = d.psTitle || '';
+                    document.getElementById('fdPsSub').value = d.psSub || '';
+                    document.getElementById('fdPsImage').value = d.psImage || '';
+                    document.getElementById('fdPsPrice').value = d.psPrice ?? '';
+                    document.getElementById('fdPsMrp').value = d.psMrp ?? '';
+
+                    document.getElementById('fdStartHour').value = d.startHour ?? 20;
+                    document.getElementById('fdDurationMins').value = d.durationMinutes ?? 60;
+                    document.getElementById('fdUpiId').value = d.upiId || '8307105368@fam';
+                } else {
+                    currentFlashDropDoc = null;
+                }
+                updateFlashPreview('pc');
+                updateFlashPreview('ps');
+                updateFlashDropStatusUI();
+            });
+            setInterval(updateFlashDropStatusUI, 30000);
+
             onSnapshot(collection(db, "game_requests"), (snap) => { allVoteDocs = []; snap.forEach(d => allVoteDocs.push({ id: d.id, ...d.data() })); renderVotingAdmin(); });
             onSnapshot(query(collection(db, "customer_access"), orderBy("createdAt", "desc")), (snap) => {
                 customersArray = []; snap.forEach(d => customersArray.push({ id: d.id, ...d.data() }));
@@ -1274,7 +1774,7 @@
             onSnapshot(collection(db, "users"), (snap) => { window.allUsers = []; snap.forEach(d => window.allUsers.push({ id: d.id, ...d.data() })); document.getElementById('statTotalRegUsers').innerText = window.allUsers.length; filterDashboardData(); });
             onSnapshot(query(collection(db, "bookings"), orderBy("createdAt", "desc")), (snap) => {
                 allOrders = []; snap.forEach(d => { const data = d.data(); allOrders.push({ id: d.id, ...data, dateObj: data.createdAt && typeof data.createdAt.toDate === 'function' ? data.createdAt.toDate() : new Date() }); });
-                renderAllOrdersTable(); renderSundayVotePayments(); updateVotingSidebarBadge(); filterDashboardData();
+                renderAllOrdersTable(); renderFlashDropPayments(); renderSundayVotePayments(); updateVotingSidebarBadge(); filterDashboardData();
             });
             onSnapshot(query(collection(db, "gacha_requests"), where("status", "==", "pending")), (snap) => {
                 const tb = document.getElementById('gachaPaymentTable'); tb.innerHTML = '';
@@ -1296,7 +1796,7 @@
             });
             onSnapshot(query(collection(db, "games"), orderBy("addedOn", "desc")), (snap) => {
                 allGames = []; snap.forEach(d => allGames.push({ id: d.id, ...d.data() }));
-                renderAdminGamesTable(); renderOfferGameSelection(); populateVoteQuickPick();
+                renderAdminGamesTable(); renderOfferGameSelection(); populateVoteQuickPick(); populateFlashDropQuickPicks();
             });
             onSnapshot(query(collection(db, "preorders"), orderBy("addedOn", "desc")), (snap) => {
                 allPreOrders = []; snap.forEach(d => allPreOrders.push({ id: d.id, ...d.data() })); renderAdminPOTable();
