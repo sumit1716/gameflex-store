@@ -69,19 +69,22 @@
         .logo-text .top { font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 900; color: #fff; line-height: 1; letter-spacing: 1px; }
         .logo-text .bottom { font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 700; color: var(--primary-red); letter-spacing: 3px; margin-top: 2px; }
 
-        .nav-links { order: 2; display: flex; align-items: center; gap: 18px; list-style: none; }
-        .nav-links li a { color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600; transition: 0.25s; }
+        .nav-links { order: 2; display: flex; align-items: center; gap: 14px; list-style: none; }
+        .nav-links li a { color: #fff; text-decoration: none; font-size: 12px; font-weight: 600; transition: 0.25s; white-space: nowrap; }
         .nav-links li a:hover, .nav-links li.active a { color: var(--primary-red); }
 
-        /* DEDICATED VOTING BUTTON IN NAVBAR */
-        .nav-vote-btn { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 183, 3, 0.12); border: 1px solid rgba(255, 183, 3, 0.5); color: #ffb703 !important; padding: 5px 11px; border-radius: 20px; font-size: 12px !important; font-weight: 800 !important; white-space: nowrap; transition: var(--hover-transition); }
-        .nav-vote-btn:hover { background: #ffb703; color: #000 !important; box-shadow: 0 0 14px rgba(255, 183, 3, 0.5); transform: translateY(-1px); }
-        .nav-vote-live { font-size: 8.5px; background: var(--primary-red); color: #fff; padding: 1px 5px; border-radius: 4px; font-weight: 900; }
+        /* DEDICATED FLASH DROP & VOTING BUTTONS IN NAVBAR */
+        .nav-flash-btn { display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(90deg, rgba(227, 24, 37, 0.22), rgba(255, 183, 3, 0.16)); border: 1px solid rgba(227, 24, 37, 0.75); color: #ffb703 !important; padding: 5px 11px; border-radius: 20px; font-size: 11.5px !important; font-weight: 800 !important; white-space: nowrap; transition: var(--hover-transition); box-shadow: 0 0 12px rgba(227, 24, 37, 0.3); }
+        .nav-flash-btn:hover { background: var(--primary-red); color: #fff !important; box-shadow: 0 0 16px rgba(227, 24, 37, 0.65); transform: translateY(-1px); }
 
-        .search-container { order: 3; position: relative; display: flex; align-items: center; margin: 0 14px; flex: 1; max-width: 340px; }
-        .search-input { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: #fff; padding: 8px 36px 8px 14px; border-radius: 20px; outline: none; transition: 0.3s; font-size: 12px; }
+        .nav-vote-btn { display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 183, 3, 0.12); border: 1px solid rgba(255, 183, 3, 0.5); color: #ffb703 !important; padding: 5px 10px; border-radius: 20px; font-size: 11.5px !important; font-weight: 800 !important; white-space: nowrap; transition: var(--hover-transition); }
+        .nav-vote-btn:hover { background: #ffb703; color: #000 !important; box-shadow: 0 0 14px rgba(255, 183, 3, 0.5); transform: translateY(-1px); }
+        .nav-vote-live { font-size: 8px; background: var(--primary-red); color: #fff; padding: 1px 5px; border-radius: 4px; font-weight: 900; }
+
+        .search-container { order: 3; position: relative; display: flex; align-items: center; margin: 0 12px; flex: 1; max-width: 280px; }
+        .search-input { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: #fff; padding: 8px 34px 8px 13px; border-radius: 20px; outline: none; transition: 0.3s; font-size: 12px; }
         .search-input:focus { border-color: var(--primary-red); background: rgba(0,0,0,0.8); box-shadow: 0 0 12px rgba(227,24,37,0.2); }
-        .search-icon { position: absolute; right: 13px; color: var(--text-gray); font-size: 13px; pointer-events: none; }
+        .search-icon { position: absolute; right: 12px; color: var(--text-gray); font-size: 13px; pointer-events: none; }
         .search-dropdown { position: absolute; top: 115%; right: 0; width: 100%; min-width: 260px; background: rgba(18,20,26,0.98); border: 1px solid var(--border-dark); border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.9); overflow: hidden; display: none; z-index: 200; max-height: 320px; overflow-y: auto; }
         .search-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--border-dark); cursor: pointer; transition: 0.2s; text-decoration: none; }
         .search-item:hover { background: rgba(227,24,37,0.1); padding-left: 16px; border-left: 3px solid var(--primary-red); }
@@ -206,6 +209,70 @@
         .cat-card h3 { font-size: 15px; margin-bottom: 10px; }
         .cat-arrow { width: 30px; height: 30px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: inline-flex; justify-content: center; align-items: center; font-size: 12px; transition: 0.3s; }
         .cat-card:hover .cat-arrow { background: var(--primary-red); border-color: var(--primary-red); transform: translateX(4px); }
+
+        /* HOMEPAGE SATURDAY FLASH DROP BANNER */
+        .flash-home-section { padding: 10px 5% 32px; }
+        .flash-home-card {
+            max-width: 1180px; margin: 0 auto; position: relative; overflow: hidden;
+            background: radial-gradient(circle at 15% 50%, rgba(227, 24, 37, 0.22), transparent 48%),
+                        radial-gradient(circle at 85% 50%, rgba(31, 106, 255, 0.22), transparent 48%),
+                        linear-gradient(145deg, #131622, #0b0c12);
+            border: 1.5px solid rgba(227, 24, 37, 0.55); border-radius: 18px;
+            padding: 26px 28px; display: flex; justify-content: space-between; align-items: center;
+            gap: 24px; flex-wrap: wrap;
+            box-shadow: 0 16px 40px rgba(0,0,0,0.65), 0 0 26px rgba(227, 24, 37, 0.14);
+        }
+        .flash-home-left { flex: 1; min-width: 260px; }
+        .flash-home-badge {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(255, 183, 3, 0.14); border: 1px solid rgba(255, 183, 3, 0.5);
+            color: var(--gold); font-size: 10px; font-weight: 900; padding: 4px 12px;
+            border-radius: 20px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px;
+        }
+        .flash-home-badge.live-now { background: rgba(227, 24, 37, 0.2); border-color: #ff4d5a; color: #ff6b74; }
+        .flash-home-left h2 { font-family: 'Orbitron', sans-serif; font-size: 25px; font-weight: 900; font-style: italic; text-transform: uppercase; margin-bottom: 8px; }
+        .flash-home-left h2 span { color: var(--primary-red); }
+        .flash-home-left p { font-size: 13px; color: #cbd5e1; line-height: 1.55; max-width: 560px; margin-bottom: 14px; }
+        .flash-home-timer {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.12);
+            padding: 7px 14px; border-radius: 24px; font-size: 12px; font-weight: 700;
+            color: #fff; margin-bottom: 16px;
+        }
+        .flash-home-timer strong { font-family: 'Orbitron', sans-serif; color: var(--gold); letter-spacing: 0.6px; }
+        .flash-home-cta {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(90deg, #c1121d, var(--primary-red), #ff3b47);
+            color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 8px;
+            font-family: 'Orbitron', sans-serif; font-size: 12.5px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.8px; transition: var(--hover-transition);
+            box-shadow: 0 6px 22px rgba(227, 24, 37, 0.45);
+        }
+        .flash-home-cta:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 28px rgba(227, 24, 37, 0.65); }
+
+        .flash-home-gifts { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+        .mini-gift-box {
+            width: 142px; padding: 16px 12px; border-radius: 14px; text-align: center;
+            text-decoration: none; color: #fff; transition: var(--hover-transition); position: relative;
+        }
+        .mini-gift-box.pc-gift {
+            background: linear-gradient(145deg, rgba(168, 16, 27, 0.35), rgba(18, 20, 26, 0.95));
+            border: 1.5px solid rgba(227, 24, 37, 0.6); box-shadow: 0 8px 22px rgba(227, 24, 37, 0.16);
+        }
+        .mini-gift-box.ps-gift {
+            background: linear-gradient(145deg, rgba(22, 73, 184, 0.35), rgba(18, 20, 26, 0.95));
+            border: 1.5px solid rgba(31, 106, 255, 0.65); box-shadow: 0 8px 22px rgba(31, 106, 255, 0.18);
+        }
+        .mini-gift-box:hover { transform: translateY(-5px); }
+        .mini-gift-icon {
+            width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+            background: rgba(0,0,0,0.45);
+        }
+        .pc-gift .mini-gift-icon { border: 2px solid var(--gold); color: var(--gold); }
+        .ps-gift .mini-gift-icon { border: 2px solid #00d2ff; color: #00d2ff; }
+        .mini-gift-title { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 900; margin-bottom: 3px; }
+        .mini-gift-sub { font-size: 10px; color: var(--text-gray); font-weight: 700; }
 
         /* LOOTDROP */
         .gacha-section { --g-color: #e31825; --g-glow: 0 0 30px rgba(227,24,37,0.7); margin: 28px 5%; background: linear-gradient(180deg, #11141c, #08090d); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 34px 20px; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
@@ -354,15 +421,15 @@
             .login-btn, .admin-link-btn, .icon-btn { padding: 7px; border-radius: 50%; width: 36px; height: 36px; justify-content: center; font-size: 14px; background: rgba(255,255,255,0.05); border: 1px solid transparent; color: #fff; }
             .search-container { grid-area: search; width: 100%; margin: 0; max-width: 100%; }
 
-            .nav-links { grid-area: links; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; overflow-x: visible; padding: 8px 0 10px; border-top: 1px solid rgba(255,255,255,0.05); gap: 8px 12px; }
+            .nav-links { grid-area: links; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; overflow-x: visible; padding: 8px 0 10px; border-top: 1px solid rgba(255,255,255,0.05); gap: 8px 10px; }
             .nav-links li { flex: 0 0 auto; }
-            .nav-links li a { font-size: 11.5px; }
-            .nav-vote-btn { padding: 3px 9px; font-size: 11px !important; }
+            .nav-links li a { font-size: 11px; }
+            .nav-vote-btn, .nav-flash-btn { padding: 3px 8px; font-size: 10.5px !important; }
 
             .hero { padding: 28px 5%; height: 390px; text-align: center; }
             .hero-content h1 { font-size: 25px; }
-            .hero-btns { flex-direction: column; width: 100%; gap: 8px; }
-            .btn-primary, .btn-outline { width: 100%; padding: 10px; font-size: 12.5px; }
+            .hero-btns { flex-direction: column; width: 100%; gap: 8px; align-items: center; }
+            .btn-primary, .btn-outline { width: 100%; padding: 11px; font-size: 13px; }
             .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 14px; margin: -18px 4% 24px; }
             .feature-item { flex-direction: column; text-align: center; border: none; padding: 0; gap: 6px; }
             .category-grid { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding-bottom: 10px; }
@@ -370,6 +437,14 @@
             .cat-card { flex: 0 0 auto; width: 130px; padding: 12px 8px; }
             .cat-img { height: 80px; }
             .cat-arrow { display: none; }
+
+            .flash-home-section { padding: 6px 4% 24px; }
+            .flash-home-card { padding: 20px 16px; gap: 18px; }
+            .flash-home-left h2 { font-size: 20px; }
+            .flash-home-cta { width: 100%; justify-content: center; }
+            .flash-home-gifts { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+            .mini-gift-box { width: 100%; padding: 14px 10px; }
+
             .gacha-section { margin: 18px 4%; padding: 26px 14px; }
             .gacha-header h1 { font-size: 20px; }
             .gacha-card-wrapper { width: 155px; height: 220px; }
@@ -464,9 +539,9 @@
 
     <!-- TOP BAR -->
     <div class="top-bar">
-        <i class="fa-solid fa-trophy"></i>
-        <span>Vote for your favorite PS5 / PS4 game &amp; unlock Sunday's Special Offer!</span>
-        <a href="vote.html">Vote Now &rarr;</a>
+        <i class="fa-solid fa-bolt"></i>
+        <span>Saturday Flash Drop (8 PM – 9 PM, 1 Hr Only) &amp; Sunday PS5 Voting Deals!</span>
+        <a href="flashdrop.html">Check Flash Drop &rarr;</a>
     </div>
 
     <!-- NAVBAR -->
@@ -508,6 +583,11 @@
             <li><a href="preorder.html">Pre-Orders</a></li>
             <li><a href="offer.html">Offers</a></li>
             <li>
+                <a href="flashdrop.html" class="nav-flash-btn">
+                    <i class="fa-solid fa-bolt"></i> Flash Drop
+                </a>
+            </li>
+            <li>
                 <a href="vote.html" class="nav-vote-btn">
                     <i class="fa-solid fa-trophy"></i> Voting <span class="nav-vote-live">LIVE</span>
                 </a>
@@ -541,7 +621,7 @@
         </div>
     </div>
 
-    <!-- HERO -->
+    <!-- HERO (ONLY EXPLORE GAMES BUTTON ON VIDEO) -->
     <header class="hero">
         <video id="mainBgVideo" autoplay loop muted playsinline preload="auto" class="hero-bg-video" oncanplay="this.play()" onloadedmetadata="this.muted=true">
             <source src="Video_background.MP4" type="video/mp4">
@@ -553,8 +633,6 @@
             <p>Discover the biggest titles, instant digital delivery, exclusive bundles, and unbeatable prices on PC &amp; PlayStation games.</p>
             <div class="hero-btns">
                 <a href="pc.html" class="btn-primary">Explore Games</a>
-                <a href="#gachaZone" class="btn-primary" style="background:#FFD700; color:#000;">Try LootDrop</a>
-                <a href="vote.html" class="btn-outline"><i class="fa-solid fa-trophy" style="color:#ffb703;"></i> Vote Fav Games</a>
             </div>
         </div>
     </header>
@@ -578,6 +656,38 @@
             <a href="ps5.html" class="cat-card"><div class="cat-img" style="background-image:url('PS5.png');"></div><h3>PlayStation Games</h3><div class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></div></a>
             <a href="offer.html" class="cat-card"><div class="cat-img" style="background-image:url('offers.png');"></div><h3>Special Offers</h3><div class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></div></a>
             <a href="preorder.html" class="cat-card"><div class="cat-img" style="background-image:url('PREORDER.png?v=2');"></div><h3>Pre-Orders</h3><div class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></div></a>
+        </div>
+    </section>
+
+    <!-- SATURDAY FLASH DROP BANNER -->
+    <section class="flash-home-section animate-fade-up delay-2">
+        <div class="flash-home-card">
+            <div class="flash-home-left">
+                <div class="flash-home-badge" id="homeFlashBadge"><i class="fa-solid fa-gift"></i> Saturday 8 PM &bull; 1 Hour Only</div>
+                <h2>Weekend <span>Flash Drop</span></h2>
+                <p>Two mystery AAA games — <strong>1 PC + 1 PlayStation</strong> — unwrap live every Saturday from 8:00 PM to 9:00 PM IST at insane flash prices, then vanish after 1 hour!</p>
+                <div class="flash-home-timer">
+                    <span class="vote-status-dot" id="homeFlashDot"></span>
+                    <span id="homeFlashTimerText">Next Unwrap in <strong>--d --h --m --s</strong></span>
+                </div>
+                <div>
+                    <a href="flashdrop.html" class="flash-home-cta" id="homeFlashCta">
+                        <i class="fa-solid fa-bolt"></i> Open Flash Drop &rarr;
+                    </a>
+                </div>
+            </div>
+            <div class="flash-home-gifts">
+                <a href="flashdrop.html" class="mini-gift-box pc-gift">
+                    <div class="mini-gift-icon"><i class="fa-solid fa-gift"></i></div>
+                    <div class="mini-gift-title">PC MYSTERY</div>
+                    <div class="mini-gift-sub">Unwraps Sat 8 PM</div>
+                </a>
+                <a href="flashdrop.html" class="mini-gift-box ps-gift">
+                    <div class="mini-gift-icon"><i class="fa-solid fa-gift"></i></div>
+                    <div class="mini-gift-title">PS5 / PS4 GIFT</div>
+                    <div class="mini-gift-sub">Unwraps Sat 8 PM</div>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -726,7 +836,7 @@
         <button class="claim-vault-btn" onclick="claimToVault()">Claim to Digital Vault <i class="fa-solid fa-arrow-right"></i></button>
     </div>
 
-    <!-- UI ANIMATIONS & VOTING POPUP / SCHEDULE SCRIPT -->
+    <!-- UI ANIMATIONS, FLASH DROP TIMER & VOTING SCHEDULE SCRIPT -->
     <script>
         window.userHasVoted = false;
 
@@ -763,6 +873,42 @@
                 }, 2500);
             }
         });
+
+        // LIVE SATURDAY FLASH DROP COUNTDOWN (8 PM - 9 PM IST)
+        function updateHomeFlashCountdown() {
+            const istMs = Date.now() + (5.5 * 60 * 60 * 1000);
+            const d = new Date(istMs);
+            const day = d.getUTCDay(); // 6 = Saturday
+            const daysUntilSat = (6 - day + 7) % 7;
+            const satStartMs = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + daysUntilSat, 20, 0, 0, 0);
+            const satEndMs = satStartMs + 60 * 60 * 1000;
+
+            const badge = document.getElementById('homeFlashBadge');
+            const dot = document.getElementById('homeFlashDot');
+            const txt = document.getElementById('homeFlashTimerText');
+            const cta = document.getElementById('homeFlashCta');
+            const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
+
+            if (day === 6 && istMs >= satStartMs && istMs < satEndMs) {
+                const rem = satEndMs - istMs;
+                badge.classList.add('live-now');
+                badge.innerHTML = `<i class="fa-solid fa-bolt"></i> LIVE NOW &bull; 1 HOUR ONLY`;
+                dot.classList.remove('sunday');
+                txt.innerHTML = `Gifts Unwrapped! Ends in <strong>${pad((rem / 60000) % 60)}m ${pad((rem / 1000) % 60)}s</strong>`;
+                cta.innerHTML = `<i class="fa-solid fa-bolt"></i> Claim Flash Drop Now &rarr;`;
+            } else {
+                let nextStart = satStartMs;
+                if (day === 6 && istMs >= satEndMs) nextStart += 7 * 86400000;
+                const diff = Math.max(0, nextStart - istMs);
+                badge.classList.remove('live-now');
+                badge.innerHTML = `<i class="fa-solid fa-gift"></i> Saturday 8 PM &bull; 1 Hour Only`;
+                dot.classList.add('sunday');
+                txt.innerHTML = `Next Unwrap in <strong>${pad(diff / 86400000)}d ${pad((diff / 3600000) % 24)}h ${pad((diff / 60000) % 60)}m ${pad((diff / 1000) % 60)}s</strong>`;
+                cta.innerHTML = `<i class="fa-solid fa-bolt"></i> Open Flash Drop &rarr;`;
+            }
+        }
+        updateHomeFlashCountdown();
+        setInterval(updateHomeFlashCountdown, 1000);
 
         function updateHomeVoteSchedule() {
             const now = new Date();
@@ -849,7 +995,7 @@
                 : `🎮 GameFlex Tokens: You have ${window.currentTokens} tokens. Collect ${needed} more to redeem a Free Game!`);
         };
 
-        // LIVE #1 TOP VOTED GAME SYNC (Scroll-Down Banner & English Popup)
+        // LIVE #1 TOP VOTED GAME SYNC
         onSnapshot(collection(db, "game_requests"), (snap) => {
             const list = [];
             snap.forEach(d => {

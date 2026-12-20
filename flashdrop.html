@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Weekend Flash Drop - GameFlex Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #e31825;
+            --ps5-blue: #1f6aff;
+            --neon-cyan: #00d2ff;
+            --neon-green: #00e676;
+            --gold: #ffb703;
+            --dark-bg: #0b0c10;
+            --card-bg: #12141a;
+            --border-dark: #2a2a30;
+            --text-light: #ffffff;
+            --text-gray: #a3a3a3;
+            --hover-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --red-glow: 0 0 22px rgba(227, 24, 37, 0.5);
+            --blue-glow: 0 0 22px rgba(31, 106, 255, 0.5);
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #8a0e15, var(--primary-red)); border-radius: 10px; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            background-image:
+                radial-gradient(circle at 15% 28%, rgba(227, 24, 37, 0.14), transparent 38%),
+                radial-gradient(circle at 85% 28%, rgba(31, 106, 255, 0.16), transparent 38%),
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+
+        #confettiCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; display: none; }
+
+        /* KEYFRAMES */
+        @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+        @keyframes bowFloat { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -54%) scale(1.06); } }
+        @keyframes glossSweep { 0% { left: -120%; } 100% { left: 160%; } }
+        @keyframes giftShake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-4px, 2px) rotate(-1.5deg); }
+            40% { transform: translate(4px, -2px) rotate(1.5deg); }
+            60% { transform: translate(-5px, -1px) rotate(-2deg); }
+            80% { transform: translate(5px, 2px) rotate(2deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        @keyframes sparkFly {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.2); }
+        }
+        @keyframes borderGlowRed {
+            0%, 100% { box-shadow: 0 18px 48px rgba(0,0,0,0.75), 0 0 22px rgba(227, 24, 37, 0.25); }
+            50% { box-shadow: 0 18px 48px rgba(0,0,0,0.75), 0 0 42px rgba(227, 24, 37, 0.55); }
+        }
+        @keyframes borderGlowBlue {
+            0%, 100% { box-shadow: 0 18px 48px rgba(0,0,0,0.75), 0 0 22px rgba(31, 106, 255, 0.25); }
+            50% { box-shadow: 0 18px 48px rgba(0,0,0,0.75), 0 0 42px rgba(31, 106, 255, 0.55); }
+        }
+        @keyframes emberRise {
+            0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+        }
+
+        .embers-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .ember { position: absolute; bottom: -15px; width: 3px; height: 9px; border-radius: 50%; animation: emberRise linear infinite; opacity: 0; }
+
+        /* TOP BAR */
+        .top-bar { position: relative; z-index: 20; background: #000; color: var(--text-gray); font-size: 11px; text-align: center; padding: 6px 10px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .top-bar i { color: var(--gold); }
+
+        /* NAVBAR */
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 5%; background: rgba(11, 12, 16, 0.94); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-dark); backdrop-filter: blur(14px); box-shadow: 0 4px 20px rgba(0,0,0,0.55); }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .logo-icon { width: 38px; height: 38px; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(227,24,37,0.35); padding: 4px; transition: var(--hover-transition); }
+        .logo:hover .logo-icon { transform: scale(1.05) rotate(5deg); border-color: var(--primary-red); box-shadow: var(--red-glow); }
+        .logo-icon img { width: 100%; height: 100%; object-fit: contain; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text .top { font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 900; color: #fff; line-height: 1; letter-spacing: 1px; }
+        .logo-text .bottom { font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 700; color: var(--primary-red); letter-spacing: 3px; margin-top: 2px; }
+
+        .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
+        .nav-links li a { color: var(--text-light); text-decoration: none; font-size: 12.5px; font-weight: 600; transition: 0.25s; }
+        .nav-links li a:hover { color: var(--primary-red); }
+        .nav-flash-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(227, 24, 37, 0.16); border: 1px solid rgba(227, 24, 37, 0.7);
+            color: #ffb703 !important; padding: 5px 12px; border-radius: 20px;
+            font-weight: 800 !important; font-size: 12px !important;
+            box-shadow: 0 0 14px rgba(227, 24, 37, 0.35);
+        }
+
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
+        .login-btn { background: transparent; border: 1px solid var(--primary-red); color: #fff; padding: 8px 15px; border-radius: 6px; font-weight: 700; font-size: 12px; cursor: pointer; transition: var(--hover-transition); display: flex; align-items: center; gap: 7px; }
+        .login-btn:hover { background: var(--primary-red); box-shadow: var(--red-glow); transform: translateY(-1px); }
+
+        /* ADMIN ONLY PREVIEW BAR */
+        .admin-preview-bar {
+            display: none; position: relative; z-index: 15;
+            max-width: 720px; margin: 14px auto 0 auto; padding: 9px 16px;
+            background: rgba(255, 183, 3, 0.1); border: 1px dashed rgba(255, 183, 3, 0.6);
+            border-radius: 10px; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        }
+        .admin-preview-bar span { font-size: 11.5px; font-weight: 700; color: #fcd34d; }
+        .admin-test-btn {
+            background: var(--gold); color: #000; border: none; padding: 6px 14px; border-radius: 20px;
+            font-size: 11px; font-weight: 900; text-transform: uppercase; cursor: pointer; transition: 0.25s;
+        }
+        .admin-test-btn:hover { transform: scale(1.04); box-shadow: 0 0 14px rgba(255, 183, 3, 0.55); }
+
+        /* HERO HEADER */
+        .flash-hero { position: relative; z-index: 5; text-align: center; padding: 36px 5% 28px 5%; animation: fadeInUp 0.55s ease forwards; }
+        .live-status-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(227, 24, 37, 0.16); border: 1px solid rgba(227, 24, 37, 0.6);
+            color: #ff6b74; padding: 6px 16px; border-radius: 30px;
+            font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+            margin-bottom: 14px; box-shadow: 0 0 18px rgba(227, 24, 37, 0.25);
+        }
+        .live-status-pill.locked-mode { background: rgba(255, 183, 3, 0.12); border-color: rgba(255, 183, 3, 0.5); color: #fcd34d; box-shadow: none; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary-red); box-shadow: 0 0 10px var(--primary-red); animation: pulseDot 1.3s infinite; }
+        .live-status-pill.locked-mode .live-dot { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+
+        .flash-heading {
+            font-family: 'Orbitron', sans-serif; font-size: 46px; font-weight: 900; font-style: italic;
+            text-transform: uppercase; letter-spacing: 2px; line-height: 1.08; margin-bottom: 10px;
+            background: linear-gradient(180deg, #ffffff 35%, #ff8d94 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 6px 24px rgba(227, 24, 37, 0.45));
+        }
+        .flash-subtitle { font-size: 14px; color: #c7ccd6; max-width: 620px; margin: 0 auto 22px auto; font-weight: 500; line-height: 1.5; }
+
+        /* HOLOGRAPHIC TIMER + ACTION PILLS */
+        .timer-row { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+        .holo-timer {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(155deg, rgba(22, 24, 34, 0.94), rgba(11, 12, 16, 0.94));
+            border: 1.5px solid rgba(227, 24, 37, 0.6); border-radius: 12px;
+            padding: 11px 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.65), inset 0 0 18px rgba(227, 24, 37, 0.14);
+        }
+        .time-block { text-align: center; min-width: 46px; }
+        .time-val { font-family: 'Orbitron', sans-serif; font-size: 25px; font-weight: 900; color: #fff; line-height: 1; }
+        .time-lbl { font-size: 8.5px; font-weight: 800; color: var(--text-gray); letter-spacing: 1px; margin-top: 4px; text-transform: uppercase; }
+        .time-sep { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900; color: var(--primary-red); margin-top: -10px; }
+
+        .hero-action-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .remind-btn, .share-btn {
+            display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 25px;
+            font-size: 11.5px; font-weight: 800; text-decoration: none; cursor: pointer; transition: var(--hover-transition);
+            text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .remind-btn { background: rgba(255, 183, 3, 0.12); border: 1px solid rgba(255, 183, 3, 0.55); color: var(--gold); }
+        .remind-btn:hover { background: var(--gold); color: #000; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(255, 183, 3, 0.35); }
+        .share-btn { background: rgba(37, 211, 102, 0.1); border: 1px solid rgba(37, 211, 102, 0.45); color: #4ade80; }
+        .share-btn:hover { background: #25D366; color: #000; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35); }
+
+        /* DUAL DROP ARENA */
+        .drops-arena {
+            position: relative; z-index: 5;
+            max-width: 1160px; margin: 16px auto 34px auto; padding: 0 5%;
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px;
+        }
+
+        .drop-card {
+            position: relative; border-radius: 18px; padding: 26px 20px 20px 20px;
+            background: linear-gradient(155deg, rgba(20, 22, 30, 0.96), rgba(10, 11, 16, 0.98));
+            backdrop-filter: blur(16px); transition: var(--hover-transition);
+            overflow: visible;
+        }
+        .drop-card.pc-card { border: 1.5px solid rgba(227, 24, 37, 0.65); animation: borderGlowRed 3.2s ease-in-out infinite; }
+        .drop-card.ps-card { border: 1.5px solid rgba(31, 106, 255, 0.7); animation: borderGlowBlue 3.2s ease-in-out infinite; }
+
+        .card-top-tag {
+            position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            padding: 6px 18px; border-radius: 24px; font-family: 'Orbitron', sans-serif;
+            font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
+            display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; z-index: 20;
+        }
+        .pc-card .card-top-tag { background: linear-gradient(90deg, #8e0d15, var(--primary-red)); color: #fff; box-shadow: var(--red-glow); border: 1px solid #ff5c66; }
+        .ps-card .card-top-tag { background: linear-gradient(90deg, #0d3ba8, var(--ps5-blue)); color: #fff; box-shadow: var(--blue-glow); border: 1px solid #60a5fa; }
+
+        /* CARD STAGE */
+        .card-stage {
+            position: relative; width: 100%; height: 255px; border-radius: 14px;
+            overflow: hidden; margin-bottom: 16px; background: #0a0b10;
+            border: 1px solid rgba(255,255,255,0.09);
+        }
+
+        .edition-chip {
+            position: absolute; top: 10px; right: 10px; z-index: 15;
+            background: rgba(11, 12, 16, 0.85); border: 1px solid rgba(255,255,255,0.22);
+            color: #fff; font-size: 10px; font-weight: 800; padding: 4px 10px;
+            border-radius: 20px; backdrop-filter: blur(8px); display: flex; align-items: center; gap: 5px;
+        }
+
+        /* REVEALED ARTWORK LAYER */
+        .game-art-layer {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            padding: 12px; opacity: 0.12; transform: scale(0.9);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pc-card .game-art-layer { background: radial-gradient(circle at center, rgba(227,24,37,0.26), #0a0b10 75%); }
+        .ps-card .game-art-layer { background: radial-gradient(circle at center, rgba(31,106,255,0.28), #0a0b10 75%); }
+        .drop-card.is-unwrapped .game-art-layer { opacity: 1; transform: scale(1); }
+
+        .cyber-frame { position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; }
+        .pc-card .cyber-frame { border: 2px solid #ff4d5a; box-shadow: 0 0 24px rgba(227, 24, 37, 0.6); }
+        .ps-card .cyber-frame { border: 2px solid #38bdf8; box-shadow: 0 0 24px rgba(31, 106, 255, 0.65); }
+        .cyber-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .drop-card.is-unwrapped:hover .cyber-frame img { transform: scale(1.05); }
+
+        /* ===== GIFT WRAPPER OVERLAY ===== */
+        .gift-wrapper {
+            position: absolute; inset: 0; z-index: 10; cursor: pointer;
+            transition: visibility 0.1s linear 0.9s;
+        }
+        .gift-wrapper.shaking { animation: giftShake 0.42s ease-in-out infinite; }
+        .gift-wrapper.tease-shake { animation: giftShake 0.38s ease-in-out 2; }
+
+        .wrap-half {
+            position: absolute; top: 0; width: 50.5%; height: 100%; overflow: hidden;
+            transition: transform 0.95s cubic-bezier(0.68, -0.15, 0.25, 1.05), opacity 0.8s ease;
+        }
+        .wrap-left { left: 0; transform-origin: left center; }
+        .wrap-right { right: 0; transform-origin: right center; }
+
+        .wrap-half::after {
+            content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+            transform: skewX(-20deg); animation: glossSweep 4.5s ease-in-out infinite;
+        }
+
+        .pc-card .wrap-half {
+            background:
+                repeating-linear-gradient(-45deg, rgba(255, 183, 3, 0.09) 0px, rgba(255, 183, 3, 0.09) 12px, transparent 12px, transparent 28px),
+                linear-gradient(145deg, #6e0b12 0%, #a8101b 45%, #3d050a 100%);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.55);
+        }
+        .pc-card .wrap-left { border-right: 1px solid rgba(255, 183, 3, 0.35); }
+        .pc-card .wrap-right { border-left: 1px solid rgba(255, 183, 3, 0.35); }
+
+        .ps-card .wrap-half {
+            background:
+                repeating-linear-gradient(-45deg, rgba(0, 210, 255, 0.11) 0px, rgba(0, 210, 255, 0.11) 12px, transparent 12px, transparent 28px),
+                linear-gradient(145deg, #0b2259 0%, #1649b8 48%, #071230 100%);
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.55);
+        }
+        .ps-card .wrap-left { border-right: 1px solid rgba(0, 210, 255, 0.4); }
+        .ps-card .wrap-right { border-left: 1px solid rgba(0, 210, 255, 0.4); }
+
+        .ribbon-v {
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 34px; height: 100%; z-index: 12;
+            transition: transform 0.65s cubic-bezier(0.55, 0, 0.35, 1), opacity 0.55s ease;
+        }
+        .ribbon-h {
+            position: absolute; top: 50%; left: 0; transform: translateY(-50%);
+            width: 100%; height: 34px; z-index: 11;
+            transition: transform 0.65s cubic-bezier(0.55, 0, 0.35, 1), opacity 0.55s ease;
+        }
+        .pc-card .ribbon-v, .pc-card .ribbon-h {
+            background: linear-gradient(90deg, #b87c00, #ffd54f 45%, #ffb703 70%, #996500);
+            box-shadow: 0 0 18px rgba(255, 183, 3, 0.45);
+        }
+        .ps-card .ribbon-v, .ps-card .ribbon-h {
+            background: linear-gradient(90deg, #0284c7, #7dd3fc 45%, #00d2ff 70%, #0369a1);
+            box-shadow: 0 0 18px rgba(0, 210, 255, 0.5);
+        }
+
+        .gift-center-bow {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 14; display: flex; flex-direction: column; align-items: center; text-align: center;
+            animation: bowFloat 3s ease-in-out infinite;
+            transition: transform 0.5s ease, opacity 0.45s ease;
+        }
+        .bow-emblem {
+            width: 78px; height: 78px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; margin-bottom: 10px;
+            background: #0d0f16; border: 3px solid var(--gold); color: var(--gold);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.75), 0 0 22px rgba(255, 183, 3, 0.5);
+        }
+        .ps-card .bow-emblem {
+            border-color: var(--neon-cyan); color: var(--neon-cyan);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.75), 0 0 22px rgba(0, 210, 255, 0.55);
+        }
+        .gift-tag-pill {
+            background: rgba(11, 12, 16, 0.9); border: 1px solid rgba(255,255,255,0.22);
+            color: #fff; padding: 5px 14px; border-radius: 20px;
+            font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 900;
+            letter-spacing: 0.8px; text-transform: uppercase;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.7); white-space: nowrap;
+        }
+        .gift-tag-sub { margin-top: 5px; font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.88); text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
+
+        /* UNWRAPPED STATE */
+        .gift-wrapper.unwrapped { pointer-events: none; visibility: hidden; }
+        .gift-wrapper.unwrapped .gift-center-bow { animation: none; transform: translate(-50%, -120%) scale(1.35) rotate(12deg); opacity: 0; }
+        .gift-wrapper.unwrapped .ribbon-v { transform: translateX(-50%) scaleY(0); opacity: 0; }
+        .gift-wrapper.unwrapped .ribbon-h { transform: translateY(-50%) scaleX(0); opacity: 0; }
+        .gift-wrapper.unwrapped .wrap-left { transform: translateX(-112%) rotate(-7deg); opacity: 0; }
+        .gift-wrapper.unwrapped .wrap-right { transform: translateX(112%) rotate(7deg); opacity: 0; }
+
+        .spark-container { position: absolute; inset: 0; pointer-events: none; z-index: 16; overflow: hidden; }
+        .unwrap-spark { position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; border-radius: 50%; animation: sparkFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* LIVE GAME DETAILS */
+        .drop-info-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+        .drop-game-title { font-family: 'Orbitron', sans-serif; font-size: 19px; font-weight: 900; text-transform: uppercase; color: #fff; line-height: 1.2; }
+        .drop-game-sub { font-size: 11.5px; color: var(--text-gray); margin-bottom: 12px; font-weight: 600; }
+        .flash-live-chip {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(0, 230, 118, 0.12); border: 1px solid rgba(0, 230, 118, 0.45);
+            color: var(--neon-green); padding: 4px 10px; border-radius: 20px;
+            font-size: 10px; font-weight: 900; text-transform: uppercase;
+        }
+
+        .price-and-tokens { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+        .price-box { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .flash-price { font-family: 'Orbitron', sans-serif; font-size: 30px; font-weight: 900; color: var(--neon-green); text-shadow: 0 0 14px rgba(0, 230, 118, 0.35); }
+        .mrp-price { font-size: 14px; color: var(--text-gray); text-decoration: line-through; font-weight: 700; }
+        .off-tag { background: var(--primary-red); color: #fff; font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 5px; }
+
+        .token-earn-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(255, 183, 3, 0.1); border: 1px solid rgba(255, 183, 3, 0.4);
+            color: var(--gold); padding: 4px 10px; border-radius: 20px;
+            font-size: 10.5px; font-weight: 800;
+        }
+
+        /* CLAIM CTA BUTTON */
+        .claim-drop-btn {
+            position: relative; overflow: hidden;
+            width: 100%; border: none; padding: 14px 18px; border-radius: 10px;
+            font-family: 'Orbitron', sans-serif; font-size: 13.5px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 9px;
+            transition: var(--hover-transition); color: #fff;
+        }
+        .claim-drop-btn::after {
+            content: ""; position: absolute; top: 0; left: -120%; width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+            transform: skewX(-20deg); animation: glossSweep 3.4s ease-in-out infinite;
+        }
+        .pc-card .claim-drop-btn { background: linear-gradient(90deg, #b8111b, var(--primary-red), #ff3b47); box-shadow: 0 6px 24px rgba(227, 24, 37, 0.45); }
+        .pc-card .claim-drop-btn:hover { transform: translateY(-2px) scale(1.015); box-shadow: 0 10px 30px rgba(227, 24, 37, 0.7); }
+        .ps-card .claim-drop-btn { background: linear-gradient(90deg, #1046b8, var(--ps5-blue), #00b4ff); box-shadow: 0 6px 24px rgba(31, 106, 255, 0.45); }
+        .ps-card .claim-drop-btn:hover { transform: translateY(-2px) scale(1.015); box-shadow: 0 10px 30px rgba(31, 106, 255, 0.7); }
+
+        .locked-footer-bar {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.14);
+            padding: 13px 15px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--text-gray);
+        }
+        .locked-footer-bar strong { color: #fff; }
+
+        /* HOW IT WORKS 3-STEP STRIP */
+        .how-section { position: relative; z-index: 5; max-width: 1160px; margin: 0 auto 38px auto; padding: 0 5%; }
+        .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .how-card {
+            background: rgba(18, 20, 28, 0.86); border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px; padding: 18px; display: flex; align-items: flex-start; gap: 13px;
+            backdrop-filter: blur(10px);
+        }
+        .how-icon {
+            width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+            background: rgba(227, 24, 37, 0.14); border: 1px solid rgba(227, 24, 37, 0.4);
+            color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 17px;
+        }
+        .how-card:nth-child(2) .how-icon { background: rgba(31, 106, 255, 0.14); border-color: rgba(31, 106, 255, 0.45); color: #60a5fa; }
+        .how-card:nth-child(3) .how-icon { background: rgba(0, 230, 118, 0.12); border-color: rgba(0, 230, 118, 0.4); color: var(--neon-green); }
+        .how-card h4 { font-family: 'Orbitron', sans-serif; font-size: 12.5px; font-weight: 800; margin-bottom: 4px; text-transform: uppercase; }
+        .how-card p { font-size: 11.5px; color: var(--text-gray); line-height: 1.45; }
+
+        /* BOTTOM TEASER STRIP */
+        .next-drop-strip { position: relative; z-index: 5; max-width: 760px; margin: 0 auto 50px auto; padding: 0 5%; }
+        .next-drop-pill {
+            background: rgba(18, 20, 28, 0.9); border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px; padding: 13px 20px; text-align: center;
+            font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 800;
+            letter-spacing: 1px; color: #e5e7eb; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+        }
+        .next-drop-pill i { color: var(--gold); }
+
+        /* DIRECT UPI PAYMENT MODAL */
+        .payment-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 10001; display: none; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 15px; }
+        .payment-modal { background: linear-gradient(145deg, #12141a, #1a1d24); border: 2px solid var(--primary-red); border-radius: 16px; padding: 24px 20px; width: 375px; max-width: 100%; text-align: center; position: relative; animation: fadeInUp 0.3s ease; }
+        .payment-modal.ps-modal { border-color: var(--ps5-blue); }
+        .close-payment { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-dark); color: var(--text-gray); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .close-payment:hover { background: var(--primary-red); color: #fff; }
+        .payment-modal h2 { font-family: 'Orbitron', sans-serif; font-size: 18px; margin-bottom: 6px; text-transform: uppercase; }
+        .payment-game-pill { display: inline-block; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); color: #e5e7eb; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
+        .qr-container { background: #fff; padding: 11px; border-radius: 12px; margin: 8px auto 10px; width: 185px; height: 185px; border: 3px dashed var(--primary-red); }
+        .payment-modal.ps-modal .qr-container { border-color: var(--ps5-blue); }
+        .qr-container img { width: 100%; height: 100%; object-fit: contain; }
+
+        .upi-quick-row { display: flex; gap: 8px; margin-bottom: 10px; }
+        .upi-copy-btn, .upi-app-btn {
+            flex: 1; padding: 9px 10px; border-radius: 8px; font-size: 11px; font-weight: 800;
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: 0.2s;
+        }
+        .upi-copy-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16); color: #fff; }
+        .upi-copy-btn:hover { background: rgba(255,255,255,0.14); }
+        .upi-app-btn { background: rgba(31,106,255,0.16); border: 1px solid rgba(31,106,255,0.55); color: #93c5fd; }
+        .upi-app-btn:hover { background: var(--ps5-blue); color: #fff; }
+
+        .confirm-pay-btn { width: 100%; background: linear-gradient(90deg, #00c853, #00e676); color: #000; border: none; padding: 13px; border-radius: 8px; font-weight: 900; font-size: 13.5px; cursor: pointer; margin-top: 6px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .confirm-pay-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* FOOTER & WHATSAPP */
+        .footer-section { position: relative; z-index: 5; background: #06080d; padding: 40px 5% 28px; border-top: 1px solid rgba(255,255,255,0.06); text-align: center; }
+        .footer-section h3 { font-family: 'Orbitron', sans-serif; font-size: 19px; margin-bottom: 10px; text-transform: uppercase; }
+        .footer-section p { color: var(--text-gray); font-size: 13px; margin: 0 auto 18px; max-width: 500px; line-height: 1.6; }
+        .wa-contact-btn { display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #000; padding: 11px 24px; border-radius: 30px; font-weight: 900; text-decoration: none; font-size: 13.5px; text-transform: uppercase; }
+        .copyright { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 12px; color: #666; }
+        .floating-wa { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #000; width: 48px; height: 48px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 26px; text-decoration: none; box-shadow: 0 5px 22px rgba(37, 211, 102, 0.55); z-index: 1000; }
+
+        /* TOAST */
+        .toast { position: fixed; top: 82px; right: 20px; padding: 12px 18px; border-radius: 8px; background: rgba(18,20,26,0.96); color: #fff; border-left: 4px solid var(--neon-green); box-shadow: 0 10px 30px rgba(0,0,0,0.75); transform: translateX(150%); transition: transform 0.35s ease; z-index: 100000; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 10px; max-width: 360px; }
+        .toast.show { transform: translateX(0); }
+        .toast.error { border-left-color: var(--primary-red); }
+
+        /* MOBILE RESPONSIVE (PERFECT FIT - ZERO SLIDING) */
+        @media (max-width: 860px) {
+            .navbar { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "logo actions" "links links"; gap: 8px; padding: 10px 4% 0; }
+            .logo { grid-area: logo; gap: 8px; }
+            .logo-icon { width: 32px; height: 32px; }
+            .logo-text .top { font-size: 16px; }
+            .nav-actions { grid-area: actions; }
+            .login-btn { padding: 7px 12px; font-size: 11px; }
+
+            .nav-links { grid-area: links; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; overflow-x: visible; gap: 8px 12px; padding: 8px 0 10px; border-top: 1px solid rgba(255,255,255,0.06); }
+            .nav-links li a { font-size: 11.5px; }
+            .nav-flash-pill { padding: 3px 9px; font-size: 11px !important; }
+
+            .flash-hero { padding: 26px 4% 20px; }
+            .flash-heading { font-size: 27px; letter-spacing: 1px; }
+            .flash-subtitle { font-size: 12px; margin-bottom: 16px; }
+            .holo-timer { padding: 9px 14px; gap: 7px; }
+            .time-val { font-size: 20px; }
+            .time-block { min-width: 38px; }
+            .remind-btn, .share-btn { font-size: 10.5px; padding: 8px 13px; }
+
+            .drops-arena { grid-template-columns: 1fr; padding: 0 4%; gap: 28px; margin-top: 16px; }
+            .drop-card { padding: 24px 15px 16px; }
+            .card-stage { height: 215px; }
+            .bow-emblem { width: 64px; height: 64px; font-size: 26px; }
+            .drop-game-title { font-size: 16.5px; }
+            .flash-price { font-size: 25px; }
+            .claim-drop-btn { padding: 13px; font-size: 12.5px; }
+
+            .how-grid { grid-template-columns: 1fr; gap: 12px; }
+            .next-drop-pill { font-size: 10.5px; padding: 11px 14px; }
+            .toast { top: 14px; left: 4%; right: 4%; width: 92%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confettiCanvas"></canvas>
+    <div class="embers-bg" id="embersBg"></div>
+    <div id="customToast" class="toast"></div>
+
+    <!-- DIRECT UPI CHECKOUT MODAL -->
+    <div class="payment-overlay" id="paymentOverlay" onclick="if(event.target===this) closePaymentModal()">
+        <div class="payment-modal" id="paymentModalBox">
+            <button class="close-payment" onclick="closePaymentModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <h2><i class="fa-solid fa-bolt" style="color:var(--gold);"></i> Flash Checkout</h2>
+            <div class="payment-game-pill" id="paymentGameName">Flash Drop Game</div>
+            <p style="color:var(--text-gray); font-size:12px; margin-bottom:2px;">Locked Flash Price:</p>
+            <p><span id="paymentTotalAmount" style="color:var(--neon-green); font-family:'Orbitron',sans-serif; font-weight:900; font-size:28px; display:inline-block; margin-bottom:6px;">₹0</span></p>
+            <div class="qr-container"><img id="dynamicQRCode" src="" alt="Scan & Pay UPI QR"></div>
+            <div class="upi-quick-row">
+                <button type="button" class="upi-copy-btn" onclick="copyUpiId()"><i class="fa-regular fa-copy"></i> Copy UPI ID</button>
+                <a href="#" id="directUpiAppLink" class="upi-app-btn"><i class="fa-solid fa-mobile-screen-button"></i> Open UPI App</a>
+            </div>
+            <p style="font-size:11px; color:var(--text-gray); margin-bottom:10px; line-height:1.45;">Scan or pay via GPay, PhonePe or Paytm.<br><strong style="color:#fff;">Click below after successful payment.</strong></p>
+            <button class="confirm-pay-btn" id="confirmPaymentBtn" onclick="confirmFlashPayment()">
+                <i class="fa-brands fa-whatsapp" style="font-size:17px;"></i> I HAVE PAID (Notify Us)
+            </button>
+        </div>
+    </div>
+
+    <div class="top-bar">
+        <i class="fa-solid fa-gift"></i>
+        <span>SATURDAY FLASH DROP &bull; Every Saturday 8:00 PM – 9:00 PM IST (1 Hour Only)</span>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><img src="logo.png" alt="GameFlex Logo"></div>
+            <div class="logo-text"><span class="top">GAMEFLEX</span><span class="bottom">STORE</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pc.html">PC Games</a></li>
+            <li><a href="ps5.html">PlayStation</a></li>
+            <li><a href="preorder.html">Pre-Orders</a></li>
+            <li><a href="offer.html">Offers</a></li>
+            <li><a href="flashdrop.html" class="nav-flash-pill"><i class="fa-solid fa-bolt"></i> Flash Drop</a></li>
+            <li><a href="vote.html">Vote Fav Games</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="login-btn" id="authBtn"><i class="fa-solid fa-user"></i> <span>Login</span></button>
+        </div>
+    </nav>
+
+    <!-- ADMIN ONLY PREVIEW BAR (HIDDEN FOR NORMAL USERS) -->
+    <div class="admin-preview-bar" id="adminPreviewBar">
+        <span><i class="fa-solid fa-shield-halved"></i> Admin Mode: Test Gift Unwrap Animation anytime</span>
+        <button class="admin-test-btn" id="adminToggleBtn" onclick="toggleAdminPreview()">🎁 Unwrap Gifts (Test)</button>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="flash-hero">
+        <div class="live-status-pill locked-mode" id="liveStatusPill">
+            <span class="live-dot"></span>
+            <span id="liveStatusLabel">MYSTERY GIFTS WRAPPED &bull; SATURDAY 8:00 PM (1 HR ONLY)</span>
+        </div>
+        <h1 class="flash-heading">WEEKEND FLASH DROP</h1>
+        <p class="flash-subtitle" id="heroSubtitle">Two Wrapped Mystery AAA Drops — 1 PC &amp; 1 PlayStation &bull; Unwraps Every Saturday at 8:00 PM for 1 Hour Only!</p>
+
+        <div class="timer-row">
+            <div class="holo-timer">
+                <div class="time-block" id="daysBlock">
+                    <div class="time-val" id="tDays">00</div>
+                    <div class="time-lbl">DAYS</div>
+                </div>
+                <span class="time-sep" id="daysSep">:</span>
+                <div class="time-block">
+                    <div class="time-val" id="tHours">00</div>
+                    <div class="time-lbl">HRS</div>
+                </div>
+                <span class="time-sep">:</span>
+                <div class="time-block">
+                    <div class="time-val" id="tMins">00</div>
+                    <div class="time-lbl">MIN</div>
+                </div>
+                <span class="time-sep">:</span>
+                <div class="time-block">
+                    <div class="time-val" id="tSecs">00</div>
+                    <div class="time-lbl">SEC</div>
+                </div>
+            </div>
+
+            <div class="hero-action-row">
+                <a href="#" id="calendarRemindBtn" target="_blank" rel="noopener" class="remind-btn">
+                    <i class="fa-regular fa-bell"></i> Set Sat 8 PM Reminder
+                </a>
+                <button type="button" class="share-btn" onclick="shareFlashDrop()">
+                    <i class="fa-brands fa-whatsapp"></i> Share Drop
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- DUAL GIFT-WRAPPED REVEAL ARENA -->
+    <main class="drops-arena">
+
+        <!-- LEFT: PC FLASH DROP -->
+        <section class="drop-card pc-card" id="pcDropCard">
+            <div class="card-top-tag"><i class="fa-solid fa-bolt"></i> PC FLASH DROP</div>
+
+            <div class="card-stage">
+                <div class="edition-chip"><i class="fa-solid fa-desktop" style="color:var(--primary-red);"></i> PC EDITION</div>
+                <div class="spark-container" id="pcSparks"></div>
+
+                <!-- GAME ARTWORK UNDERNEATH -->
+                <div class="game-art-layer">
+                    <div class="cyber-frame">
+                        <img id="pcGameImg" src="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_hero.jpg" alt="PC Flash Drop" onerror="this.src='logo.png'">
+                    </div>
+                </div>
+
+                <!-- GIFT WRAPPER COVER -->
+                <div class="gift-wrapper" id="pcGiftWrapper" onclick="teaseLockedGift('pcGiftWrapper', 'PC')">
+                    <div class="wrap-half wrap-left"></div>
+                    <div class="wrap-half wrap-right"></div>
+                    <div class="ribbon-h"></div>
+                    <div class="ribbon-v"></div>
+                    <div class="gift-center-bow">
+                        <div class="bow-emblem"><i class="fa-solid fa-gift"></i></div>
+                        <div class="gift-tag-pill">MYSTERY PC GIFT</div>
+                        <div class="gift-tag-sub">Unwraps Saturday 8:00 PM</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOCKED FOOTER -->
+            <div class="locked-footer-bar" id="pcLockedFooter">
+                <span><i class="fa-solid fa-gift" style="color:var(--primary-red); margin-right:6px;"></i> Auto-unwraps <strong>Sat 8:00 PM</strong></span>
+                <span style="color:var(--gold);">1 HOUR ONLY</span>
+            </div>
+
+            <!-- LIVE REVEALED DETAILS -->
+            <div id="pcLiveDetails" style="display:none;">
+                <div class="drop-info-top">
+                    <div class="drop-game-title" id="pcGameTitle">RED DEAD REDEMPTION 2</div>
+                    <div class="flash-live-chip"><i class="fa-solid fa-bolt"></i> LIVE 1 HR</div>
+                </div>
+                <div class="drop-game-sub" id="pcGameSub">Full PC Digital Access &bull; Instant Delivery</div>
+                <div class="price-and-tokens">
+                    <div class="price-box">
+                        <span class="flash-price" id="pcFlashPrice">₹199</span>
+                        <span class="mrp-price" id="pcMrpPrice">₹2,999</span>
+                        <span class="off-tag" id="pcOffTag">93% OFF</span>
+                    </div>
+                    <div class="token-earn-pill" id="pcTokenPill"><i class="fa-solid fa-coins"></i> +10 Tokens</div>
+                </div>
+                <button class="claim-drop-btn" onclick="openFlashCheckout('PC')">
+                    <i class="fa-solid fa-bolt"></i> BUY PC DROP &bull; UPI
+                </button>
+            </div>
+        </section>
+
+        <!-- RIGHT: PS5 / PS4 FLASH DROP -->
+        <section class="drop-card ps-card" id="psDropCard">
+            <div class="card-top-tag"><i class="fa-solid fa-bolt"></i> PS5 / PS4 FLASH DROP</div>
+
+            <div class="card-stage">
+                <div class="edition-chip"><i class="fa-brands fa-playstation" style="color:#60a5fa;"></i> PS5 / PS4</div>
+                <div class="spark-container" id="psSparks"></div>
+
+                <!-- GAME ARTWORK UNDERNEATH -->
+                <div class="game-art-layer">
+                    <div class="cyber-frame">
+                        <img id="psGameImg" src="https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_hero.jpg" alt="PlayStation Flash Drop" onerror="this.src='logo.png'">
+                    </div>
+                </div>
+
+                <!-- GIFT WRAPPER COVER -->
+                <div class="gift-wrapper" id="psGiftWrapper" onclick="teaseLockedGift('psGiftWrapper', 'PS5 / PS4')">
+                    <div class="wrap-half wrap-left"></div>
+                    <div class="wrap-half wrap-right"></div>
+                    <div class="ribbon-h"></div>
+                    <div class="ribbon-v"></div>
+                    <div class="gift-center-bow">
+                        <div class="bow-emblem"><i class="fa-solid fa-gift"></i></div>
+                        <div class="gift-tag-pill">MYSTERY PS5 GIFT</div>
+                        <div class="gift-tag-sub">Unwraps Saturday 8:00 PM</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOCKED FOOTER -->
+            <div class="locked-footer-bar" id="psLockedFooter">
+                <span><i class="fa-solid fa-gift" style="color:#60a5fa; margin-right:6px;"></i> Auto-unwraps <strong>Sat 8:00 PM</strong></span>
+                <span style="color:var(--gold);">1 HOUR ONLY</span>
+            </div>
+
+            <!-- LIVE REVEALED DETAILS -->
+            <div id="psLiveDetails" style="display:none;">
+                <div class="drop-info-top">
+                    <div class="drop-game-title" id="psGameTitle">GOD OF WAR RAGNAROK</div>
+                    <div class="flash-live-chip"><i class="fa-solid fa-bolt"></i> LIVE 1 HR</div>
+                </div>
+                <div class="drop-game-sub" id="psGameSub">PS5 / PS4 Flash Edition &bull; Instant Delivery</div>
+                <div class="price-and-tokens">
+                    <div class="price-box">
+                        <span class="flash-price" id="psFlashPrice">₹399</span>
+                        <span class="mrp-price" id="psMrpPrice">₹4,999</span>
+                        <span class="off-tag" id="psOffTag">92% OFF</span>
+                    </div>
+                    <div class="token-earn-pill" id="psTokenPill"><i class="fa-solid fa-coins"></i> +30 Tokens</div>
+                </div>
+                <button class="claim-drop-btn" onclick="openFlashCheckout('PS5')">
+                    <i class="fa-solid fa-bolt"></i> BUY PS5 DROP &bull; UPI
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- HOW FLASH DROP WORKS (3-STEP TRUST STRIP) -->
+    <section class="how-section">
+        <div class="how-grid">
+            <div class="how-card">
+                <div class="how-icon"><i class="fa-solid fa-gift"></i></div>
+                <div>
+                    <h4>1. Live Gift Unwrap</h4>
+                    <p>Every Saturday at 8:00 PM IST, both PC and PlayStation mystery gifts unwrap live on this page.</p>
+                </div>
+            </div>
+            <div class="how-card">
+                <div class="how-icon"><i class="fa-solid fa-qrcode"></i></div>
+                <div>
+                    <h4>2. 1-Hour Flash Price</h4>
+                    <p>Grab the heavily discounted deal via instant UPI checkout before the clock hits 9:00 PM IST.</p>
+                </div>
+            </div>
+            <div class="how-card">
+                <div class="how-icon"><i class="fa-solid fa-coins"></i></div>
+                <div>
+                    <h4>3. Delivery + Tokens</h4>
+                    <p>Receive credentials fast on WhatsApp and earn GameFlex-Tokens toward your next free game.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM TEASER STRIP -->
+    <div class="next-drop-strip">
+        <div class="next-drop-pill">
+            <i class="fa-solid fa-gift"></i>
+            <span id="bottomStripText">NEXT DUAL GIFT UNWRAP: SATURDAY 8:00 PM – 9:00 PM IST</span>
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
+        <h3>Need Help with Flash Drops?</h3>
+        <p>Instant digital delivery via WhatsApp right after UPI verification. Available strictly for 1 hour every Saturday!</p>
+        <a href="https://wa.me/919310885368" target="_blank" class="wa-contact-btn"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+        <div class="copyright">&copy; 2026 GameFlex Store. All Rights Reserved.</div>
+    </footer>
+
+    <a href="https://wa.me/919310885368" target="_blank" class="floating-wa" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <script>
+        (function initEmbers() {
+            const box = document.getElementById('embersBg');
+            for (let i = 0; i < 20; i++) {
+                const e = document.createElement('div');
+                e.className = 'ember';
+                const isRed = i % 2 === 0;
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.background = isRed ? '#ff3b47' : '#38bdf8';
+                e.style.boxShadow = isRed ? '0 0 8px #e31825' : '0 0 8px #1f6aff';
+                e.style.animationDuration = (5 + Math.random() * 7) + 's';
+                e.style.animationDelay = (Math.random() * 6) + 's';
+                box.appendChild(e);
+            }
+        })();
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, collection, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAPuUj6nJZxhsJCJLrsyPwghLhUhS5_4_0",
+            authDomain: "gameflexstore-d20da.firebaseapp.com",
+            projectId: "gameflexstore-d20da",
+            storageBucket: "gameflexstore-d20da.firebasestorage.app",
+            messagingSenderId: "108900412542",
+            appId: "1:108900412542:web:8a2bd0114fc2037164fc2f"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        const MY_WHATSAPP_NUMBER = "919310885368";
+        const ADMIN_EMAILS = ["sumitroman198@gmail.com", "sudhir017panwar@gmail.com", "sudhir017@gmail.com"];
+        const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+
+        // Default Flash Drop Config (Automatically synced with Firestore settings/flash_drop)
+        let dropData = {
+            upiId: "8307105368@fam",
+            startHour: 20,        // Saturday 8:00 PM IST
+            durationMinutes: 60,  // Strictly 1 Hour (8:00 PM - 9:00 PM IST)
+            forceLive: false,
+            pc: {
+                title: "RED DEAD REDEMPTION 2",
+                sub: "Full PC Digital Access • Instant Delivery",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/library_hero.jpg",
+                price: 199,
+                mrp: 2999
+            },
+            ps: {
+                title: "GOD OF WAR RAGNAROK",
+                sub: "PS5 / PS4 Flash Edition • Instant Delivery",
+                image: "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_hero.jpg",
+                price: 399,
+                mrp: 4999
+            }
+        };
+
+        let currentUser = null;
+        let isLiveNow = false;
+        let hasUnwrapped = false;
+        let adminPreviewLive = false;
+        let activeCheckout = null;
+        let isSubmittingOrder = false;
+
+        // Live Visitor Ping
+        let visitorId = localStorage.getItem('visitorId');
+        if (!visitorId) {
+            visitorId = 'visitor_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('visitorId', visitorId);
+        }
+        const pingActive = () => setDoc(doc(db, "live_visitors", visitorId), { timestamp: serverTimestamp() }, { merge: true }).catch(() => {});
+        pingActive();
+        setInterval(pingActive, 60000);
+
+        window.showToast = function(msg, isError = false) {
+            const t = document.getElementById('customToast');
+            t.className = 'toast' + (isError ? ' error' : '');
+            t.innerHTML = (isError ? '<i class="fa-solid fa-circle-exclamation" style="color:#e31825;"></i>' : '<i class="fa-solid fa-gift" style="color:#00e676;"></i>') + `<span>${msg}</span>`;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3600);
+        };
+
+        // Exact cross-browser IST calculator (zero locale bugs)
+        function getISTParts() {
+            const istMs = Date.now() + IST_OFFSET_MS;
+            const d = new Date(istMs);
+            return {
+                nowMs: istMs,
+                year: d.getUTCFullYear(),
+                month: d.getUTCMonth(),
+                date: d.getUTCDate(),
+                day: d.getUTCDay(), // 6 = Saturday
+                hours: d.getUTCHours(),
+                mins: d.getUTCMinutes(),
+                secs: d.getUTCSeconds()
+            };
+        }
+
+        function pad(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+
+        // Build Google Calendar Reminder URL for next Saturday 8:00 PM - 9:00 PM IST
+        function updateCalendarLink(nextStartIstMs) {
+            const startUtc = new Date(nextStartIstMs - IST_OFFSET_MS);
+            const endUtc = new Date(startUtc.getTime() + dropData.durationMinutes * 60000);
+            const fmt = (dt) => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            const text = encodeURIComponent("GameFlex Saturday Flash Drop (PC + PS5 Deals!)");
+            const details = encodeURIComponent("Both Mystery AAA Gifts unwrap for 1 hour only! Visit now: " + window.location.href);
+            document.getElementById('calendarRemindBtn').href =
+                `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${fmt(startUtc)}/${fmt(endUtc)}&details=${details}`;
+        }
+
+        window.shareFlashDrop = function() {
+            const msg = isLiveNow
+                ? `🔥 GameFlex Saturday Flash Drop is LIVE for 1 hour only!\nPC: ${dropData.pc.title} at ₹${dropData.pc.price}\nPS5/PS4: ${dropData.ps.title} at ₹${dropData.ps.price}\nCheck it out now: ${window.location.href}`
+                : `🎁 GameFlex Saturday Flash Drop unwraps at 8:00 PM IST (1 Hour Only) — 1 PC + 1 PlayStation Mystery AAA Game at crazy price!\nBookmark it: ${window.location.href}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+
+        // Sync live Flash Drop config from Firestore (settings/flash_drop)
+        onSnapshot(doc(db, "settings", "flash_drop"), (snap) => {
+            if (snap.exists()) {
+                const d = snap.data();
+                if (d.upiId) dropData.upiId = d.upiId;
+                dropData.startHour = Number(d.startHour ?? 20);
+                dropData.durationMinutes = Number(d.durationMinutes ?? 60);
+                dropData.forceLive = Boolean(d.forceLive);
+
+                if (d.pcTitle) dropData.pc.title = d.pcTitle;
+                if (d.pcSub) dropData.pc.sub = d.pcSub;
+                if (d.pcImage) dropData.pc.image = d.pcImage;
+                if (d.pcPrice !== undefined) dropData.pc.price = Number(d.pcPrice);
+                if (d.pcMrp !== undefined) dropData.pc.mrp = Number(d.pcMrp);
+
+                if (d.psTitle) dropData.ps.title = d.psTitle;
+                if (d.psSub) dropData.ps.sub = d.psSub;
+                if (d.psImage) dropData.ps.image = d.psImage;
+                if (d.psPrice !== undefined) dropData.ps.price = Number(d.psPrice);
+                if (d.psMrp !== undefined) dropData.ps.mrp = Number(d.psMrp);
+
+                renderDropContent();
+                tickSchedule();
+            }
+        }, () => {});
+
+        // Auth State
+        setPersistence(auth, browserLocalPersistence).then(() => {
+            onAuthStateChanged(auth, (user) => {
+                const btn = document.getElementById('authBtn');
+                const adminBar = document.getElementById('adminPreviewBar');
+                if (user) {
+                    currentUser = user;
+                    btn.innerHTML = `<i class="fa-solid fa-circle-user"></i> <span>Hi, ${user.displayName.split(' ')[0]}</span>`;
+                    btn.onclick = () => window.location.href = 'profile.html';
+                    adminBar.style.display = (user.email && ADMIN_EMAILS.includes(user.email.toLowerCase())) ? 'flex' : 'none';
+                } else {
+                    currentUser = null;
+                    adminBar.style.display = 'none';
+                    btn.innerHTML = `<i class="fa-solid fa-user"></i> <span>Login</span>`;
+                    btn.onclick = () => signInWithPopup(auth, provider).catch(e => showToast(e.message, true));
+                }
+            });
+        });
+
+        function renderDropContent() {
+            const pc = dropData.pc;
+            const ps = dropData.ps;
+
+            document.getElementById('pcGameImg').src = pc.image;
+            document.getElementById('pcGameTitle').innerText = pc.title;
+            document.getElementById('pcGameSub').innerText = pc.sub;
+            document.getElementById('pcFlashPrice').innerText = '₹' + pc.price.toLocaleString('en-IN');
+            document.getElementById('pcMrpPrice').innerText = '₹' + pc.mrp.toLocaleString('en-IN');
+            const pcOff = pc.mrp > pc.price ? Math.round(((pc.mrp - pc.price) / pc.mrp) * 100) : 0;
+            document.getElementById('pcOffTag').innerText = pcOff + '% OFF';
+            const pcTokens = Math.floor(pc.price / 100) * 10;
+            document.getElementById('pcTokenPill').style.display = pcTokens > 0 ? 'inline-flex' : 'none';
+            document.getElementById('pcTokenPill').innerHTML = `<i class="fa-solid fa-coins"></i> +${pcTokens} Tokens`;
+
+            document.getElementById('psGameImg').src = ps.image;
+            document.getElementById('psGameTitle').innerText = ps.title;
+            document.getElementById('psGameSub').innerText = ps.sub;
+            document.getElementById('psFlashPrice').innerText = '₹' + ps.price.toLocaleString('en-IN');
+            document.getElementById('psMrpPrice').innerText = '₹' + ps.mrp.toLocaleString('en-IN');
+            const psOff = ps.mrp > ps.price ? Math.round(((ps.mrp - ps.price) / ps.mrp) * 100) : 0;
+            document.getElementById('psOffTag').innerText = psOff + '% OFF';
+            const psTokens = Math.floor(ps.price / 100) * 10;
+            document.getElementById('psTokenPill').style.display = psTokens > 0 ? 'inline-flex' : 'none';
+            document.getElementById('psTokenPill').innerHTML = `<i class="fa-solid fa-coins"></i> +${psTokens} Tokens`;
+        }
+        renderDropContent();
+
+        // Playful shake when user clicks wrapped gift before 8 PM
+        window.teaseLockedGift = function(wrapperId, label) {
+            if (isLiveNow) return;
+            const el = document.getElementById(wrapperId);
+            el.classList.remove('tease-shake');
+            void el.offsetWidth;
+            el.classList.add('tease-shake');
+            showToast(`🎁 ${label} Mystery Gift unwraps Saturday at 8:00 PM IST!`, true);
+            setTimeout(() => el.classList.remove('tease-shake'), 800);
+        };
+
+        // Celebration Confetti on Unwrap
+        function launchUnwrapConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.style.display = 'block';
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#e31825', '#ffb703', '#1f6aff', '#00d2ff', '#00e676', '#ffffff'];
+            const pieces = Array.from({ length: window.innerWidth < 768 ? 75 : 130 }, () => ({
+                x: Math.random() * canvas.width, y: Math.random() * -canvas.height * 0.6,
+                w: 7 + Math.random() * 7, h: 9 + Math.random() * 9,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speedY: 3 + Math.random() * 4, speedX: (Math.random() - 0.5) * 2.5,
+                rot: Math.random() * 360, rotSpd: (Math.random() - 0.5) * 10
+            }));
+            const start = performance.now(), dur = 3600;
+            function step(now) {
+                const elapsed = now - start;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.globalAlpha = elapsed > dur - 900 ? Math.max(0, (dur - elapsed) / 900) : 1;
+                pieces.forEach(p => {
+                    p.y += p.speedY; p.x += p.speedX; p.rot += p.rotSpd;
+                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+                });
+                if (elapsed < dur) requestAnimationFrame(step);
+                else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.style.display = 'none'; }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function fireUnwrapSparks(containerId, colors) {
+            const box = document.getElementById(containerId);
+            box.innerHTML = '';
+            for (let i = 0; i < 18; i++) {
+                const s = document.createElement('div');
+                s.className = 'unwrap-spark';
+                const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.25;
+                const dist = 80 + Math.random() * 140;
+                const col = colors[i % colors.length];
+                s.style.background = col;
+                s.style.boxShadow = `0 0 12px ${col}`;
+                s.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                s.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                box.appendChild(s);
+            }
+            setTimeout(() => { box.innerHTML = ''; }, 950);
+        }
+
+        function playGiftUnwrapAnimation() {
+            const pcWrap = document.getElementById('pcGiftWrapper');
+            const psWrap = document.getElementById('psGiftWrapper');
+            const pcCard = document.getElementById('pcDropCard');
+            const psCard = document.getElementById('psDropCard');
+
+            pcWrap.classList.add('shaking');
+            psWrap.classList.add('shaking');
+
+            setTimeout(() => {
+                pcWrap.classList.remove('shaking');
+                pcWrap.classList.add('unwrapped');
+                pcCard.classList.add('is-unwrapped');
+                fireUnwrapSparks('pcSparks', ['#ffb703', '#ff3b47', '#ffffff']);
+                document.getElementById('pcLockedFooter').style.display = 'none';
+                document.getElementById('pcLiveDetails').style.display = 'block';
+            }, 600);
+
+            setTimeout(() => {
+                psWrap.classList.remove('shaking');
+                psWrap.classList.add('unwrapped');
+                psCard.classList.add('is-unwrapped');
+                fireUnwrapSparks('psSparks', ['#00d2ff', '#1f6aff', '#ffffff']);
+                document.getElementById('psLockedFooter').style.display = 'none';
+                document.getElementById('psLiveDetails').style.display = 'block';
+                launchUnwrapConfetti();
+            }, 1100);
+        }
+
+        function wrapGiftsBack() {
+            hasUnwrapped = false;
+            document.getElementById('pcGiftWrapper').classList.remove('shaking', 'unwrapped', 'tease-shake');
+            document.getElementById('psGiftWrapper').classList.remove('shaking', 'unwrapped', 'tease-shake');
+            document.getElementById('pcDropCard').classList.remove('is-unwrapped');
+            document.getElementById('psDropCard').classList.remove('is-unwrapped');
+
+            document.getElementById('pcLockedFooter').style.display = 'flex';
+            document.getElementById('pcLiveDetails').style.display = 'none';
+            document.getElementById('psLockedFooter').style.display = 'flex';
+            document.getElementById('psLiveDetails').style.display = 'none';
+        }
+
+        window.toggleAdminPreview = function() {
+            adminPreviewLive = !adminPreviewLive;
+            const btn = document.getElementById('adminToggleBtn');
+            if (adminPreviewLive) {
+                hasUnwrapped = false;
+                btn.innerHTML = '🔒 Wrap Back (Lock)';
+            } else {
+                btn.innerHTML = '🎁 Unwrap Gifts (Test)';
+            }
+            tickSchedule();
+        };
+
+        // STRICT SATURDAY 8:00 PM – 9:00 PM (1 HOUR ONLY) IST SCHEDULER
+        let lastCalTarget = 0;
+        function tickSchedule() {
+            const p = getISTParts();
+            const daysUntilSat = (6 - p.day + 7) % 7;
+            const satStartMs = Date.UTC(p.year, p.month, p.date + daysUntilSat, dropData.startHour, 0, 0, 0);
+            const satEndMs = satStartMs + dropData.durationMinutes * 60000;
+
+            const withinSaturdayWindow = (p.day === 6 && p.nowMs >= satStartMs && p.nowMs < satEndMs);
+            const shouldBeLive = withinSaturdayWindow || dropData.forceLive || adminPreviewLive;
+
+            let nextDropStartMs = satStartMs;
+            if (p.day === 6 && p.nowMs >= satEndMs) {
+                nextDropStartMs = satStartMs + 7 * 86400000;
+            }
+            if (lastCalTarget !== nextDropStartMs) {
+                lastCalTarget = nextDropStartMs;
+                updateCalendarLink(nextDropStartMs);
+            }
+
+            const pill = document.getElementById('liveStatusPill');
+            const statusLbl = document.getElementById('liveStatusLabel');
+            const sub = document.getElementById('heroSubtitle');
+            const strip = document.getElementById('bottomStripText');
+            const daysBlock = document.getElementById('daysBlock');
+            const daysSep = document.getElementById('daysSep');
+            const remindBtn = document.getElementById('calendarRemindBtn');
+
+            if (shouldBeLive) {
+                isLiveNow = true;
+                pill.classList.remove('locked-mode');
+                statusLbl.innerText = 'GIFTS UNWRAPPED • LIVE FOR 1 HOUR ONLY (ENDS 9:00 PM)';
+                sub.innerText = 'Both Mystery Drops Are Live — 1 PC & 1 PlayStation • Grab Your Deal Before It Disappears at 9:00 PM!';
+                strip.innerText = '⚡ FLASH DROP IS LIVE NOW! OFFER DISAPPEARS SHARP AT 9:00 PM IST ⚡';
+                daysBlock.style.display = 'none';
+                daysSep.style.display = 'none';
+                remindBtn.style.display = 'none';
+
+                const remMs = withinSaturdayWindow ? Math.max(0, satEndMs - p.nowMs) : (59 * 60000 + (59 - p.secs) * 1000);
+                document.getElementById('tHours').innerText = pad(remMs / 3600000);
+                document.getElementById('tMins').innerText = pad((remMs / 60000) % 60);
+                document.getElementById('tSecs').innerText = pad((remMs / 1000) % 60);
+
+                if (!hasUnwrapped) {
+                    hasUnwrapped = true;
+                    playGiftUnwrapAnimation();
+                }
+            } else {
+                if (isLiveNow) {
+                    showToast("⏰ 1-Hour Flash Drop has ended! See you next Saturday 8 PM.", true);
+                    closePaymentModal();
+                }
+                isLiveNow = false;
+                wrapGiftsBack();
+
+                pill.classList.add('locked-mode');
+                statusLbl.innerText = 'MYSTERY GIFTS WRAPPED • SATURDAY 8:00 PM (1 HR ONLY)';
+                sub.innerText = 'Two Wrapped Mystery AAA Drops — 1 PC & 1 PlayStation • Unwraps Every Saturday at 8:00 PM for 1 Hour Only!';
+                strip.innerText = 'NEXT DUAL GIFT UNWRAP: SATURDAY 8:00 PM – 9:00 PM IST';
+                daysBlock.style.display = 'block';
+                daysSep.style.display = 'inline';
+                remindBtn.style.display = 'inline-flex';
+
+                const diff = Math.max(0, nextDropStartMs - p.nowMs);
+                document.getElementById('tDays').innerText = pad(diff / 86400000);
+                document.getElementById('tHours').innerText = pad((diff / 3600000) % 24);
+                document.getElementById('tMins').innerText = pad((diff / 60000) % 60);
+                document.getElementById('tSecs').innerText = pad((diff / 1000) % 60);
+            }
+        }
+
+        tickSchedule();
+        setInterval(tickSchedule, 1000);
+
+        // DIRECT UPI CHECKOUT
+        window.openFlashCheckout = async function(type) {
+            if (!isLiveNow) return showToast("Flash Drop unwraps on Saturday at 8:00 PM IST!", true);
+            const item = type === 'PC' ? dropData.pc : dropData.ps;
+
+            if (!currentUser) {
+                showToast("Please login with Google first to buy!", true);
+                try {
+                    const res = await signInWithPopup(auth, provider);
+                    if (res.user) currentUser = res.user;
+                } catch (e) { return; }
+                if (!currentUser) return;
+            }
+
+            activeCheckout = { type, title: item.title, price: item.price, image: item.image };
+            const modalBox = document.getElementById('paymentModalBox');
+            modalBox.classList.toggle('ps-modal', type === 'PS5');
+            document.getElementById('paymentGameName').innerText = `${item.title} (${type === 'PC' ? 'PC' : 'PS5 / PS4'} Flash Drop)`;
+            document.getElementById('paymentTotalAmount').innerText = '₹' + item.price.toLocaleString('en-IN');
+
+            const upi = `upi://pay?pa=${dropData.upiId}&pn=GameFlexStore&am=${item.price}&cu=INR&tn=${encodeURIComponent(item.title)}`;
+            document.getElementById('dynamicQRCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upi)}`;
+            document.getElementById('directUpiAppLink').href = upi;
+            document.getElementById('paymentOverlay').style.display = 'flex';
+        };
+
+        window.copyUpiId = function() {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(dropData.upiId).then(() => showToast("UPI ID copied: " + dropData.upiId));
+            } else {
+                showToast("UPI ID: " + dropData.upiId);
+            }
+        };
+
+        window.closePaymentModal = () => document.getElementById('paymentOverlay').style.display = 'none';
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePaymentModal(); });
+
+        window.confirmFlashPayment = async function() {
+            if (!currentUser || !activeCheckout || isSubmittingOrder) return;
+            isSubmittingOrder = true;
+            const btn = document.getElementById('confirmPaymentBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing Order...';
+
+            const label = `${activeCheckout.title} (Saturday Flash Drop - ${activeCheckout.type === 'PC' ? 'PC' : 'PS5/PS4'})`;
+            const total = activeCheckout.price;
+
+            try {
+                await addDoc(collection(db, "bookings"), {
+                    userId: currentUser.uid,
+                    userName: currentUser.displayName,
+                    userEmail: currentUser.email,
+                    source: "flash_drop",
+                    platform: activeCheckout.type,
+                    items: [{ title: label, price: total, img: activeCheckout.image, qty: 1 }],
+                    totalAmount: total,
+                    discountApplied: 0,
+                    status: "Pending Verification",
+                    createdAt: serverTimestamp()
+                });
+                const msg = `Hello Sumit, I just bought the SATURDAY FLASH DROP deal and paid ₹${total}!\n\n*Customer:* ${currentUser.displayName}\n*Game:* ${label}\n\nPlease verify my UPI payment and send my game credentials!`;
+                closePaymentModal();
+                showToast("Order placed! Redirecting to WhatsApp...");
+                window.open(`https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+            } catch (err) {
+                showToast("Failed to save order. Please try again.", true);
+            } finally {
+                isSubmittingOrder = false;
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-brands fa-whatsapp" style="font-size:17px;"></i> I HAVE PAID (Notify Us)';
+            }
+        };
+    </script>
+</body>
+</html>
