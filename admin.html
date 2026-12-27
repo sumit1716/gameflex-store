@@ -69,6 +69,14 @@
         .stat-card h2 { margin: 8px 0 0 0; font-size: 25px; font-weight: 900; color: white; font-family: 'Orbitron', sans-serif; }
         .stat-card p { margin: 6px 0 0 0; font-size: 11.5px; color: #00e676; font-weight: 700; }
 
+        /* ANALYTICS CHARTS */
+        .charts-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 22px; }
+        .chart-card { background: linear-gradient(145deg, var(--card-bg), #161922); padding: 20px; border-radius: 11px; border: 1px solid var(--border-dark); box-shadow: 0 5px 18px rgba(0,0,0,0.45); }
+        .chart-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+        .chart-card-head h3 { font-family: 'Orbitron', sans-serif; font-size: 13.5px; margin: 0; text-transform: uppercase; letter-spacing: 0.7px; display: flex; align-items: center; gap: 8px; }
+        .chart-sub-pill { font-size: 10px; font-weight: 800; color: var(--text-gray); background: rgba(255,255,255,0.04); border: 1px solid var(--border-dark); padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+        .chart-box { position: relative; height: 245px; width: 100%; }
+
         .table-responsive { width: 100%; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; min-width: 560px; }
         th, td { padding: 12px; border-bottom: 1px solid var(--border-dark); text-align: left; vertical-align: middle; }
@@ -102,6 +110,16 @@
         .btn-approve { background: #00c853; color: white; padding: 7px 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 11.5px; font-weight: 800; transition: 0.2s; box-shadow: 0 2px 8px rgba(0, 200, 83, 0.3); }
         .btn-approve:hover { background: #00e676; transform: scale(1.03); }
 
+        /* 1-CLICK WHATSAPP AUTOMATION BUTTONS */
+        .btn-wa-cred { background: rgba(37, 211, 102, 0.14); color: #4ade80; border: 1px solid rgba(37, 211, 102, 0.55); padding: 6px 11px; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: 800; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-wa-cred:hover { background: #25D366; color: #000; box-shadow: 0 3px 12px rgba(37, 211, 102, 0.45); transform: translateY(-1px); }
+
+        .btn-wa-remind { background: rgba(255, 183, 3, 0.15); color: #fcd34d; border: 1px solid rgba(255, 183, 3, 0.65); padding: 6px 10px; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: 800; margin-right: 4px; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+        .btn-wa-remind:hover { background: #ffb703; color: #000; box-shadow: 0 3px 12px rgba(255, 183, 3, 0.45); }
+        .btn-wa-remind.urgent { background: #25D366; color: #000; border-color: #25D366; animation: pulseAlert 1.6s infinite; }
+
+        .renewal-alert-pill { display: none; align-items: center; gap: 6px; background: rgba(227, 24, 37, 0.16); border: 1px solid rgba(227, 24, 37, 0.55); color: #ff6b74; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; }
+
         /* FLASH DROP ADMIN STYLES */
         .flash-dual-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 16px; }
         .flash-panel { background: rgba(255,255,255,0.02); border-radius: 10px; padding: 18px; border: 1px solid var(--border-dark); }
@@ -126,10 +144,8 @@
         .winner-row { background: rgba(255, 183, 3, 0.06) !important; }
 
         .month-filter { background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: white; padding: 8px 12px; border-radius: 7px; font-size: 12.5px; outline: none; font-weight: 700; font-family: inherit; }
-
         .game-list-scroll::-webkit-scrollbar { width: 5px; }
         .game-list-scroll::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 5px; }
-
         .offer-games-flex { display: flex; gap: 16px; }
         .banner-text-box { background: rgba(255,255,255,0.02); padding: 18px; border-radius: 9px; border: 1px solid var(--border-dark); margin-bottom: 18px; }
 
@@ -161,6 +177,7 @@
 
         @media (max-width: 960px) {
             .stats-grid-4, .flash-dual-grid { grid-template-columns: repeat(2, 1fr); }
+            .charts-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 768px) {
@@ -178,7 +195,8 @@
             .header { flex-direction: column; align-items: flex-start; gap: 10px; }
             #pageTitle { font-size: 18px; }
 
-            .card { padding: 16px 14px; }
+            .card, .chart-card { padding: 16px 14px; }
+            .chart-box { height: 220px; }
             .stats-grid, .stats-grid-4, .flash-dual-grid { grid-template-columns: 1fr; gap: 12px; }
             .category-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -214,7 +232,7 @@
                 <li class="active" onclick="switchTab('dashboard', this)"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
                 <li onclick="switchTab('flashdrop', this)" style="color: #ffb703;"><i class="fa-solid fa-bolt"></i> Flash Drop <span class="nav-badge" id="flashPendingBadge">0</span></li>
                 <li onclick="switchTab('voting', this)" style="color: #00d2ff;"><i class="fa-solid fa-trophy"></i> Voting Board <span class="nav-badge" id="votingPendingBadge">0</span></li>
-                <li onclick="switchTab('customers', this)"><i class="fa-solid fa-users"></i> Access Tracker</li>
+                <li onclick="switchTab('customers', this)"><i class="fa-solid fa-users"></i> Access Tracker <span class="nav-badge" id="renewalPendingBadge">0</span></li>
                 <li onclick="switchTab('orders', this)" style="color: #FFD700;"><i class="fa-solid fa-gift"></i> Live Orders &amp; Drop</li>
                 <li onclick="switchTab('manage', this)"><i class="fa-solid fa-cloud-arrow-up"></i> Games DB</li>
                 <li onclick="switchTab('managepo', this)"><i class="fa-solid fa-calendar-plus"></i> Pre-Orders DB</li>
@@ -250,6 +268,28 @@
                         <h4>Sales Revenue</h4>
                         <h2 id="statRevenue" style="color: #00e676; text-shadow: 0 0 8px rgba(0,230,118,0.35);">₹0</h2>
                         <p>Overall Sales: <span style="color:white;">₹</span><span id="statTotalRevenue" style="color:white;">0</span></p>
+                    </div>
+                </div>
+
+                <!-- LIVE ANALYTICS CHARTS -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-card-head">
+                            <h3><i class="fa-solid fa-chart-column" style="color:#00e676;"></i> 6-Month Revenue Trend</h3>
+                            <span class="chart-sub-pill">Verified Sales (₹)</span>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="monthlyRevenueChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-card-head">
+                            <h3><i class="fa-solid fa-chart-pie" style="color:var(--ps5-blue);"></i> Platform Sales Split</h3>
+                            <span class="chart-sub-pill" id="platformChartLabel">Selected Month</span>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="platformSplitChart"></canvas>
+                        </div>
                     </div>
                 </div>
 
@@ -294,7 +334,6 @@
                     </div>
                 </div>
 
-                <!-- LIVE UNWRAP & LOCK CONTROLS -->
                 <div class="card" style="border-color: rgba(255, 183, 3, 0.55);">
                     <h3 style="color:#ffb703;"><i class="fa-solid fa-bolt" style="margin-right:7px;"></i> Step 1: Live Unwrap Control (flashdrop.html)</h3>
                     <div class="flash-ctrl-bar">
@@ -309,11 +348,10 @@
                     </div>
                 </div>
 
-                <!-- FLASH DROP PAYMENT APPROVALS -->
                 <div class="card" style="border-color: rgba(0, 230, 118, 0.45);">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                         <h3 style="color:#00e676; margin:0;"><i class="fa-solid fa-money-check-dollar" style="margin-right:7px;"></i> Step 2: Flash Drop Buyer Orders &amp; Approvals</h3>
-                        <span style="font-size:11.5px; color:var(--text-gray); font-weight:600;">Approve karte hi user ko tokens milenge aur Dashboard total revenue mein jud jayega</span>
+                        <span style="font-size:11.5px; color:var(--text-gray); font-weight:600;">Approve karte hi tokens milenge, Dashboard update hoga, aur 1-Click Send Key active hoga</span>
                     </div>
                     <div class="table-responsive">
                         <table>
@@ -334,7 +372,6 @@
                     </div>
                 </div>
 
-                <!-- CONFIGURE PC & PS5 FLASH DROP GAMES -->
                 <div class="card" style="border-color: rgba(0, 210, 255, 0.45);">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                         <div>
@@ -348,7 +385,6 @@
 
                     <form id="flashDropConfigForm">
                         <div class="flash-dual-grid">
-                            <!-- PC GAME CONFIG -->
                             <div class="flash-panel pc-panel">
                                 <h4 style="font-family:'Orbitron',sans-serif; font-size:13px; color:var(--primary-red); margin:0 0 12px 0; text-transform:uppercase;"><i class="fa-solid fa-desktop"></i> PC Flash Drop Game</h4>
                                 <div class="flash-preview-row">
@@ -389,7 +425,6 @@
                                 </div>
                             </div>
 
-                            <!-- PLAYSTATION GAME CONFIG -->
                             <div class="flash-panel ps-panel">
                                 <h4 style="font-family:'Orbitron',sans-serif; font-size:13px; color:var(--ps5-blue); margin:0 0 12px 0; text-transform:uppercase;"><i class="fa-brands fa-playstation"></i> PS5 / PS4 Flash Drop Game</h4>
                                 <div class="flash-preview-row">
@@ -431,7 +466,6 @@
                             </div>
                         </div>
 
-                        <!-- SCHEDULE & UPI SETTINGS -->
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Saturday Auto-Start Hour (24-hr IST, 20 = 8 PM)</label>
@@ -479,11 +513,10 @@
                     </div>
                 </div>
 
-                <!-- SUNDAY OFFER PAYMENT APPROVALS -->
                 <div class="card" style="border-color: rgba(0, 230, 118, 0.45);">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                         <h3 style="color:#00e676; margin:0;"><i class="fa-solid fa-money-check-dollar" style="margin-right:7px;"></i> Sunday Offer Payment Approvals</h3>
-                        <span style="font-size:11.5px; color:var(--text-gray); font-weight:600;">Approve karte hi user ke Order History aur Dashboard revenue mein save ho jayega</span>
+                        <span style="font-size:11.5px; color:var(--text-gray); font-weight:600;">Approve karte hi history + Dashboard mein save hoga aur 1-Click Send Key mil jayega</span>
                     </div>
                     <div class="table-responsive">
                         <table>
@@ -504,7 +537,6 @@
                     </div>
                 </div>
 
-                <!-- STEP 1: PENDING USER GAME REQUESTS (EDITABLE GAME NAME) -->
                 <div class="card" style="border-color: rgba(255, 183, 3, 0.45);">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
                         <h3 style="color:#ffb703; margin:0;"><i class="fa-solid fa-inbox" style="margin-right:7px;"></i> Step 1: Pending User Game Requests</h3>
@@ -527,7 +559,6 @@
                     </div>
                 </div>
 
-                <!-- STEP 2: LIVE VOTING BOARD CONTROL -->
                 <div class="card" style="border-color: rgba(0, 210, 255, 0.45);">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
                         <div>
@@ -556,7 +587,6 @@
                     </div>
                 </div>
 
-                <!-- STEP 3: DIRECT ADD GAME TO VOTING BOARD -->
                 <div class="card">
                     <h3 style="margin-bottom: 14px;"><i class="fa-solid fa-plus-circle" style="color:#00e676; margin-right:7px;"></i> Direct Add PS5/PS4 Game to Live Board</h3>
                     <form id="adminDirectVoteForm">
@@ -629,7 +659,10 @@
 
                 <div class="card">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
-                        <h3 style="margin: 0;"><i class="fa-solid fa-users" style="color:var(--text-gray); margin-right:7px;"></i> Customer Access Database</h3>
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <h3 style="margin: 0;"><i class="fa-solid fa-users" style="color:var(--text-gray); margin-right:7px;"></i> Customer Access Database</h3>
+                            <span class="renewal-alert-pill" id="renewalAlertPill"><i class="fa-solid fa-bell"></i> <span id="renewalAlertCount">0</span> Renewals Due</span>
+                        </div>
                         <div class="game-search-box" style="margin-bottom: 0;">
                             <i class="fa-solid fa-magnifying-glass"></i>
                             <input type="text" id="custSearch" placeholder="Search by name or number..." oninput="filterCustomerTable()">
@@ -669,7 +702,10 @@
                 </div>
 
                 <div class="card">
-                    <h3><i class="fa-solid fa-receipt" style="color:var(--primary-red); margin-right:7px;"></i> All-Time Store Orders</h3>
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                        <h3 style="margin:0;"><i class="fa-solid fa-receipt" style="color:var(--primary-red); margin-right:7px;"></i> All-Time Store Orders</h3>
+                        <span style="font-size:11.5px; color:var(--text-gray); font-weight:600;">Approve orders &amp; send credentials in 1 click on WhatsApp</span>
+                    </div>
                     <div class="table-responsive">
                         <table>
                             <thead><tr><th>Date</th><th>Customer</th><th>Items</th><th>Status</th><th>Total</th><th>Action</th></tr></thead>
@@ -956,9 +992,19 @@
         ];
 
         let adminDataLoaded = false;
+        let revenueChartInstance = null;
+        let platformChartInstance = null;
 
         function escapeHtml(str) {
             return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function normalizeIndianPhone(raw) {
+            const digits = String(raw || '').replace(/\D/g, '');
+            if (digits.length === 10) return '91' + digits;
+            if (digits.length === 11 && digits.startsWith('0')) return '91' + digits.slice(1);
+            if (digits.length >= 12) return digits;
+            return '';
         }
 
         function isSundayOfferBooking(order) {
@@ -980,6 +1026,18 @@
                 return order.items.some(i => (i.title || '').toLowerCase().includes('flash drop'));
             }
             return false;
+        }
+
+        function classifyOrderPlatform(order) {
+            if (isFlashDropBooking(order)) return 'Flash Drop';
+            if (order.source === 'preorder') return 'Pre-Order';
+            const combined = (Array.isArray(order.items) ? order.items.map(i => i.title || '').join(' ') : '').toLowerCase();
+            if (combined.includes('pre-order')) return 'Pre-Order';
+            if (combined.includes('ps5') || combined.includes('ps4') || combined.includes('(rent)') || combined.includes('(buy)') || combined.includes('permanent buy') || isSundayOfferBooking(order)) {
+                return 'PlayStation';
+            }
+            if (order.platform && order.platform !== 'PC') return 'PlayStation';
+            return 'PC Games';
         }
 
         onAuthStateChanged(auth, async (user) => {
@@ -1018,7 +1076,8 @@
         let bannerUnsubscribe = null;
 
         const today = new Date();
-        document.getElementById('monthPicker').value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+        const defaultMonthStr = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+        document.getElementById('monthPicker').value = defaultMonthStr;
         document.getElementById('custStartDate').valueAsDate = new Date();
 
         window.switchTab = function(tabId, element) {
@@ -1049,7 +1108,7 @@
             element.classList.add('pdf-mode');
             html2pdf().set({
                 margin: 0.5,
-                filename: `GameFlex_Report_${document.getElementById('monthPicker').value}.pdf`,
+                filename: `GameFlex_Report_${document.getElementById('monthPicker').value || defaultMonthStr}.pdf`,
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
                 jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
@@ -1085,9 +1144,152 @@
             }
         };
 
-        // ==========================================
-        // FLASH DROP MANAGER & PAYMENT APPROVALS
-        // ==========================================
+        // 1-CLICK WHATSAPP CREDENTIALS & RENTAL REMINDERS
+        window.sendCredentialsWA = function(orderId) {
+            const order = allOrders.find(o => o.id === orderId);
+            if (!order) return alert("Order details not found.");
+
+            const customerName = order.userName || 'Gamer';
+            const itemsStr = Array.isArray(order.items) ? order.items.map(i => `${i.title} (x${i.qty || 1})`).join(', ') : 'GameFlex Order';
+            const amount = Number(order.totalAmount || 0);
+            const shortId = order.id.substring(0, 6).toUpperCase();
+
+            let phone = normalizeIndianPhone(order.phone || order.contact || '');
+            if (!phone && customersArray.length > 0 && order.userName) {
+                const match = customersArray.find(c => (c.name || '').trim().toLowerCase() === order.userName.trim().toLowerCase());
+                if (match && match.contact) phone = normalizeIndianPhone(match.contact);
+            }
+
+            const msg = `Hello ${customerName}! 🎮\nYour GameFlex Store order has been *VERIFIED*! ✅\n\n*Order ID:* #${shortId}\n*Game(s):* ${itemsStr}\n*Amount Paid:* ₹${amount.toLocaleString('en-IN')}\n\n*Your Login / Access Details:*\nEmail / ID: \nPassword: \n\nEnjoy gaming! Any help needed, message us anytime. 🚀`;
+            const url = phone
+                ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+                : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        };
+
+        window.sendRentalReminderWA = function(custId) {
+            const cust = customersArray.find(c => c.id === custId);
+            if (!cust) return;
+            const phone = normalizeIndianPhone(cust.contact);
+            if (!phone) return alert("❌ Invalid WhatsApp number for this customer.");
+
+            const daysLeft = cust.endDate ? Math.ceil((new Date(cust.endDate) - new Date()) / 86400000) : 99;
+            let msg = '';
+
+            if (daysLeft < 0) {
+                msg = `Hello ${cust.name}! 🎮\nYour GameFlex Store 1-month rental for *${cust.games}* (${cust.platform}) expired on *${cust.endDate}*.\n\nPlease reply if you'd like to renew for another month at a discounted renewal price, otherwise we will reset the account access today. Thank you!`;
+            } else if (daysLeft <= 3) {
+                const dayLabel = daysLeft === 0 ? 'today' : (daysLeft === 1 ? 'tomorrow' : `in ${daysLeft} days`);
+                msg = `Hello ${cust.name}! ⏳\nFriendly reminder from *GameFlex Store*: Your rental for *${cust.games}* (${cust.platform}) is ending *${dayLabel}* (${cust.endDate}).\n\nReply here to renew early and continue playing without interruption! 🚀`;
+            } else {
+                msg = `Hello ${cust.name}! 🎮\nHope you're enjoying *${cust.games}* (${cust.platform}) from GameFlex Store! Your rental is active until *${cust.endDate}*. Let us know if you need any help or want to try another game!`;
+            }
+
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        };
+
+        // DASHBOARD LIVE CHARTS (CHART.JS)
+        function renderDashboardCharts(selMonth) {
+            if (typeof Chart === 'undefined') return;
+            const safeMonth = selMonth || defaultMonthStr;
+            const [yr, mo] = safeMonth.split('-').map(Number);
+
+            const monthsList = [];
+            for (let i = 5; i >= 0; i--) {
+                const dt = new Date(yr, (mo - 1) - i, 1);
+                const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+                const label = dt.toLocaleDateString('en-IN', { month: 'short', year: '2-digit' });
+                monthsList.push({ key, label, total: 0 });
+            }
+
+            const platformTotals = { 'PC Games': 0, 'PlayStation': 0, 'Flash Drop': 0, 'Pre-Order': 0 };
+
+            allOrders.forEach(o => {
+                const ok = o.status !== "Pending Verification" && o.status !== "Cancelled" && o.status !== "Rejected";
+                if (!ok) return;
+                const amt = Number(o.totalAmount || 0);
+                const om = o.dateObj.getFullYear() + '-' + String(o.dateObj.getMonth() + 1).padStart(2, '0');
+
+                const mObj = monthsList.find(m => m.key === om);
+                if (mObj) mObj.total += amt;
+
+                if (om === safeMonth) {
+                    const pCat = classifyOrderPlatform(o);
+                    platformTotals[pCat] = (platformTotals[pCat] || 0) + amt;
+                }
+            });
+
+            const revCanvas = document.getElementById('monthlyRevenueChart');
+            if (revCanvas) {
+                if (revenueChartInstance) revenueChartInstance.destroy();
+                revenueChartInstance = new Chart(revCanvas.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: monthsList.map(m => m.label),
+                        datasets: [{
+                            label: 'Revenue (₹)',
+                            data: monthsList.map(m => m.total),
+                            backgroundColor: monthsList.map(m => m.key === safeMonth ? 'rgba(0, 230, 118, 0.85)' : 'rgba(227, 24, 37, 0.72)'),
+                            borderColor: monthsList.map(m => m.key === safeMonth ? '#00e676' : '#ff4d5a'),
+                            borderWidth: 1.5,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: { label: ctx => ' ₹' + Number(ctx.raw || 0).toLocaleString('en-IN') }
+                            }
+                        },
+                        scales: {
+                            x: { ticks: { color: '#a3a3a3', font: { weight: '700', size: 11 } }, grid: { display: false } },
+                            y: {
+                                beginAtZero: true,
+                                ticks: { color: '#8b94a5', font: { size: 11 }, callback: v => '₹' + v },
+                                grid: { color: 'rgba(255,255,255,0.05)' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const platCanvas = document.getElementById('platformSplitChart');
+            document.getElementById('platformChartLabel').innerText = safeMonth;
+            if (platCanvas) {
+                if (platformChartInstance) platformChartInstance.destroy();
+                const vals = [platformTotals['PC Games'], platformTotals['PlayStation'], platformTotals['Flash Drop'], platformTotals['Pre-Order']];
+                const hasData = vals.some(v => v > 0);
+                platformChartInstance = new Chart(platCanvas.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: hasData ? ['PC Games', 'PlayStation', 'Flash Drop', 'Pre-Order'] : ['No Verified Sales Yet'],
+                        datasets: [{
+                            data: hasData ? vals : [1],
+                            backgroundColor: hasData ? ['#e31825', '#1f6aff', '#ffb703', '#00e676'] : ['#1f222b'],
+                            borderColor: '#12141a',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '64%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: '#d1d5db', padding: 12, font: { size: 11, weight: '700' } } },
+                            tooltip: {
+                                enabled: hasData,
+                                callbacks: { label: ctx => ` ${ctx.label}: ₹${Number(ctx.raw || 0).toLocaleString('en-IN')}` }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // FLASH DROP MANAGER
         function populateFlashDropQuickPicks() {
             const pcSel = document.getElementById('fdPcQuickPick');
             const psSel = document.getElementById('fdPsQuickPick');
@@ -1232,7 +1434,7 @@
                     actionHtml = `<button class="btn-delete" onclick="deleteFlashBooking('${order.id}')"><i class="fa-solid fa-trash"></i></button>`;
                 } else {
                     statusHtml = `<span class="status-badge status-completed"><i class="fa-solid fa-check-double"></i> Approved</span>`;
-                    actionHtml = `<span style="color:#00e676; font-size:11.5px; font-weight:700;">Added to Dashboard &amp; Tokens Sent</span>`;
+                    actionHtml = `<button class="btn-wa-cred" onclick="sendCredentialsWA('${order.id}')"><i class="fa-brands fa-whatsapp"></i> Send Key</button>`;
                 }
 
                 tbody.innerHTML += `<tr>
@@ -1254,7 +1456,9 @@
                 if (earnedTokens > 0 && userId) {
                     await window.setDoc(window.doc(window.db, "users", userId), { tokens: window.increment(earnedTokens) }, { merge: true });
                 }
-                alert(`✅ Flash Drop Payment Approved! Dashboard mein revenue update ho gaya (+${earnedTokens} tokens credited).`);
+                if (confirm(`✅ Flash Drop Approved (+${earnedTokens} tokens credited)!\n\nKya abhi WhatsApp par game credentials bhejne hain?`)) {
+                    window.sendCredentialsWA(bookingId);
+                }
             } catch (e) { alert("❌ Failed to approve Flash Drop payment."); }
         };
 
@@ -1346,9 +1550,7 @@
             }
         });
 
-        // ==========================================
         // VOTING BOARD & SUNDAY PAYMENT APPROVALS
-        // ==========================================
         function updateVotingSidebarBadge() {
             const pendingGameReqs = allVoteDocs.filter(d => d.status !== 'approved').length;
             const pendingSundayPays = allOrders.filter(o => isSundayOfferBooking(o) && o.status === "Pending Verification").length;
@@ -1382,7 +1584,7 @@
                     actionHtml = `<button class="btn-delete" onclick="deleteSundayBooking('${order.id}')"><i class="fa-solid fa-trash"></i></button>`;
                 } else {
                     statusHtml = `<span class="status-badge status-completed"><i class="fa-solid fa-check-double"></i> Approved</span>`;
-                    actionHtml = `<span style="color:#00e676; font-size:11.5px; font-weight:700;">Saved in History &amp; Dashboard</span>`;
+                    actionHtml = `<button class="btn-wa-cred" onclick="sendCredentialsWA('${order.id}')"><i class="fa-brands fa-whatsapp"></i> Send Key</button>`;
                 }
                 tbody.innerHTML += `<tr>
                     <td style="font-size:11.5px; white-space:nowrap;">${dateStr}</td>
@@ -1403,7 +1605,9 @@
                 if (earnedTokens > 0 && userId) {
                     await window.setDoc(window.doc(window.db, "users", userId), { tokens: window.increment(earnedTokens) }, { merge: true });
                 }
-                alert(`✅ Payment Approved! User ke history aur Dashboard dono mein save ho gaya (+${earnedTokens} tokens credited).`);
+                if (confirm(`✅ Payment Approved (+${earnedTokens} tokens credited)!\n\nKya abhi WhatsApp par game credentials bhejne hain?`)) {
+                    window.sendCredentialsWA(bookingId);
+                }
             } catch (e) { alert("❌ Failed to approve Sunday payment."); }
         };
 
@@ -1430,7 +1634,6 @@
             document.getElementById('voteStatLeader').innerText = liveList.length > 0 ? liveList[0].title : 'None';
             document.getElementById('voteStatLeaderVotes').innerText = liveList.length > 0 ? `${liveList[0].votes || 0} Votes 🔥` : '0 Votes';
 
-            // STEP 1: PENDING REQUESTS (WITH EDITABLE GAME NAME)
             const pendTbody = document.getElementById('pendingVotesTable');
             pendTbody.innerHTML = '';
             if (pendingList.length === 0) {
@@ -1458,7 +1661,6 @@
                 });
             }
 
-            // STEP 2: LIVE VOTING BOARD
             const liveTbody = document.getElementById('liveVotesTable');
             liveTbody.innerHTML = '';
             if (liveList.length === 0) {
@@ -1637,7 +1839,7 @@
                 let tier = price >= 2500 ? "JACKPOT" : (price >= 1400 ? "EPIC" : (price >= 800 ? "RARE" : "COMMON"));
                 const div = document.createElement('div');
                 div.style.cssText = 'padding:8px 10px; border-bottom:1px solid var(--border-dark); cursor:pointer; display:flex; align-items:center; gap:8px; font-size:12px;';
-                div.innerHTML = `<img src="${g.image}" style="width:26px; height:26px; object-fit:cover; border-radius:4px;"><span style="color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:140px;">${g.title}</span><span style="color:#00e676; margin-left:auto; font-weight:bold;">₹${price}</span>`;
+                div.innerHTML = `<img src="${g.image}" style="width:26px; height:26px; object-fit:cover; border-radius:4px;"><span style="color:white; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:140px;">${escapeHtml(g.title)}</span><span style="color:#00e676; margin-left:auto; font-weight:bold;">₹${price}</span>`;
                 div.onclick = () => { document.getElementById(searchId).value = g.title; document.getElementById(selId).value = JSON.stringify({ title: g.title, img: g.image, storePrice: price, tier }); dropBox.style.display = 'none'; };
                 dropBox.appendChild(div);
             });
@@ -1655,7 +1857,7 @@
         window.cancelGachaPayment = async (reqId) => { if (confirm("Cancel this LootDrop request?")) try { await window.updateDoc(window.doc(window.db, "gacha_requests", reqId), { status: "cancelled" }); } catch (e) {} };
         document.addEventListener('click', (e) => { if (!e.target.closest('td[style*="position:relative"]')) document.querySelectorAll('div[id^="drop_"]').forEach(el => el.style.display = 'none'); });
 
-        // CUSTOMER ACCESS TRACKER
+        // CUSTOMER ACCESS TRACKER + 1-CLICK RENEWAL REMINDER
         document.getElementById('customerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = document.getElementById('saveCustBtn'), editId = document.getElementById('editCustId').value;
@@ -1699,27 +1901,55 @@
         window.deleteCustomer = async (id) => { if (confirm("Remove this customer?")) try { await window.deleteDoc(window.doc(window.db, "customer_access", id)); } catch (e) {} };
         window.filterCustomerTable = () => {
             const q = document.getElementById('custSearch').value.toLowerCase();
-            renderCustomerTable(customersArray.filter(c => c.name.toLowerCase().includes(q) || c.contact.includes(q) || c.games.toLowerCase().includes(q)));
+            renderCustomerTable(customersArray.filter(c => (c.name || '').toLowerCase().includes(q) || (c.contact || '').includes(q) || (c.games || '').toLowerCase().includes(q)));
         };
+
+        function updateRenewalBadges() {
+            let dueCount = 0;
+            customersArray.forEach(c => {
+                if (c.accessType === 'Rental' && c.endDate) {
+                    const daysLeft = (new Date(c.endDate) - new Date()) / 86400000;
+                    if (daysLeft <= 3) dueCount++;
+                }
+            });
+            const sideBadge = document.getElementById('renewalPendingBadge');
+            const pill = document.getElementById('renewalAlertPill');
+            const pillCount = document.getElementById('renewalAlertCount');
+            if (sideBadge) { sideBadge.innerText = dueCount; sideBadge.style.display = dueCount > 0 ? 'inline-block' : 'none'; }
+            if (pill && pillCount) { pillCount.innerText = dueCount; pill.style.display = dueCount > 0 ? 'inline-flex' : 'none'; }
+        }
 
         function renderCustomerTable(dataArray) {
             const tbody = document.getElementById('customersTableBody'); tbody.innerHTML = '';
+            updateRenewalBadges();
             if (!dataArray.length) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:gray;">No customers found.</td></tr>'; return; }
             dataArray.forEach(cust => {
                 let badgeClass = cust.accessType === 'Permanent' ? 'status-completed' : 'status-pending';
-                let accessDetails = `<strong>Start:</strong> ${cust.startDate}`, actionBadge = '', rowStyle = '';
+                let accessDetails = `<strong>Start:</strong> ${escapeHtml(cust.startDate)}`, actionBadge = '', rowStyle = '';
+                let remindBtnHtml = '';
+                const cleanPhone = normalizeIndianPhone(cust.contact);
+
                 if (cust.accessType === 'Rental' && cust.endDate) {
-                    const daysLeft = (new Date(cust.endDate) - new Date()) / 86400000;
+                    const daysLeft = Math.ceil((new Date(cust.endDate) - new Date()) / 86400000);
                     const color = daysLeft < 0 ? '#ff3333' : (daysLeft <= 2 ? '#ffb703' : '#00e676');
-                    accessDetails += `<br><span style="color:${color};"><strong>End:</strong> ${cust.endDate} ${daysLeft < 0 ? '(Expired)' : (daysLeft <= 2 ? '(Expiring Soon)' : '')}</span>`;
-                    if (daysLeft <= 2) { badgeClass = 'status-pending urgent-pending'; actionBadge = `<br><span class="status-badge urgent-pending" style="margin-top:4px;">🚨 PENDING REMOVAL</span>`; rowStyle = 'background:rgba(227,24,37,0.05);'; }
+                    const statusTag = daysLeft < 0 ? '(Expired)' : (daysLeft <= 2 ? `(Ends in ${daysLeft}d)` : '');
+                    accessDetails += `<br><span style="color:${color};"><strong>End:</strong> ${escapeHtml(cust.endDate)} ${statusTag}</span>`;
+                    if (daysLeft <= 2) {
+                        badgeClass = 'status-pending urgent-pending';
+                        actionBadge = `<br><span class="status-badge urgent-pending" style="margin-top:4px;">🚨 ${daysLeft < 0 ? 'EXPIRED - REMOVE' : 'EXPIRING SOON'}</span>`;
+                        rowStyle = 'background:rgba(227,24,37,0.06);';
+                        remindBtnHtml = `<button class="btn-wa-remind urgent" onclick="sendRentalReminderWA('${cust.id}')" title="Send Renewal Reminder on WhatsApp"><i class="fa-brands fa-whatsapp"></i> Remind</button>`;
+                    } else {
+                        remindBtnHtml = `<button class="btn-wa-remind" onclick="sendRentalReminderWA('${cust.id}')" title="Send WhatsApp Check-In"><i class="fa-brands fa-whatsapp"></i></button>`;
+                    }
                 }
+
                 tbody.innerHTML += `<tr style="${rowStyle}">
-                    <td><strong>${cust.name}</strong><br><a href="https://wa.me/91${cust.contact}" target="_blank" style="color:var(--finance-green); text-decoration:none; font-size:11.5px;"><i class="fa-brands fa-whatsapp"></i> ${cust.contact}</a></td>
-                    <td><span style="background:rgba(255,255,255,0.1); padding:3px 8px; border-radius:4px; font-size:10.5px; font-weight:bold;">${cust.platform}</span></td>
-                    <td style="max-width:200px; color:#ccc; font-size:12px;">${cust.games}</td>
-                    <td style="font-size:11.5px; line-height:1.4;"><span class="status-badge ${badgeClass}">${cust.accessType}</span>${actionBadge}<br>${accessDetails}</td>
-                    <td style="white-space:nowrap;"><button class="btn-edit" onclick="editCustomer('${cust.id}')"><i class="fa-solid fa-pen"></i></button><button class="btn-delete" onclick="deleteCustomer('${cust.id}')"><i class="fa-solid fa-trash"></i></button></td>
+                    <td><strong>${escapeHtml(cust.name)}</strong><br><a href="https://wa.me/${cleanPhone || cust.contact}" target="_blank" style="color:var(--finance-green); text-decoration:none; font-size:11.5px;"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(cust.contact)}</a></td>
+                    <td><span style="background:rgba(255,255,255,0.1); padding:3px 8px; border-radius:4px; font-size:10.5px; font-weight:bold;">${escapeHtml(cust.platform)}</span></td>
+                    <td style="max-width:200px; color:#ccc; font-size:12px;">${escapeHtml(cust.games)}</td>
+                    <td style="font-size:11.5px; line-height:1.4;"><span class="status-badge ${badgeClass}">${escapeHtml(cust.accessType)}</span>${actionBadge}<br>${accessDetails}</td>
+                    <td style="white-space:nowrap;">${remindBtnHtml}<button class="btn-edit" onclick="editCustomer('${cust.id}')"><i class="fa-solid fa-pen"></i></button><button class="btn-delete" onclick="deleteCustomer('${cust.id}')"><i class="fa-solid fa-trash"></i></button></td>
                 </tr>`;
             });
         }
@@ -1728,7 +1958,6 @@
         fileInput.addEventListener('change', () => { if (fileInput.files.length > 0) document.getElementById('dropZoneText').innerHTML = `<span style="color:#00e676;"><i class="fa-solid fa-check-circle"></i> File Ready (${(fileInput.files[0].size / 1024).toFixed(0)} KB)</span>`; });
 
         function initializeAdminPanelData() {
-            // FLASH DROP REALTIME LISTENER
             onSnapshot(doc(db, "settings", "flash_drop"), (snap) => {
                 if (snap.exists()) {
                     const d = snap.data();
@@ -1779,20 +2008,20 @@
             onSnapshot(query(collection(db, "gacha_requests"), where("status", "==", "pending")), (snap) => {
                 const tb = document.getElementById('gachaPaymentTable'); tb.innerHTML = '';
                 if (snap.empty) { tb.innerHTML = '<tr><td colspan="5" style="text-align:center; color:gray;">No pending payments.</td></tr>'; return; }
-                snap.forEach(d => { const r = d.data(); tb.innerHTML += `<tr><td>${r.createdAt ? r.createdAt.toDate().toLocaleTimeString() : 'Just now'}</td><td><strong>${r.userName}</strong><br><small style="color:gray;">${r.userEmail}</small></td><td style="color:var(--primary-red); font-weight:bold;">₹${r.amountPaid}</td><td><span class="status-badge status-pending">Checking</span></td><td style="white-space:nowrap;"><button class="btn-approve" onclick="approveGachaPayment('${d.id}')"><i class="fa-solid fa-check"></i> Approve</button><button class="btn-delete" style="margin-left:4px;" onclick="cancelGachaPayment('${d.id}')"><i class="fa-solid fa-xmark"></i></button></td></tr>`; });
+                snap.forEach(d => { const r = d.data(); tb.innerHTML += `<tr><td>${r.createdAt ? r.createdAt.toDate().toLocaleTimeString() : 'Just now'}</td><td><strong>${escapeHtml(r.userName)}</strong><br><small style="color:gray;">${escapeHtml(r.userEmail)}</small></td><td style="color:var(--primary-red); font-weight:bold;">₹${r.amountPaid}</td><td><span class="status-badge status-pending">Checking</span></td><td style="white-space:nowrap;"><button class="btn-approve" onclick="approveGachaPayment('${d.id}')"><i class="fa-solid fa-check"></i> Approve</button><button class="btn-delete" style="margin-left:4px;" onclick="cancelGachaPayment('${d.id}')"><i class="fa-solid fa-xmark"></i></button></td></tr>`; });
             });
             onSnapshot(query(collection(db, "gacha_requests"), where("status", "==", "approved")), (snap) => {
                 const tb = document.getElementById('lootRequestsTable'); tb.innerHTML = '';
                 if (snap.empty) { tb.innerHTML = '<tr><td colspan="5" style="text-align:center; color:gray;">No pending game assignments.</td></tr>'; return; }
                 snap.forEach(d => {
                     const r = d.data(), sId = `search_${d.id}`, drId = `drop_${d.id}`, seId = `sel_${d.id}`;
-                    tb.innerHTML += `<tr><td>${r.createdAt ? r.createdAt.toDate().toLocaleTimeString() : 'Just now'}</td><td><strong>${r.userName}</strong><br><small style="color:gray;">${r.userEmail}</small></td><td><span style="background:rgba(255,255,255,0.1); padding:4px 8px; border-radius:4px; font-size:11px; font-weight:bold; color:${r.platform === 'PC' ? 'var(--primary-red)' : 'var(--ps5-blue)'};">${r.platform} (₹${r.amountPaid})</span></td><td style="position:relative; width:250px;"><input type="text" id="${sId}" class="v-input-sm" style="width:100%;" placeholder="Search games..." onfocus="filterLootGames(this.value,'${r.platform}','${drId}','${seId}','${sId}')" oninput="filterLootGames(this.value,'${r.platform}','${drId}','${seId}','${sId}')"><div id="${drId}" style="position:absolute; top:100%; left:0; width:100%; max-height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border-dark); z-index:100; display:none;"></div><input type="hidden" id="${seId}" value=""></td><td><button class="btn-approve" onclick="sendLootGame('${d.id}','${seId}')" style="background:#FFD700; color:black; font-weight:900;"><i class="fa-solid fa-paper-plane"></i> Send</button></td></tr>`;
+                    tb.innerHTML += `<tr><td>${r.createdAt ? r.createdAt.toDate().toLocaleTimeString() : 'Just now'}</td><td><strong>${escapeHtml(r.userName)}</strong><br><small style="color:gray;">${escapeHtml(r.userEmail)}</small></td><td><span style="background:rgba(255,255,255,0.1); padding:4px 8px; border-radius:4px; font-size:11px; font-weight:bold; color:${r.platform === 'PC' ? 'var(--primary-red)' : 'var(--ps5-blue)'};">${r.platform} (₹${r.amountPaid})</span></td><td style="position:relative; width:250px;"><input type="text" id="${sId}" class="v-input-sm" style="width:100%;" placeholder="Search games..." onfocus="filterLootGames(this.value,'${r.platform}','${drId}','${seId}','${sId}')" oninput="filterLootGames(this.value,'${r.platform}','${drId}','${seId}','${sId}')"><div id="${drId}" style="position:absolute; top:100%; left:0; width:100%; max-height:180px; overflow-y:auto; background:var(--card-bg); border:1px solid var(--border-dark); z-index:100; display:none;"></div><input type="hidden" id="${seId}" value=""></td><td><button class="btn-approve" onclick="sendLootGame('${d.id}','${seId}')" style="background:#FFD700; color:black; font-weight:900;"><i class="fa-solid fa-paper-plane"></i> Send</button></td></tr>`;
                 });
             });
             onSnapshot(query(collection(db, "reviews"), orderBy("createdAt", "desc")), (snap) => {
                 const tb = document.getElementById('adminReviewsTable'); tb.innerHTML = '';
                 if (snap.empty) { tb.innerHTML = '<tr><td colspan="5" style="text-align:center; color:gray;">No reviews found</td></tr>'; return; }
-                snap.forEach(d => { const r = d.data(); tb.innerHTML += `<tr><td><strong>${r.userName || 'Anonymous'}</strong></td><td style="color:#FFD700; font-weight:bold;">${r.rating || 5}/5 ⭐</td><td>${r.gameName || 'Store'}</td><td style="max-width:280px;">"${r.reviewText}"</td><td><button class="btn-delete" onclick="deleteReview('${d.id}')"><i class="fa-solid fa-trash"></i> Delete</button></td></tr>`; });
+                snap.forEach(d => { const r = d.data(); tb.innerHTML += `<tr><td><strong>${escapeHtml(r.userName || 'Anonymous')}</strong></td><td style="color:#FFD700; font-weight:bold;">${r.rating || 5}/5 ⭐</td><td>${escapeHtml(r.gameName || 'Store')}</td><td style="max-width:280px;">"${escapeHtml(r.reviewText)}"</td><td><button class="btn-delete" onclick="deleteReview('${d.id}')"><i class="fa-solid fa-trash"></i> Delete</button></td></tr>`; });
             });
             onSnapshot(query(collection(db, "games"), orderBy("addedOn", "desc")), (snap) => {
                 allGames = []; snap.forEach(d => allGames.push({ id: d.id, ...d.data() }));
@@ -1804,12 +2033,12 @@
             onSnapshot(query(collection(db, "coupons"), orderBy("createdAt", "desc")), (snap) => {
                 const tb = document.getElementById('activeCouponsTable'); tb.innerHTML = '';
                 if (snap.empty) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center; color:gray;">No custom coupons yet.</td></tr>'; return; }
-                snap.forEach(d => { const c = d.data(), st = c.active && c.usedCount < c.usageLimit ? '<span class="status-badge status-completed">Active</span>' : '<span class="status-badge status-cancelled">Expired</span>'; tb.innerHTML += `<tr><td style="font-weight:900; color:var(--primary-red); font-family:'Orbitron',sans-serif;">${c.code}</td><td style="color:var(--ps5-blue); font-weight:bold;">${c.discountPercent}% OFF</td><td>${c.usageLimit} Max</td><td>${c.usedCount || 0} Used</td><td>${st}</td><td><button class="btn-delete" onclick="deleteCoupon('${d.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`; });
+                snap.forEach(d => { const c = d.data(), st = c.active && c.usedCount < c.usageLimit ? '<span class="status-badge status-completed">Active</span>' : '<span class="status-badge status-cancelled">Expired</span>'; tb.innerHTML += `<tr><td style="font-weight:900; color:var(--primary-red); font-family:'Orbitron',sans-serif;">${escapeHtml(c.code)}</td><td style="color:var(--ps5-blue); font-weight:bold;">${c.discountPercent}% OFF</td><td>${c.usageLimit} Max</td><td>${c.usedCount || 0} Used</td><td>${st}</td><td><button class="btn-delete" onclick="deleteCoupon('${d.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`; });
             });
             onSnapshot(query(collection(db, "coupon_usage"), orderBy("usedAt", "desc")), (snap) => {
                 const tb = document.getElementById('couponUsageTable'); tb.innerHTML = '';
                 if (snap.empty) { tb.innerHTML = '<tr><td colspan="5" style="text-align:center; color:gray;">No usage history</td></tr>'; return; }
-                snap.forEach(d => { const u = d.data(); tb.innerHTML += `<tr><td>${u.usedAt ? u.usedAt.toDate().toLocaleString() : 'N/A'}</td><td><strong>${u.userName || 'Unknown'}</strong><br><small style="color:gray;">${u.userEmail}</small></td><td style="color:var(--primary-red); font-weight:800;">${u.couponUsed}</td><td>${u.gamesPurchased}</td><td style="color:#00e676; font-weight:bold;">₹${u.discountAmount} Saved</td></tr>`; });
+                snap.forEach(d => { const u = d.data(); tb.innerHTML += `<tr><td>${u.usedAt ? u.usedAt.toDate().toLocaleString() : 'N/A'}</td><td><strong>${escapeHtml(u.userName || 'Unknown')}</strong><br><small style="color:gray;">${escapeHtml(u.userEmail)}</small></td><td style="color:var(--primary-red); font-weight:800;">${escapeHtml(u.couponUsed)}</td><td>${escapeHtml(u.gamesPurchased)}</td><td style="color:#00e676; font-weight:bold;">₹${u.discountAmount} Saved</td></tr>`; });
             });
             setTimeout(loadBannerSettings, 1000);
         }
@@ -1820,7 +2049,7 @@
             if (!f.length) { tb.innerHTML = '<tr><td colspan="5" style="text-align:center; color:gray;">No games found.</td></tr>'; return; }
             f.forEach(g => {
                 const dp = g.platform === 'PC' ? `₹${g.price || 0}` : `₹${g.rentalPrice || g.rentPrice || 0} (Rent)`;
-                tb.innerHTML += `<tr><td><img src="${g.image}" style="width:40px; height:40px; border-radius:5px; object-fit:cover;"></td><td style="font-weight:600;">${g.title}</td><td>${g.platform}</td><td style="font-weight:700;">${dp}</td><td style="white-space:nowrap;"><button class="btn-edit" onclick="editGame('${g.id}')"><i class="fa-solid fa-pen"></i> Edit</button><button class="btn-delete" onclick="deleteGame('${g.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+                tb.innerHTML += `<tr><td><img src="${g.image}" style="width:40px; height:40px; border-radius:5px; object-fit:cover;"></td><td style="font-weight:600;">${escapeHtml(g.title)}</td><td>${escapeHtml(g.platform)}</td><td style="font-weight:700;">${dp}</td><td style="white-space:nowrap;"><button class="btn-edit" onclick="editGame('${g.id}')"><i class="fa-solid fa-pen"></i> Edit</button><button class="btn-delete" onclick="deleteGame('${g.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`;
             });
         };
 
@@ -1829,7 +2058,7 @@
             const f = allPreOrders.filter(g => g.title.toLowerCase().includes(q.toLowerCase()));
             if (!f.length) { tb.innerHTML = '<tr><td colspan="6" style="text-align:center; color:gray;">No pre-orders found.</td></tr>'; return; }
             f.forEach(g => {
-                tb.innerHTML += `<tr><td><img src="${g.image}" style="width:40px; height:40px; border-radius:5px; object-fit:cover;"></td><td style="font-weight:600;">${g.title}</td><td>${g.platform}</td><td style="color:#00e676; font-weight:bold;">${g.releaseDate}</td><td style="font-weight:700;">₹${g.price}</td><td style="white-space:nowrap;"><button class="btn-edit" onclick="editPO('${g.id}')"><i class="fa-solid fa-pen"></i> Edit</button><button class="btn-delete" onclick="deletePO('${g.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`;
+                tb.innerHTML += `<tr><td><img src="${g.image}" style="width:40px; height:40px; border-radius:5px; object-fit:cover;"></td><td style="font-weight:600;">${escapeHtml(g.title)}</td><td>${escapeHtml(g.platform)}</td><td style="color:#00e676; font-weight:bold;">${escapeHtml(g.releaseDate)}</td><td style="font-weight:700;">₹${g.price}</td><td style="white-space:nowrap;"><button class="btn-edit" onclick="editPO('${g.id}')"><i class="fa-solid fa-pen"></i> Edit</button><button class="btn-delete" onclick="deletePO('${g.id}')"><i class="fa-solid fa-trash"></i></button></td></tr>`;
             });
         };
 
@@ -1837,7 +2066,7 @@
         document.getElementById('adminPOSearch').addEventListener('input', function() { window.renderAdminPOTable(this.value.trim()); });
 
         window.filterDashboardData = function() {
-            const selMonth = document.getElementById('monthPicker').value;
+            const selMonth = document.getElementById('monthPicker').value || defaultMonthStr;
             let monthRev = 0, totalRev = 0, mBuyers = new Set(), tBuyers = new Set();
             const rt = document.getElementById('reportTableBody'); rt.innerHTML = '';
             allOrders.forEach(o => {
@@ -1849,8 +2078,8 @@
                     if (om === selMonth) {
                         monthRev += Number(o.totalAmount || 0);
                         if (o.userId) mBuyers.add(o.userId);
-                        const items = o.items ? o.items.map(i => `<span style="display:block; margin-bottom:2px;">${i.title} (x${i.qty})</span>`).join('') : "Game Item";
-                        rt.innerHTML += `<tr><td>${o.dateObj.toLocaleDateString()}</td><td><strong>${o.userName || 'Guest'}</strong><br><small style="color:gray;">${o.userEmail || ''}</small></td><td>${items}</td><td style="color:#00e676; font-weight:bold;">₹${Number(o.totalAmount || 0).toLocaleString()}</td></tr>`;
+                        const items = o.items ? o.items.map(i => `<span style="display:block; margin-bottom:2px;">${escapeHtml(i.title)} (x${i.qty || 1})</span>`).join('') : "Game Item";
+                        rt.innerHTML += `<tr><td>${o.dateObj.toLocaleDateString()}</td><td><strong>${escapeHtml(o.userName || 'Guest')}</strong><br><small style="color:gray;">${escapeHtml(o.userEmail || '')}</small></td><td>${items}</td><td style="color:#00e676; font-weight:bold;">₹${Number(o.totalAmount || 0).toLocaleString()}</td></tr>`;
                     }
                 }
             });
@@ -1861,17 +2090,27 @@
             document.getElementById('statTotalBuyers').innerText = tBuyers.size;
             document.getElementById('statRevenue').innerText = '₹' + monthRev.toLocaleString('en-IN');
             document.getElementById('statTotalRevenue').innerText = totalRev.toLocaleString('en-IN');
+
+            renderDashboardCharts(selMonth);
         };
 
         function renderAllOrdersTable() {
             const tb = document.getElementById('allOrdersTable'); tb.innerHTML = '';
             allOrders.forEach(o => {
-                const items = o.items ? o.items.map(i => `${i.title} (x${i.qty})`).join(', ') : "Game Item";
+                const items = o.items ? o.items.map(i => `${escapeHtml(i.title)} (x${i.qty || 1})`).join(', ') : "Game Item";
                 let st = '', act = '';
-                if (o.status === "Pending Verification") { st = '<span class="status-badge status-pending">Pending</span>'; act = `<button class="btn-approve" onclick="approveOrder('${o.id}','${o.userId || ''}',${Number(o.totalAmount || 0)})"><i class="fa-solid fa-check"></i> Approve &amp; Tokens</button>`; }
-                else if (o.status === "Cancelled" || o.status === "Rejected") { st = '<span class="status-badge status-cancelled">Cancelled</span>'; act = '<span style="color:#ff4d5a; font-weight:bold;">Rejected</span>'; }
-                else { st = '<span class="status-badge status-completed">Completed</span>'; act = '<span style="color:var(--text-gray); font-weight:bold;">Tokens Sent</span>'; }
-                tb.innerHTML += `<tr><td>${o.dateObj.toLocaleDateString()}</td><td><strong>${o.userName || 'Guest'}</strong></td><td style="max-width:210px; color:#ccc;">${items}</td><td>${st}</td><td style="color:var(--primary-red); font-weight:800;">₹${Number(o.totalAmount || 0).toLocaleString()}</td><td>${act}</td></tr>`;
+                if (o.status === "Pending Verification") {
+                    st = '<span class="status-badge status-pending">Pending</span>';
+                    act = `<button class="btn-approve" onclick="approveOrder('${o.id}','${o.userId || ''}',${Number(o.totalAmount || 0)})"><i class="fa-solid fa-check"></i> Approve</button>
+                           <button class="btn-delete" style="margin-left:4px;" onclick="rejectOrder('${o.id}')" title="Reject Order"><i class="fa-solid fa-xmark"></i></button>`;
+                } else if (o.status === "Cancelled" || o.status === "Rejected") {
+                    st = '<span class="status-badge status-cancelled">Cancelled</span>';
+                    act = '<span style="color:#ff4d5a; font-weight:bold; font-size:11.5px;">Rejected</span>';
+                } else {
+                    st = '<span class="status-badge status-completed">Completed</span>';
+                    act = `<button class="btn-wa-cred" onclick="sendCredentialsWA('${o.id}')"><i class="fa-brands fa-whatsapp"></i> Send Key</button>`;
+                }
+                tb.innerHTML += `<tr><td>${o.dateObj.toLocaleDateString()}</td><td><strong>${escapeHtml(o.userName || 'Guest')}</strong><br><small style="color:gray;">${escapeHtml(o.userEmail || '')}</small></td><td style="max-width:210px; color:#ccc;">${items}</td><td>${st}</td><td style="color:var(--primary-red); font-weight:800;">₹${Number(o.totalAmount || 0).toLocaleString()}</td><td style="white-space:nowrap;">${act}</td></tr>`;
             });
         }
 
@@ -1881,15 +2120,22 @@
                 await window.updateDoc(window.doc(window.db, "bookings", bookingId), { status: "Completed" });
                 const t = Math.floor(totalAmount / 100) * 10;
                 if (t > 0 && userId) await window.setDoc(window.doc(window.db, "users", userId), { tokens: window.increment(t) }, { merge: true });
-                alert(`✅ Order Approved! +${t} tokens added.`);
+                if (confirm(`✅ Order Approved (+${t} tokens added)!\n\nKya abhi WhatsApp par credentials bhejne hain?`)) {
+                    window.sendCredentialsWA(bookingId);
+                }
             } catch (e) { alert("❌ Failed to approve."); }
+        };
+
+        window.rejectOrder = async function(bookingId) {
+            if (!confirm("Reject / Cancel this order?")) return;
+            try { await window.updateDoc(window.doc(window.db, "bookings", bookingId), { status: "Cancelled" }); } catch (e) { alert("❌ Failed."); }
         };
 
         function getBase64(file) { return new Promise((res, rej) => { const r = new FileReader(); r.readAsDataURL(file); r.onload = () => res(r.result); r.onerror = e => rej(e); }); }
 
         window.editGame = function(id) {
             const g = allGames.find(x => x.id === id); if (!g) return;
-            document.getElementById('formHeading').innerHTML = `<i class="fa-solid fa-pen-to-square" style="color:var(--ps5-blue);"></i> Edit Game: ${g.title}`;
+            document.getElementById('formHeading').innerHTML = `<i class="fa-solid fa-pen-to-square" style="color:var(--ps5-blue);"></i> Edit Game: ${escapeHtml(g.title)}`;
             document.getElementById('editGameId').value = g.id; document.getElementById('existingImage').value = g.image;
             document.getElementById('uploadBtn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Update Game';
             document.getElementById('cancelEditBtn').style.display = 'block';
@@ -1982,7 +2228,7 @@
             allGames.forEach(g => {
                 const dp = g.platform === 'PC' ? (g.price || 0) : (g.rentalPrice || g.rentPrice || 0);
                 const checked = window.currentFeaturedGames.includes(g.id) ? "checked" : "";
-                const html = `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:7px; border-radius:6px; margin-bottom:4px;"><label style="font-size:11.5px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer; flex:1;"><input type="checkbox" value="${g.id}" class="offer-game-cb" style="accent-color:var(--primary-red);" ${checked}><img src="${g.image}" style="width:24px; height:24px; object-fit:cover; border-radius:4px;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:110px;">${g.title}</span><span style="color:var(--text-gray); font-size:10px;">(₹${dp})</span></label><input type="number" id="salePrice_${g.id}" placeholder="Sale ₹" class="v-input-sm" style="width:78px; text-align:center;"></div>`;
+                const html = `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.03); padding:7px; border-radius:6px; margin-bottom:4px;"><label style="font-size:11.5px; font-weight:700; display:flex; align-items:center; gap:7px; cursor:pointer; flex:1;"><input type="checkbox" value="${g.id}" class="offer-game-cb" style="accent-color:var(--primary-red);" ${checked}><img src="${g.image}" style="width:24px; height:24px; object-fit:cover; border-radius:4px;"><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:110px;">${escapeHtml(g.title)}</span><span style="color:var(--text-gray); font-size:10px;">(₹${dp})</span></label><input type="number" id="salePrice_${g.id}" placeholder="Sale ₹" class="v-input-sm" style="width:78px; text-align:center;"></div>`;
                 if (g.platform === 'PC') pcList.innerHTML += html; else psList.innerHTML += html;
             });
         }
