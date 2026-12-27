@@ -1,18 +1,18 @@
 (function () {
-  // 1. Service Worker Register karo
+  // 1. Register Service Worker
   if ('serviceWorker' in navigator) {
     const regSW = () => navigator.serviceWorker.register('/sw.js').catch(() => {});
     if (document.readyState === 'complete') regSW();
     else window.addEventListener('load', regSW);
   }
 
-  // Agar app pehle se home screen se installed hai toh bar mat dikhao
+  // Do not show banner if already installed
   const isStandalone =
     window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;
   if (isStandalone) return;
 
-  // Dismiss state (v2 key taaki purana dismiss reset ho jaye)
+  // Dismiss state (3 days)
   const DISMISS_KEY = 'gf_pwa_dismissed_v2';
   const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || 0);
   if (dismissedAt && Date.now() - dismissedAt < 3 * 24 * 60 * 60 * 1000) return;
@@ -47,8 +47,8 @@
     ].join(';');
 
     const browserHint = isIOSSafari
-      ? 'Neeche Safari bar mein <strong>Share</strong> icon par tap karo:'
-      : 'Site ko <strong>Safari</strong> browser mein khol kar neeche <strong>Share</strong> icon par tap karo:';
+      ? 'Tap the <strong>Share</strong> icon in the Safari toolbar below:'
+      : 'Open this site in <strong>Safari</strong> and tap the <strong>Share</strong> icon below:';
 
     overlay.innerHTML = `
       <div style="background:linear-gradient(155deg,#151822,#0b0c10);border:1.5px solid rgba(227,24,37,0.8);border-radius:16px;padding:22px 18px;width:340px;max-width:100%;text-align:center;position:relative;box-shadow:0 20px 55px rgba(0,0,0,0.9),0 0 25px rgba(227,24,37,0.28);">
@@ -60,15 +60,15 @@
         <div style="text-align:left;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:11px;padding:12px 13px;font-size:12px;line-height:1.65;margin-bottom:16px;">
           <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
             <span style="width:22px;height:22px;border-radius:50%;background:#e31825;color:#fff;font-weight:800;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
-            <span>Tap <strong>Share</strong> icon <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-left:3px;"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></span>
+            <span>Tap the <strong>Share</strong> icon <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-left:3px;"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></span>
           </div>
           <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
             <span style="width:22px;height:22px;border-radius:50%;background:#e31825;color:#fff;font-weight:800;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">2</span>
-            <span>Neeche scroll karke <strong>"Add to Home Screen"</strong> par tap karo</span>
+            <span>Scroll down and tap <strong>"Add to Home Screen"</strong></span>
           </div>
           <div style="display:flex;align-items:center;gap:9px;">
             <span style="width:22px;height:22px;border-radius:50%;background:#00e676;color:#000;font-weight:900;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">3</span>
-            <span>Top-right mein <strong>"Add"</strong> daba do — App ready!</span>
+            <span>Tap <strong>"Add"</strong> in the top-right corner — App ready!</span>
           </div>
         </div>
 
@@ -154,7 +154,7 @@
     setTimeout(() => showInstallBanner('native'), 1500);
   });
 
-  // iPhone / iPad (Video load ka wait kiye bina turant trigger hoga)
+  // iPhone / iPad
   if (isIOS) {
     const startIOS = () => setTimeout(() => showInstallBanner('ios'), 1500);
     if (document.readyState === 'loading') {
