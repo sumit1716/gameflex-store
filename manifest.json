@@ -1,0 +1,51 @@
+{
+  "name": "GameFlex Store",
+  "short_name": "GameFlex",
+  "description": "Buy genuine PC, PS4 & PS5 digital games at unbeatable prices with instant WhatsApp delivery, Saturday Flash Drops & Weekly Voting Deals.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0c10",
+  "theme_color": "#e31825",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Saturday Flash Drop",
+      "short_name": "Flash Drop",
+      "url": "/flashdrop.html",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Vote Fav Games",
+      "short_name": "Vote",
+      "url": "/vote.html",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "PC Games",
+      "short_name": "PC Store",
+      "url": "/pc.html",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "PlayStation Games",
+      "short_name": "PS5 Store",
+      "url": "/ps5.html",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    }
+  ]
+}
