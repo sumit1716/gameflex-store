@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>GameFlex - Customer Reviews</title>
+    <title>Customer Reviews - GameFlex Store</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Added Orbitron for Gaming Logo Font -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-red: #e31825;
             --ps5-blue: #00439c;
-            --ps5-light-blue: #0070cc;
+            --ps5-light-blue: #1f6aff;
+            --ps5-cyan: #00d2ff;
+            --neon-green: #00e676;
+            --gold: #ffb703;
             --dark-bg: #07090e;
             --text-light: #ffffff;
             --text-gray: #8b94a5;
@@ -19,259 +21,386 @@
             --border-dark: #1f2533;
             --star-gold: #FFD700;
             --hover-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            --theme-glow: 0 0 15px rgba(0, 112, 204, 0.4);
+            --theme-glow: 0 0 16px rgba(31, 106, 255, 0.45);
         }
 
         html { scroll-behavior: smooth; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent;}
-        body { background-color: var(--dark-bg); color: var(--text-light); overflow-x: hidden; }
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            touch-action: manipulation;
+            -webkit-font-smoothing: antialiased;
+        }
 
-        /* 🚀 Custom Gaming Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--dark-bg); }
         ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--ps5-blue), var(--ps5-light-blue)); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #33f3ff; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--ps5-cyan); }
 
-        /* 🚀 Smooth Fade-In-Up Animations */
-        @keyframes fadeInUp {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
+        @keyframes fadeInUp { 0% { opacity: 0; transform: translateY(18px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes floatGently { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        @keyframes pulse-border-blue {
+            0% { box-shadow: 0 0 0 0 rgba(31, 106, 255, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(31, 106, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(31, 106, 255, 0); }
         }
-        .animate-fade-up { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
+
+        .animate-fade-up { animation: fadeInUp 0.55s ease-out forwards; opacity: 0; }
         .delay-1 { animation-delay: 0.1s; }
         .delay-2 { animation-delay: 0.2s; }
         .delay-3 { animation-delay: 0.3s; }
 
+        /* TOP BAR */
+        .top-bar { background-color: #02040a; color: var(--text-gray); font-size: 11px; text-align: center; padding: 6px 10px; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid rgba(31, 106, 255, 0.14); }
+        .top-bar i { color: var(--gold); }
+        .top-bar a { color: var(--ps5-cyan); text-decoration: none; font-weight: 700; }
+        .top-bar a:hover { color: #fff; }
+
         /* NAVBAR */
-        .top-bar { background-color: #000; color: var(--text-gray); font-size: 12px; text-align: center; padding: 8px 0; letter-spacing: 1px;}
-        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: rgba(7, 9, 14, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-dark); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-        
-        /* 🎨 Stylish Dynamic Logo Design */
-        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .logo-icon { width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; background: rgba(255, 255, 255, 0.03); border-radius: 10px; border: 1px solid rgba(0, 112, 204, 0.3); padding: 5px; transition: var(--hover-transition); box-shadow: inset 0 0 10px rgba(0, 112, 204, 0.1); }
-        .logo:hover .logo-icon { transform: scale(1.05) rotate(5deg); border-color: var(--ps5-light-blue); box-shadow: var(--theme-glow), inset 0 0 10px rgba(0, 112, 204, 0.2); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 11px 5%; background: rgba(7, 9, 14, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-dark); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.55); }
+
+        .logo { order: 1; display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+        .logo-icon { width: 38px; height: 38px; display: flex; justify-content: center; align-items: center; background: rgba(255, 255, 255, 0.03); border-radius: 9px; border: 1px solid rgba(31, 106, 255, 0.35); padding: 4px; transition: var(--hover-transition); }
+        .logo:hover .logo-icon { transform: scale(1.05) rotate(5deg); border-color: var(--ps5-light-blue); box-shadow: var(--theme-glow); }
         .logo-icon img { width: 100%; height: 100%; object-fit: contain; }
         .logo-text { display: flex; flex-direction: column; }
-        .logo-text .top { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 900; color: white; line-height: 1; letter-spacing: 1px; }
-        .logo-text .bottom { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700; color: var(--primary-red); letter-spacing: 3.5px; margin-top: 2px; text-shadow: 0 0 5px rgba(227, 24, 37, 0.3); }
+        .logo-text .top { font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 900; color: white; line-height: 1; letter-spacing: 1px; }
+        .logo-text .bottom { font-family: 'Orbitron', sans-serif; font-size: 9px; font-weight: 700; color: var(--primary-red); letter-spacing: 3px; margin-top: 2px; }
 
-        .nav-links { display: flex; gap: 25px; list-style: none; }
-        .nav-links li a { color: var(--text-light); text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.3s; position: relative; }
-        .nav-links li a:hover, .nav-links li a.active { color: var(--ps5-light-blue); text-shadow: var(--theme-glow); }
-        .nav-links li a.active::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background-color: var(--ps5-light-blue); box-shadow: 0 0 5px var(--ps5-light-blue); }
-        
-        /* SEARCH BAR CSS */
-        .search-container { position: relative; display: flex; align-items: center; margin-right: 5px; }
-        .search-input { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-dark); color: var(--text-light); padding: 9px 35px 9px 15px; border-radius: 20px; outline: none; width: 180px; transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); font-size: 13px; font-family: 'Montserrat', sans-serif; }
-        .search-input:focus { width: 280px; border-color: var(--ps5-light-blue); background: rgba(0, 0, 0, 0.8); box-shadow: var(--theme-glow); }
-        .search-input::placeholder { color: var(--text-gray); transition: 0.3s; }
-        .search-input:focus::placeholder { opacity: 0.5; }
-        .search-icon { position: absolute; right: 12px; color: var(--text-gray); font-size: 14px; pointer-events: none; transition: 0.3s; }
-        .search-input:focus + .search-icon { color: var(--ps5-light-blue); }
-        
-        .search-dropdown { position: absolute; top: 115%; right: 0; width: 100%; min-width: 280px; background: rgba(14, 18, 27, 0.98); border: 1px solid var(--border-dark); border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.9); overflow: hidden; display: none; z-index: 200; max-height: 350px; overflow-y: auto; backdrop-filter: blur(10px); }
+        .nav-links { order: 2; display: flex; align-items: center; gap: 14px; list-style: none; }
+        .nav-links li a { color: var(--text-light); text-decoration: none; font-size: 12px; font-weight: 600; transition: 0.25s; position: relative; white-space: nowrap; }
+        .nav-links li a:hover, .nav-links li a.active { color: var(--ps5-cyan); text-shadow: var(--theme-glow); }
+        .nav-links li a.active::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background-color: var(--ps5-cyan); box-shadow: 0 0 6px var(--ps5-cyan); }
+
+        /* FLASH DROP & VOTING PILLS IN NAVBAR */
+        .nav-flash-btn {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: linear-gradient(90deg, rgba(227, 24, 37, 0.22), rgba(255, 183, 3, 0.16));
+            border: 1px solid rgba(227, 24, 37, 0.75); color: #ffb703 !important;
+            padding: 5px 10px; border-radius: 20px; font-size: 11.5px !important; font-weight: 800 !important;
+            white-space: nowrap; transition: var(--hover-transition); box-shadow: 0 0 12px rgba(227, 24, 37, 0.3);
+        }
+        .nav-flash-btn:hover { background: var(--primary-red); color: #fff !important; box-shadow: 0 0 16px rgba(227, 24, 37, 0.65); transform: translateY(-1px); text-shadow: none !important; }
+
+        .nav-vote-btn {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(255, 183, 3, 0.12); border: 1px solid rgba(255, 183, 3, 0.5);
+            color: #ffb703 !important; padding: 5px 10px; border-radius: 20px;
+            font-size: 11.5px !important; font-weight: 800 !important; white-space: nowrap;
+            transition: var(--hover-transition);
+        }
+        .nav-vote-btn:hover { background: #ffb703; color: #000 !important; box-shadow: 0 0 14px rgba(255, 183, 3, 0.5); transform: translateY(-1px); text-shadow: none !important; }
+        .nav-vote-live { font-size: 8px; background: var(--primary-red); color: #fff; padding: 1px 5px; border-radius: 4px; font-weight: 900; }
+
+        /* SEARCH BAR */
+        .search-container { order: 3; position: relative; display: flex; align-items: center; margin: 0 12px; flex: 1; max-width: 240px; }
+        .search-input { width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-dark); color: var(--text-light); padding: 8px 34px 8px 13px; border-radius: 20px; outline: none; transition: 0.3s; font-size: 12px; }
+        .search-input:focus { border-color: var(--ps5-light-blue); background: rgba(0, 0, 0, 0.8); box-shadow: var(--theme-glow); }
+        .search-input::placeholder { color: var(--text-gray); }
+        .search-icon { position: absolute; right: 12px; color: var(--text-gray); font-size: 13px; pointer-events: none; transition: 0.3s; }
+        .search-input:focus + .search-icon { color: var(--ps5-cyan); }
+
+        .search-dropdown { position: absolute; top: 115%; right: 0; width: 100%; min-width: 270px; background: rgba(14, 18, 27, 0.98); border: 1px solid var(--border-dark); border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,0.9); overflow: hidden; display: none; z-index: 200; max-height: 340px; overflow-y: auto; backdrop-filter: blur(10px); }
         .search-dropdown::-webkit-scrollbar { width: 5px; }
         .search-dropdown::-webkit-scrollbar-thumb { background: var(--ps5-light-blue); border-radius: 5px; }
-        .search-item { display: flex; align-items: center; gap: 12px; padding: 10px 15px; border-bottom: 1px solid var(--border-dark); cursor: pointer; transition: 0.3s; text-decoration: none; }
+        .search-item { display: flex; align-items: center; gap: 11px; padding: 10px 14px; border-bottom: 1px solid var(--border-dark); cursor: pointer; transition: 0.25s; text-decoration: none; }
         .search-item:last-child { border-bottom: none; }
-        .search-item:hover { background: rgba(0, 112, 204, 0.15); padding-left: 20px; border-left: 3px solid var(--ps5-light-blue); }
-        .search-item-img { width: 40px; height: 50px; background-size: cover; background-position: center; border-radius: 4px; border: 1px solid var(--border-dark); }
-        .search-item-info { display: flex; flex-direction: column; gap: 4px; }
-        .search-item-title { font-size: 13px; font-weight: 700; color: var(--text-light); }
-        .search-item-price { font-size: 12px; font-weight: 800; color: var(--ps5-light-blue); }
-        .search-platform { font-size: 9px; padding: 2px 5px; background: rgba(255,255,255,0.1); border-radius: 3px; display: inline-block; width: fit-content; color: var(--text-gray); }
-        .no-results { padding: 15px; text-align: center; color: var(--text-gray); font-size: 13px; font-weight: 600; }
+        .search-item:hover { background: rgba(31, 106, 255, 0.14); padding-left: 18px; border-left: 3px solid var(--ps5-light-blue); }
+        .search-item-img { width: 38px; height: 48px; background-size: cover; background-position: center; border-radius: 4px; border: 1px solid var(--border-dark); flex-shrink: 0; }
+        .search-item-info { display: flex; flex-direction: column; gap: 3px; }
+        .search-item-title { font-size: 12.5px; font-weight: 700; color: var(--text-light); }
+        .search-item-price { font-size: 11.5px; font-weight: 800; color: var(--ps5-cyan); }
+        .search-platform { font-size: 9px; padding: 2px 5px; background: rgba(255,255,255,0.1); border-radius: 3px; width: fit-content; color: var(--text-gray); font-weight: 700; }
+        .no-results { padding: 16px; text-align: center; color: var(--text-gray); font-size: 12px; }
 
-        /* NAV ACTIONS (CART & LOGIN) */
-        .nav-actions { display: flex; align-items: center; gap: 15px; position: relative;}
-        .icon-btn { background: none; border: none; color: white; font-size: 18px; cursor: pointer; position: relative; transition: 0.3s; margin-right: 5px; }
-        .icon-btn:hover { color: var(--ps5-light-blue); transform: scale(1.1); filter: drop-shadow(0 0 8px var(--ps5-light-blue));}
-        .cart-badge { position: absolute; top: -5px; right: -10px; background: var(--ps5-light-blue); color: white; font-size: 10px; padding: 2px 5px; border-radius: 50%; font-weight: 700; box-shadow: 0 2px 5px rgba(0, 112, 204, 0.5); }
-        
-        .login-btn { background: transparent; border: 1px solid var(--ps5-light-blue); color: white; padding: 10px 18px; border-radius: 5px; font-weight: 600; cursor: pointer; transition: var(--hover-transition); display: flex; align-items: center; gap: 8px; font-size: 13px; box-shadow: inset 0 0 10px rgba(0, 112, 204, 0.2); }
-        .login-btn:hover { background: var(--ps5-light-blue); box-shadow: var(--theme-glow); transform: translateY(-2px); }
+        .nav-actions { order: 4; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .icon-btn { background: none; border: none; color: white; font-size: 17px; cursor: pointer; position: relative; transition: 0.25s; }
+        .icon-btn:hover { color: var(--ps5-cyan); transform: scale(1.1); }
+        .cart-badge { position: absolute; top: -6px; right: -9px; background: var(--ps5-light-blue); color: white; font-size: 9.5px; padding: 2px 5px; border-radius: 50%; font-weight: 700; box-shadow: 0 2px 5px rgba(31, 106, 255, 0.5); }
 
-        /* 🔥 ENHANCED CART SIDEBAR 🔥 */
-        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 999; display: none; opacity: 0; transition: 0.4s ease; backdrop-filter: blur(8px); }
-        .cart-overlay.active { display: block; opacity: 1; }
-        .cart-sidebar { position: fixed; top: 0; right: -420px; width: 400px; max-width: 100%; height: 100vh; background: rgba(14, 18, 27, 0.98); z-index: 1000; box-shadow: -15px 0 50px rgba(0,0,0,0.9); transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); display: flex; flex-direction: column; border-left: 1px solid rgba(0, 112, 204, 0.3); backdrop-filter: blur(20px); }
+        .login-btn { background: transparent; border: 1px solid var(--ps5-light-blue); color: white; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: var(--hover-transition); display: flex; align-items: center; gap: 7px; font-size: 12px; }
+        .login-btn:hover { background: var(--ps5-light-blue); box-shadow: var(--theme-glow); transform: translateY(-1px); }
+
+        /* DIRECT UPI PAYMENT MODAL (QR + COPY UPI ID + OPEN UPI APP) */
+        .payment-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10001; display: none; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 14px; }
+        .payment-modal {
+            background: linear-gradient(145deg, #0e121b, #07090e);
+            border: 2px solid var(--ps5-light-blue);
+            border-radius: 16px; padding: 24px 20px; width: 375px; max-width: 100%;
+            max-height: 92vh; overflow-y: auto; text-align: center; position: relative;
+            animation: fadeInUp 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 28px rgba(31, 106, 255, 0.25);
+        }
+        .close-payment { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-dark); color: var(--text-gray); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.25s; }
+        .close-payment:hover { background: var(--ps5-light-blue); color: white; transform: rotate(90deg); }
+        .payment-modal h2 { font-family: 'Orbitron', sans-serif; color: white; font-size: 18px; margin-bottom: 6px; text-transform: uppercase; }
+        .payment-methods-icons { display: flex; justify-content: center; gap: 18px; margin: 6px 0 8px; font-size: 20px; }
+        .qr-container { background: white; padding: 11px; border-radius: 12px; margin: 8px auto 12px; width: 185px; height: 185px; border: 3px dashed var(--ps5-light-blue); animation: pulse-border-blue 2.2s infinite; }
+        .qr-container img { width: 100%; height: 100%; object-fit: contain; }
+
+        .upi-quick-row { display: flex; gap: 8px; margin-bottom: 10px; }
+        .upi-copy-btn, .upi-app-btn {
+            flex: 1; padding: 10px; border-radius: 8px; font-size: 11px; font-weight: 800;
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: 0.2s;
+        }
+        .upi-copy-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
+        .upi-copy-btn:hover { background: rgba(255,255,255,0.15); }
+        .upi-app-btn { background: rgba(31, 106, 255, 0.2); border: 1px solid rgba(31, 106, 255, 0.65); color: #93c5fd; }
+        .upi-app-btn:hover { background: var(--ps5-light-blue); color: #fff; }
+
+        .confirm-pay-btn { width: 100%; background: linear-gradient(90deg, #00c853, var(--neon-green)); color: #000; border: none; padding: 14px; border-radius: 9px; font-weight: 900; font-size: 13.5px; cursor: pointer; margin-top: 6px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.25s; }
+        .confirm-pay-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 230, 118, 0.45); }
+        .confirm-pay-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* CART SIDEBAR */
+        .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 999; display: none; backdrop-filter: blur(8px); }
+        .cart-overlay.active { display: block; }
+        .cart-sidebar { position: fixed; top: 0; right: -400px; width: 380px; max-width: 100%; height: 100vh; background: rgba(14, 18, 27, 0.98); z-index: 1000; box-shadow: -15px 0 50px rgba(0,0,0,0.9); transition: right 0.35s cubic-bezier(0.25, 0.8, 0.25, 1); display: flex; flex-direction: column; border-left: 1px solid rgba(31, 106, 255, 0.35); }
         .cart-sidebar.open { right: 0; }
-        .cart-header { padding: 25px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 112, 204, 0.3); background: linear-gradient(90deg, rgba(0, 112, 204, 0.1), transparent); }
-        .cart-header h2 { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 900; color: white; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; text-shadow: var(--theme-glow); }
-        .cart-header h2 i { color: var(--ps5-light-blue); }
-        .close-cart { background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: var(--text-gray); width: 35px; height: 35px; border-radius: 50%; font-size: 16px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
-        .close-cart:hover { background: var(--ps5-light-blue); color: white; transform: rotate(90deg); border-color: var(--ps5-light-blue); box-shadow: var(--theme-glow); }
-        .cart-items { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
-        .cart-item { display: flex; gap: 15px; background: linear-gradient(145deg, rgba(255,255,255,0.03), rgba(0,0,0,0.5)); padding: 15px; border-radius: 10px; border-left: 3px solid transparent; border-top: 1px solid rgba(255,255,255,0.05); border-right: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); align-items: center; position: relative; transition: 0.3s; }
-        .cart-item:hover { border-left: 3px solid var(--ps5-light-blue); background: rgba(0, 112, 204, 0.05); transform: translateX(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-        .cart-item-img { width: 65px; height: 65px; background-size: cover; background-position: center; border-radius: 8px; border: 1px solid var(--border-dark); box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-        .cart-item-details { flex: 1; }
-        .cart-item-title { font-size: 14px; font-weight: 700; color: white; margin-bottom: 6px; line-height: 1.3; text-transform: uppercase;}
-        .cart-item-price { font-size: 16px; font-weight: 900; color: var(--ps5-light-blue); text-shadow: 0 0 5px rgba(0, 112, 204, 0.2); }
-        .remove-item { background: rgba(0, 112, 204, 0.1); border: 1px solid rgba(0, 112, 204, 0.2); color: var(--ps5-light-blue); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 13px; transition: 0.3s; position: absolute; right: 15px; top: 15px; display: flex; justify-content: center; align-items: center; }
-        .remove-item:hover { background: var(--ps5-light-blue); color: white; transform: scale(1.1) rotate(15deg); box-shadow: 0 0 10px rgba(0, 112, 204, 0.4); }
-        .empty-cart-msg { text-align: center; color: var(--text-gray); font-size: 15px; margin-top: 50px; font-weight: 600; line-height: 1.5; text-transform: uppercase;}
-        .cart-footer { padding: 25px 20px; border-top: 1px solid var(--border-dark); background: rgba(7, 9, 14, 0.98); }
-        .cart-total { display: flex; justify-content: space-between; font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 800; color: white; margin-bottom: 20px; letter-spacing: 1px; }
-        .checkout-btn { width: 100%; background: linear-gradient(90deg, var(--ps5-blue), var(--ps5-light-blue)); color: white; border: none; padding: 16px; border-radius: 8px; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1.5px; box-shadow: 0 4px 20px rgba(0, 112, 204, 0.4); position: relative; overflow: hidden; }
-        .checkout-btn:hover { background: linear-gradient(90deg, var(--ps5-light-blue), #33f3ff); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0, 112, 204, 0.6); }
+        .cart-header { padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(31, 106, 255, 0.3); background: linear-gradient(90deg, rgba(31, 106, 255, 0.12), transparent); }
+        .cart-header h2 { font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 900; color: white; display: flex; align-items: center; gap: 9px; text-transform: uppercase; }
+        .cart-header h2 i { color: var(--ps5-cyan); }
+        .close-cart { background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: var(--text-gray); width: 33px; height: 33px; border-radius: 50%; font-size: 15px; cursor: pointer; transition: 0.25s; display: flex; align-items: center; justify-content: center; }
+        .close-cart:hover { background: var(--ps5-light-blue); color: white; transform: rotate(90deg); }
+        .cart-items { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .cart-item { display: flex; gap: 12px; background: rgba(255,255,255,0.03); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); align-items: center; position: relative; transition: 0.25s; }
+        .cart-item:hover { border-color: rgba(31, 106, 255, 0.5); background: rgba(31, 106, 255, 0.06); }
+        .cart-item-img { width: 56px; height: 56px; background-size: cover; background-position: center; border-radius: 8px; border: 1px solid var(--border-dark); flex-shrink: 0; }
+        .cart-item-details { flex: 1; padding-right: 30px; }
+        .cart-item-title { font-size: 12.5px; font-weight: 700; color: white; margin-bottom: 4px; text-transform: uppercase; }
+        .cart-item-price { font-size: 14.5px; font-weight: 800; color: var(--ps5-cyan); }
+        .remove-item { background: rgba(31, 106, 255, 0.12); border: 1px solid rgba(31, 106, 255, 0.3); color: #93c5fd; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 11px; position: absolute; right: 10px; top: 10px; display: flex; justify-content: center; align-items: center; transition: 0.25s; }
+        .remove-item:hover { background: var(--ps5-light-blue); color: white; }
+        .empty-cart-msg { text-align: center; color: var(--text-gray); font-size: 14px; margin-top: 40px; font-weight: 600; line-height: 1.5; }
+        .coupon-section { margin: 12px 16px; padding: 12px; background: rgba(255,255,255,0.02); border: 1px dashed rgba(31, 106, 255, 0.35); border-radius: 10px; }
+        .cart-footer { padding: 16px 18px; border-top: 1px solid var(--border-dark); background: #05070c; }
+        .cart-discount-row { display: none; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--neon-green); margin-bottom: 8px; }
+        .cart-total { display: flex; justify-content: space-between; font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 800; color: white; margin-bottom: 14px; }
+        .checkout-btn { width: 100%; background: linear-gradient(90deg, var(--ps5-blue), var(--ps5-light-blue)); color: white; border: none; padding: 14px; border-radius: 8px; font-weight: 800; font-size: 13.5px; cursor: pointer; transition: 0.25s; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 18px rgba(31, 106, 255, 0.4); }
+        .checkout-btn:hover { background: linear-gradient(90deg, var(--ps5-light-blue), var(--ps5-cyan)); transform: translateY(-2px); }
 
         /* REVIEWS HEADER - SEAMLESS BANNER */
-        .reviews-header-section { padding: 60px 5% 40px 5%; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-dark); }
+        .reviews-header-section { padding: 52px 5% 40px; position: relative; overflow: hidden; border-bottom: 1px solid var(--border-dark); }
         .header-bg-image {
-            position: absolute; top: 0; right: 0; width: 60%; height: 100%;
+            position: absolute; top: 0; right: 0; width: 58%; height: 100%;
             background-image: url('review_photo.png');
             background-size: cover; background-position: center right; background-repeat: no-repeat;
             z-index: 0;
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 40%);
-            mask-image: linear-gradient(to right, transparent 0%, black 40%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 42%);
+            mask-image: linear-gradient(to right, transparent 0%, black 42%);
             opacity: 0.8;
             animation: floatGently 6s ease-in-out infinite;
         }
 
-        @keyframes floatGently {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
+        .rh-content { position: relative; z-index: 2; max-width: 620px; margin-bottom: 36px; }
+        .rh-subtitle { color: var(--ps5-cyan); font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+        .rh-title { font-family: 'Orbitron', sans-serif; font-size: 48px; font-weight: 900; text-transform: uppercase; margin-bottom: 16px; line-height: 1.1; letter-spacing: 1px; text-shadow: 2px 2px 15px rgba(0,0,0,0.8); }
+        .rh-title span { color: var(--ps5-light-blue); text-shadow: var(--theme-glow); display: block; }
+        .rh-desc { color: #d1d5db; font-size: 14.5px; margin-bottom: 22px; line-height: 1.6; font-weight: 500; text-shadow: 1px 1px 6px rgba(0,0,0,0.9); }
+
+        .hero-write-btn {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: linear-gradient(90deg, #0e4cc4, var(--ps5-light-blue));
+            color: #fff; border: none; padding: 12px 24px; border-radius: 30px;
+            font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.7px;
+            cursor: pointer; transition: var(--hover-transition); box-shadow: 0 5px 20px rgba(31, 106, 255, 0.45);
         }
+        .hero-write-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 26px rgba(31, 106, 255, 0.65); }
 
-        .rh-content { position: relative; z-index: 2; max-width: 650px; margin-bottom: 50px; margin-top: 20px; }
-        .rh-subtitle { color: var(--ps5-light-blue); font-size: 14px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; text-shadow: var(--theme-glow); }
-        .rh-title { font-family: 'Orbitron', sans-serif; font-size: 55px; font-weight: 900; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; letter-spacing: 1px; text-shadow: 2px 2px 15px rgba(0,0,0,0.8); }
-        .rh-title span { color: var(--ps5-light-blue); text-shadow: var(--theme-glow); }
-        .rh-desc { color: #ddd; font-size: 16px; margin-bottom: 20px; line-height: 1.6; font-weight: 600; text-shadow: 1px 1px 5px black;}
+        /* STATS BAR */
+        .stats-bar { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 22px 24px; margin-bottom: 30px; background: rgba(14, 18, 27, 0.85); backdrop-filter: blur(10px); }
+        .stat-item { display: flex; align-items: center; justify-content: center; gap: 16px; }
+        .stat-icon { font-size: 32px; color: var(--ps5-cyan); filter: drop-shadow(var(--theme-glow)); }
+        .stat-icon.star { color: var(--star-gold); filter: drop-shadow(0 0 10px rgba(255,215,0,0.45)); }
+        .stat-val { font-family: 'Orbitron', sans-serif; font-size: 25px; font-weight: 900; color: white; line-height: 1.1; margin-bottom: 3px; }
+        .stat-lbl { font-size: 11px; color: var(--text-gray); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
 
-        /* FULL WIDTH STATS BAR */
-        .stats-bar { position: relative; z-index: 2; display: flex; gap: 60px; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); padding: 30px 0; margin-bottom: 50px; flex-wrap: wrap; background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); justify-content: center;}
-        .stat-item { display: flex; align-items: center; gap: 20px; }
-        .stat-icon { font-size: 35px; color: var(--ps5-light-blue); filter: drop-shadow(var(--theme-glow)); }
-        .stat-icon.star { color: var(--star-gold); filter: drop-shadow(0 0 10px rgba(255,215,0,0.5));}
-        .stat-val { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900; color: white; line-height: 1.1; margin-bottom: 5px; }
-        .stat-lbl { font-size: 12px; color: var(--text-gray); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        /* FILTER & SLIDER CONTROLS */
+        .reviews-toolbar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+        .rating-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .r-filter-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border-dark); color: var(--text-gray); padding: 7px 14px; border-radius: 20px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: 0.25s; }
+        .r-filter-btn:hover { color: #fff; border-color: rgba(31, 106, 255, 0.5); }
+        .r-filter-btn.active { background: var(--ps5-light-blue); border-color: var(--ps5-light-blue); color: #fff; box-shadow: 0 3px 12px rgba(31, 106, 255, 0.4); }
+
+        .slider-arrows { display: flex; gap: 8px; }
+        .slide-arrow-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.25s; }
+        .slide-arrow-btn:hover { background: var(--ps5-light-blue); border-color: var(--ps5-light-blue); }
 
         /* REVIEWS SLIDER */
-        .reviews-slider-wrapper { position: relative; z-index: 2; padding-bottom: 30px; }
-        .reviews-container { display: flex; gap: 25px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 20px; scrollbar-width: none; }
+        .reviews-slider-wrapper { position: relative; z-index: 2; padding-bottom: 10px; }
+        .reviews-container { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; scrollbar-width: none; scroll-behavior: smooth; }
         .reviews-container::-webkit-scrollbar { display: none; }
-        
-        .review-card { min-width: 320px; max-width: 360px; background: linear-gradient(145deg, var(--card-bg), #131722); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 30px; scroll-snap-align: start; flex-shrink: 0; transition: var(--hover-transition); display: flex; flex-direction: column; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
-        .review-card:hover { border-color: rgba(0, 112, 204, 0.4); transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.8), inset 0 0 15px rgba(0, 112, 204, 0.1); }
-        
-        .r-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
-        .r-avatar { width: 55px; height: 55px; border-radius: 50%; background: linear-gradient(45deg, var(--ps5-blue), var(--ps5-light-blue)); display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 900; color: white; text-transform: uppercase; box-shadow: 0 4px 15px rgba(0, 112, 204, 0.4); border: 2px solid rgba(255,255,255,0.2); }
-        .r-info { flex: 1; }
-        .r-name { font-size: 16px; font-weight: 800; color: white; margin-bottom: 4px; }
-        .r-date { font-size: 11px; color: var(--text-gray); font-weight: 600; text-transform: uppercase; }
-        .verified-badge { color: #00e676; font-size: 10px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        .r-stars { color: var(--star-gold); font-size: 15px; margin-bottom: 15px; letter-spacing: 2px; filter: drop-shadow(0 0 2px rgba(255,215,0,0.5));}
-        .r-text { font-size: 14px; color: #ddd; line-height: 1.7; flex-grow: 1; font-style: italic; }
-        .r-game { margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 12px; font-weight: 700; color: var(--text-gray); display: flex; align-items: center; gap: 8px; text-transform: uppercase; }
+
+        .review-card { min-width: 310px; max-width: 350px; background: linear-gradient(145deg, var(--card-bg), #131722); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 24px; scroll-snap-align: start; flex-shrink: 0; transition: var(--hover-transition); display: flex; flex-direction: column; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+        .review-card:hover { border-color: rgba(31, 106, 255, 0.5); transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,0.75); }
+
+        .r-header { display: flex; align-items: center; gap: 13px; margin-bottom: 16px; }
+        .r-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(45deg, var(--ps5-blue), var(--ps5-light-blue)); display: flex; justify-content: center; align-items: center; font-size: 19px; font-weight: 900; color: white; text-transform: uppercase; border: 2px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+        .r-info { flex: 1; min-width: 0; }
+        .r-name { font-size: 15px; font-weight: 800; color: white; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .r-date { font-size: 10.5px; color: var(--text-gray); font-weight: 600; text-transform: uppercase; }
+        .verified-badge { color: var(--neon-green); font-size: 9.5px; font-weight: 800; display: flex; align-items: center; gap: 5px; margin-top: 4px; text-transform: uppercase; }
+
+        .r-stars { color: var(--star-gold); font-size: 14px; margin-bottom: 12px; letter-spacing: 2px; }
+        .r-text { font-size: 13.5px; color: #ddd; line-height: 1.65; flex-grow: 1; font-style: italic; }
+        .r-game { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 11px; font-weight: 700; color: var(--text-gray); display: flex; align-items: center; gap: 7px; text-transform: uppercase; }
 
         /* BOTTOM ACTION AREA */
-        .bottom-action-area { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding: 50px 5%; flex-wrap: wrap; gap: 20px; background: rgba(0,0,0,0.4);}
-        .thank-you-msg { font-family: 'Brush Script MT', cursive, sans-serif; font-size: 32px; color: #ccc; transform: rotate(-5deg); text-shadow: 1px 1px 5px black; }
-        
-        .write-review-btn { background: transparent; border: 2px solid var(--ps5-light-blue); color: white; padding: 14px 35px; border-radius: 30px; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: 1px; position: relative; overflow: hidden;}
-        .write-review-btn::before { content: ""; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: var(--ps5-light-blue); transition: 0.4s; z-index: -1; }
-        .write-review-btn:hover::before { left: 0; }
-        .write-review-btn:hover { box-shadow: var(--theme-glow); border-color: transparent;}
-        
-        .trust-badges { display: flex; gap: 40px; }
-        .t-badge { text-align: center; color: var(--text-gray); transition: 0.3s;}
-        .t-badge:hover { transform: translateY(-3px); color: white;}
-        .t-badge i { font-size: 28px; color: var(--ps5-light-blue); margin-bottom: 12px; display: block; filter: drop-shadow(0 0 5px rgba(0,112,204,0.4));}
-        .t-badge span { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .bottom-action-area { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.06); padding: 44px 5%; flex-wrap: wrap; gap: 24px; background: rgba(0,0,0,0.4); }
+        .thank-you-msg { font-family: 'Brush Script MT', cursive, sans-serif; font-size: 30px; color: #cbd5e1; transform: rotate(-4deg); }
 
-        /* 🔥 ENHANCED WRITE REVIEW MODAL 🔥 */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; display: none; justify-content: center; align-items: center; backdrop-filter: blur(8px); }
-        .modal-content { background: linear-gradient(145deg, #0e121b, #151b29); border: 1px solid var(--ps5-light-blue); border-radius: 16px; padding: 35px 30px; width: 450px; max-width: 95%; position: relative; box-shadow: 0 15px 50px rgba(0,112,204,0.3); animation: fadeInUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .close-modal { position: absolute; top: 15px; right: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: var(--text-gray); width: 35px; height: 35px; border-radius: 50%; font-size: 16px; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center;}
-        .close-modal:hover { background: var(--ps5-light-blue); color: white; transform: rotate(90deg); border-color: var(--ps5-light-blue); box-shadow: 0 0 10px rgba(0,112,204,0.5); }
-        
-        .modal-content h3 { font-family: 'Orbitron', sans-serif; font-size: 22px; margin-bottom: 10px; color: white; text-align: center; text-transform: uppercase; letter-spacing: 1px;}
-        
-        .star-rating-input { display: flex; gap: 10px; font-size: 32px; color: rgba(255,255,255,0.1); cursor: pointer; margin-bottom: 25px; justify-content: center; direction: rtl; }
-        .star-rating-input i { transition: 0.2s; text-shadow: 0 0 10px rgba(0,0,0,0.5);}
-        .star-rating-input i:hover, .star-rating-input i:hover ~ i, .star-rating-input i.active, .star-rating-input i.active ~ i { color: var(--star-gold); text-shadow: 0 0 15px rgba(255,215,0,0.6); transform: scale(1.1);}
-        
-        .form-group { margin-bottom: 20px; }
-        .form-group input, .form-group textarea { width: 100%; background: rgba(255,255,255,0.03); border: 1px solid var(--border-dark); color: white; padding: 14px; border-radius: 8px; outline: none; font-size: 14px; font-weight: 600; font-family: inherit; transition: 0.3s; }
-        .form-group input:focus, .form-group textarea:focus { border-color: var(--ps5-light-blue); background: rgba(0,0,0,0.5); box-shadow: 0 0 10px rgba(0,112,204,0.2);}
-        
-        .submit-btn { width: 100%; background: var(--ps5-light-blue); color: white; border: none; padding: 16px; border-radius: 8px; font-weight: 800; font-size: 15px; cursor: pointer; transition: 0.3s; margin-top: 10px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 15px rgba(0,112,204,0.3);}
-        .submit-btn:hover { background: #005bb5; transform: translateY(-3px); box-shadow: var(--theme-glow); }
-        .submit-btn:disabled { background: gray; cursor: not-allowed; box-shadow: none; transform: none;}
+        .write-review-btn { background: transparent; border: 2px solid var(--ps5-light-blue); color: white; padding: 13px 30px; border-radius: 30px; font-weight: 800; font-size: 14px; cursor: pointer; transition: 0.25s; display: inline-flex; align-items: center; gap: 9px; text-transform: uppercase; letter-spacing: 0.8px; }
+        .write-review-btn:hover { background: var(--ps5-light-blue); box-shadow: var(--theme-glow); transform: translateY(-2px); }
 
-        /* ========================================================================= */
-        /* 📱 PRO MOBILE LAYOUT 📱 */
-        /* ========================================================================= */
-        @media (max-width: 768px) {
-            
-            .navbar { 
-                display: grid; 
-                grid-template-columns: 1fr auto; 
-                grid-template-areas: "logo actions" "search search" "links links"; 
-                gap: 12px; padding: 12px 5% 0 5%; background: rgba(7, 9, 14, 0.98);
+        .trust-badges { display: flex; gap: 34px; }
+        .t-badge { text-align: center; color: var(--text-gray); transition: 0.25s; }
+        .t-badge:hover { transform: translateY(-3px); color: white; }
+        .t-badge i { font-size: 25px; color: var(--ps5-cyan); margin-bottom: 8px; display: block; }
+        .t-badge span { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; }
+
+        /* WRITE REVIEW MODAL */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 10000; display: none; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 15px; }
+        .modal-content { background: linear-gradient(145deg, #0e121b, #151b29); border: 1.5px solid var(--ps5-light-blue); border-radius: 16px; padding: 28px 24px; width: 430px; max-width: 100%; position: relative; box-shadow: 0 15px 50px rgba(31,106,255,0.3); animation: fadeInUp 0.3s ease; }
+        .close-modal { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-dark); color: var(--text-gray); width: 33px; height: 33px; border-radius: 50%; font-size: 15px; cursor: pointer; transition: 0.25s; display: flex; align-items: center; justify-content: center; }
+        .close-modal:hover { background: var(--ps5-light-blue); color: white; transform: rotate(90deg); }
+
+        .modal-content h3 { font-family: 'Orbitron', sans-serif; font-size: 19px; margin-bottom: 12px; color: white; text-align: center; text-transform: uppercase; }
+
+        /* CLEAN LTR STAR PICKER */
+        .star-rating-input { display: flex; gap: 10px; font-size: 30px; cursor: pointer; margin-bottom: 18px; justify-content: center; }
+        .star-rating-input i { color: rgba(255,255,255,0.14); transition: 0.2s; }
+        .star-rating-input i.active { color: var(--star-gold); text-shadow: 0 0 14px rgba(255,215,0,0.55); transform: scale(1.08); }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group input, .form-group textarea { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border-dark); color: white; padding: 12px 14px; border-radius: 8px; outline: none; font-size: 13px; font-weight: 600; font-family: inherit; transition: 0.25s; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--ps5-light-blue); background: rgba(0,0,0,0.5); }
+
+        .submit-btn { width: 100%; background: var(--ps5-light-blue); color: white; border: none; padding: 14px; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; transition: 0.25s; text-transform: uppercase; letter-spacing: 0.8px; box-shadow: 0 4px 16px rgba(31,106,255,0.4); }
+        .submit-btn:hover:not(:disabled) { background: #0051ed; transform: translateY(-2px); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* FOOTER & WHATSAPP */
+        .footer-section { background: #030408; padding: 44px 5% 28px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; }
+        .footer-section h3 { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; }
+        .footer-section p { color: var(--text-gray); font-size: 13.5px; margin: 0 auto 20px; max-width: 500px; line-height: 1.6; }
+        .wa-contact-btn { display: inline-flex; align-items: center; gap: 8px; background: #25D366; color: #000; padding: 12px 26px; border-radius: 30px; font-weight: 900; text-decoration: none; font-size: 14px; text-transform: uppercase; transition: 0.25s; }
+        .wa-contact-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(37, 211, 102, 0.5); }
+        .copyright { margin-top: 30px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 12px; color: #666; }
+        .floating-wa { position: fixed; bottom: 22px; right: 22px; background: #25D366; color: #000; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; text-decoration: none; box-shadow: 0 5px 25px rgba(37, 211, 102, 0.6); z-index: 1000; }
+
+        /* TOAST */
+        .toast { position: fixed; top: 80px; right: 20px; padding: 12px 18px; border-radius: 9px; background: rgba(14,18,27,0.97); color: #fff; border-left: 4px solid var(--neon-green); box-shadow: 0 10px 30px rgba(0,0,0,0.8); transform: translateX(150%); transition: transform 0.3s ease; z-index: 100000; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 9px; max-width: 360px; }
+        .toast.show { transform: translateX(0); }
+        .toast.error { border-left-color: var(--primary-red); }
+
+        /* PRO MOBILE UI (CLEAN FIT - ZERO NAVBAR SLIDING) */
+        @media (max-width: 960px) {
+            .top-bar { font-size: 10px; padding: 6px 8px; line-height: 1.4; }
+
+            .navbar {
+                display: grid; grid-template-columns: 1fr auto;
+                grid-template-areas: "logo actions" "search search" "links links";
+                gap: 10px; padding: 10px 4% 0; background: rgba(7, 9, 14, 0.98);
             }
             .logo { grid-area: logo; gap: 8px; }
-            .logo-icon { width: 32px; height: 32px; padding: 3px; border-radius: 8px; }
+            .logo-icon { width: 32px; height: 32px; }
             .logo-text .top { font-size: 16px; }
             .logo-text .bottom { font-size: 8px; letter-spacing: 2px; }
+            .nav-actions { grid-area: actions; gap: 8px; }
+            .hide-mobile { display: none !important; }
+            .login-btn, .icon-btn { padding: 7px; border-radius: 50%; width: 36px; height: 36px; justify-content: center; font-size: 14px; background: rgba(255,255,255,0.05); border: 1px solid transparent; color: #fff; }
 
-            .nav-actions { grid-area: actions; display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
-            .hide-mobile { display: none; }
-            .login-btn, .icon-btn { padding: 8px; border-radius: 50%; width: 35px; height: 35px; display: flex; justify-content: center; align-items: center; font-size: 14px; margin: 0; box-shadow: none; border-color: transparent;}
-            .login-btn i { margin: 0; }
+            .search-container { grid-area: search; width: 100%; max-width: 100%; margin: 0; }
+            .search-input { border-radius: 9px; padding: 9px 34px 9px 13px; }
 
-            .search-container { grid-area: search; width: 100%; margin: 0; margin-top: 5px; }
-            .search-input { width: 100%; border-radius: 8px; padding: 10px 35px 10px 15px; }
-            .search-input:focus { width: 100%; box-shadow: inset 0 0 10px rgba(0,112,204,0.2);}
+            .nav-links {
+                grid-area: links; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+                overflow-x: visible; padding: 8px 0 10px; border-top: 1px solid rgba(255,255,255,0.06); gap: 7px 10px;
+            }
+            .nav-links li { flex: 0 0 auto; }
+            .nav-links li a { font-size: 11px; }
+            .nav-links li a.active::after { bottom: -3px; }
+            .nav-flash-btn, .nav-vote-btn { padding: 3px 8px; font-size: 10.5px !important; }
 
-            .nav-links { grid-area: links; display: flex; flex-direction: row; position: static; width: 100%; height: auto; background: transparent; overflow-x: auto; padding: 5px 0 10px 0; border-top: 1px solid rgba(255,255,255,0.05); gap: 20px; -webkit-overflow-scrolling: touch; }
-            .nav-links::-webkit-scrollbar { display: none; }
-            .nav-links li { flex: 0 0 auto; width: auto; scroll-snap-align: start; }
-            .nav-links li a { font-size: 13px; white-space: nowrap; padding-bottom: 2px; }
+            .reviews-header-section { padding: 30px 4% 26px; text-align: center; background-image: url('review_photo.png'); background-size: cover; background-position: center; }
+            .reviews-header-section::before { content: ''; position: absolute; inset: 0; background: rgba(7, 9, 14, 0.88); z-index: 0; }
+            .header-bg-image { display: none; }
+            .rh-content { margin: 0 auto 24px; }
+            .rh-title { font-size: 28px; margin-bottom: 12px; }
+            .rh-desc { font-size: 13px; margin-bottom: 18px; }
+            .hero-write-btn { width: 100%; justify-content: center; }
 
-            /* Header Section Mobile */
-            .reviews-header-section { padding: 40px 5%; text-align: center; background-image: url('review_photo.png'); background-size: cover; background-position: center; position: relative; z-index: 1; }
-            .reviews-header-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 9, 14, 0.88); z-index: -1; }
-            .header-bg-image { display: none; } 
+            .stats-bar { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 8px; margin-bottom: 22px; }
+            .stat-item { flex-direction: column; gap: 6px; text-align: center; }
+            .stat-icon { font-size: 22px; }
+            .stat-val { font-size: 16px; }
+            .stat-lbl { font-size: 9px; }
 
-            .rh-title { font-size: 32px; justify-content: center; flex-wrap: wrap; margin-bottom: 15px; }
-            .rh-desc { font-size: 14px; margin-bottom: 30px; }
+            .slider-arrows { display: none; }
+            .reviews-toolbar { justify-content: center; }
+            .review-card { min-width: 84vw; max-width: 84vw; padding: 18px; scroll-snap-align: center; }
+            .review-card:hover { transform: none; }
 
-            /* Stats Bar */
-            .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center; padding: 20px 0; margin-bottom: 30px; border: none; background: transparent;}
-            .stat-item { flex-direction: column; gap: 8px; background: rgba(255,255,255,0.02); padding: 15px 5px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.05);}
-            .stat-icon { font-size: 26px; }
-            .stat-val { font-size: 18px; }
-            .stat-lbl { font-size: 10px; }
-
-            /* Slider */
-            .reviews-container { gap: 15px; padding-right: 5%; }
-            .review-card { min-width: 85vw; max-width: 85vw; padding: 20px; scroll-snap-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
-            .review-card:hover { transform: none; box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
-            .r-name { font-size: 14px; }
-            .r-text { font-size: 13px; }
-
-            /* Bottom Action Area */
-            .bottom-action-area { flex-direction: column; text-align: center; gap: 25px; padding-top: 30px; }
+            .bottom-action-area { flex-direction: column; text-align: center; gap: 22px; padding: 32px 4%; }
             .thank-you-msg { font-size: 24px; }
             .write-review-btn { width: 100%; justify-content: center; }
-            .write-review-btn:active, .submit-btn:active { transform: scale(0.96) !important; transition: 0.1s !important; }
-            .trust-badges { flex-wrap: wrap; justify-content: center; gap: 20px; }
-            .t-badge { width: 40%; }
-            .t-badge i { font-size: 22px; }
+            .trust-badges { gap: 22px; justify-content: center; flex-wrap: wrap; }
 
-            /* Modal & Cart */
-            .modal-content { width: 95%; padding: 25px 20px; }
-            .modal-content h3 { font-size: 18px; }
-            .cart-sidebar { width: 100vw; right: -100vw; border-left: none;}
+            .payment-modal, .modal-content { padding: 20px 16px; }
+            .qr-container { width: 170px; height: 170px; }
+            .cart-sidebar { width: 100vw; right: -100vw; border-left: none; }
+            .footer-section { padding: 34px 5% 24px; }
+            .floating-wa { bottom: 16px; right: 16px; width: 46px; height: 46px; font-size: 24px; }
+            .toast { top: 14px; left: 4%; right: 4%; width: 92%; justify-content: center; font-size: 12px; }
         }
     </style>
 </head>
 <body>
+
+    <div id="customToast" class="toast"></div>
+
+    <!-- DIRECT UPI CHECKOUT MODAL (QR + COPY UPI ID + OPEN UPI APP) -->
+    <div class="payment-overlay" id="paymentOverlay" onclick="if(event.target===this) closePaymentModal()">
+        <div class="payment-modal">
+            <button class="close-payment" onclick="closePaymentModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <h2><i class="fa-solid fa-qrcode" style="color: var(--ps5-cyan);"></i> Secure Checkout</h2>
+            <div class="payment-methods-icons">
+                <i class="fa-brands fa-google-pay" title="Google Pay" style="color: #ffffff;"></i>
+                <i class="fa-solid fa-wallet" title="Paytm" style="color: #00baf2;"></i>
+                <i class="fa-solid fa-money-bill-transfer" title="UPI" style="color: #a855f7;"></i>
+            </div>
+            <p style="color: var(--text-gray); font-size: 12px; margin-bottom: 2px;">Total Amount To Pay:</p>
+            <p><span id="paymentTotalAmount" style="color: var(--neon-green); font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 28px; display: inline-block; margin-bottom: 6px;">₹0</span></p>
+
+            <div class="qr-container">
+                <img id="dynamicQRCode" src="" alt="Scan & Pay UPI QR">
+            </div>
+
+            <div class="upi-quick-row">
+                <button type="button" class="upi-copy-btn" onclick="copyUpiId()"><i class="fa-regular fa-copy"></i> Copy UPI ID</button>
+                <a href="#" id="directUpiAppLink" class="upi-app-btn"><i class="fa-solid fa-mobile-screen-button"></i> Open UPI App</a>
+            </div>
+
+            <p style="font-size: 11px; color: var(--text-gray); margin-bottom: 10px; line-height: 1.45;">Scan or pay via GPay, PhonePe or Paytm.<br><strong style="color: white;">Click below after successful payment.</strong></p>
+
+            <button class="confirm-pay-btn" id="confirmPaymentBtn" onclick="confirmAndSendWhatsApp()">
+                <i class="fa-brands fa-whatsapp" style="font-size: 17px;"></i> I HAVE PAID (Notify Us)
+            </button>
+        </div>
+    </div>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <i class="fa-solid fa-star"></i>
+        <span>100% Verified Gamer Reviews &bull; Catch Saturday 8 PM Flash Drop &amp; Sunday Voting Deals!</span>
+        <a href="flashdrop.html">Flash Drop &rarr;</a>
+    </div>
 
     <!-- NAVBAR -->
     <nav class="navbar">
@@ -283,7 +412,6 @@
             </div>
         </a>
 
-        <!-- SEARCH BAR AREA -->
         <div class="search-container">
             <input type="text" id="gameSearch" class="search-input" placeholder="Search Games..." autocomplete="off">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -291,10 +419,10 @@
         </div>
 
         <div class="nav-actions">
-            <button class="icon-btn" onclick="toggleCart()">
+            <button class="icon-btn" onclick="toggleCart()" aria-label="Open Cart">
                 <i class="fa-solid fa-cart-shopping"></i><span class="cart-badge" id="cartBadgeCount">0</span>
             </button>
-            <button class="login-btn" id="authBtn" onclick="window.location.href='index.html'">
+            <button class="login-btn" id="authBtn">
                 <i class="fa-solid fa-user"></i> <span class="hide-mobile">Login</span>
             </button>
         </div>
@@ -303,12 +431,23 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="pc.html">PC Games</a></li>
             <li><a href="ps5.html">PlayStation</a></li>
+            <li><a href="preorder.html">Pre-Orders</a></li>
             <li><a href="offer.html">Offers</a></li>
-            <li class="active"><a href="reviews.html">Reviews</a></li>
+            <li>
+                <a href="flashdrop.html" class="nav-flash-btn">
+                    <i class="fa-solid fa-bolt"></i> Flash Drop
+                </a>
+            </li>
+            <li>
+                <a href="vote.html" class="nav-vote-btn">
+                    <i class="fa-solid fa-trophy"></i> Voting <span class="nav-vote-live">LIVE</span>
+                </a>
+            </li>
+            <li><a href="reviews.html" class="active">Reviews</a></li>
         </ul>
     </nav>
 
-    <!-- 🚀 ENHANCED CART SIDEBAR 🚀 -->
+    <!-- CART SIDEBAR -->
     <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
     <div class="cart-sidebar" id="cartSidebar">
         <div class="cart-header">
@@ -316,27 +455,46 @@
             <button class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div class="cart-items" id="cartItemsContainer">
-            <p style="text-align:center; color:gray; margin-top:20px; font-weight:700; text-transform:uppercase;">Your cart is empty.</p>
+            <div class="empty-cart-msg">Your cart is empty.<br>Start adding games!</div>
         </div>
+
+        <div class="coupon-section">
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="couponInput" placeholder="Enter Promo Code" style="flex: 1; padding: 10px; background: rgba(0,0,0,0.7); border: 1px solid rgba(31,106,255,0.3); color: white; border-radius: 8px; font-size: 12px; font-weight: 700; outline: none; text-transform: uppercase;">
+                <button onclick="applyCoupon()" style="background: var(--ps5-light-blue); color: white; border: none; padding: 9px 15px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer;">APPLY</button>
+            </div>
+            <p id="couponMsg" style="font-size: 11px; margin-top: 8px; color: var(--text-gray); font-weight: 600;"></p>
+        </div>
+
         <div class="cart-footer">
+            <div class="cart-discount-row" id="cartDiscountRow">
+                <span>PROMO DISCOUNT:</span>
+                <span id="cartDiscountVal">-₹0</span>
+            </div>
             <div class="cart-total">
                 <span>TOTAL:</span><span id="cartTotalPrice">₹0</span>
             </div>
-            <button class="checkout-btn" onclick="window.location.href='index.html'">Checkout in Main Store</button>
+            <button class="checkout-btn" onclick="proceedToPayment()">
+                PROCEED TO CHECKOUT <i class="fa-solid fa-arrow-right" style="margin-left: 6px;"></i>
+            </button>
+            <p id="tokenEarnText" style="text-align:center; font-size:11.5px; color:#FFD700; margin-top:9px; font-weight:800;"></p>
         </div>
     </div>
 
-    <!-- HEADER SECTION -->
+    <!-- HEADER & REVIEWS SECTION -->
     <section class="reviews-header-section animate-fade-up">
         <div class="header-bg-image"></div>
-        
+
         <div class="rh-content">
-            <div class="rh-subtitle">Our Community</div>
-            <h1 class="rh-title">CUSTOMER <br><span>REVIEWS</span></h1>
-            <p class="rh-desc">Real Gamers. Real Feedback.<br>See what our customers say about their experience with GameFlex_Store.</p>
+            <div class="rh-subtitle">OUR COMMUNITY</div>
+            <h1 class="rh-title">CUSTOMER <span>REVIEWS</span></h1>
+            <p class="rh-desc">Real Gamers. Real Feedback.<br>See what our buyers say about instant delivery, pricing, and 24/7 support at GameFlex Store.</p>
+            <button class="hero-write-btn" onclick="openReviewModal()">
+                <i class="fa-solid fa-pen"></i> Write Your Review
+            </button>
         </div>
 
-        <!-- FULL WIDTH STATS BAR -->
+        <!-- STATS BAR -->
         <div class="stats-bar animate-fade-up delay-1">
             <div class="stat-item">
                 <i class="fa-solid fa-star stat-icon star"></i>
@@ -361,10 +519,23 @@
             </div>
         </div>
 
+        <!-- RATING FILTER & SLIDER ARROWS -->
+        <div class="reviews-toolbar animate-fade-up delay-2">
+            <div class="rating-filters">
+                <button class="r-filter-btn active" onclick="setRatingFilter('all', this)">All Reviews</button>
+                <button class="r-filter-btn" onclick="setRatingFilter('5', this)">5 ★ Only</button>
+                <button class="r-filter-btn" onclick="setRatingFilter('4', this)">4 ★ &amp; Up</button>
+            </div>
+            <div class="slider-arrows">
+                <button type="button" class="slide-arrow-btn" onclick="scrollReviews(-360)" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="slide-arrow-btn" onclick="scrollReviews(360)" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
         <!-- REVIEWS SLIDER -->
         <div class="reviews-slider-wrapper animate-fade-up delay-2">
             <div class="reviews-container" id="reviewsGrid">
-                <p style="color:gray; width: 100%; text-align: center;"><i class="fa-solid fa-spinner fa-spin"></i> Loading community feedback...</p>
+                <p style="color:gray; width: 100%; text-align: center; padding: 30px 0;"><i class="fa-solid fa-spinner fa-spin"></i> Loading community feedback...</p>
             </div>
         </div>
     </section>
@@ -372,7 +543,7 @@
     <!-- BOTTOM ACTION AREA -->
     <div class="bottom-action-area animate-fade-up delay-3">
         <div class="thank-you-msg">Thank You<br>For Being A Part<br>Of Our Journey! <span style="color:var(--primary-red); font-style:normal;">❤</span></div>
-        
+
         <button class="write-review-btn" onclick="openReviewModal()">
             <i class="fa-solid fa-pen"></i> Write a Review
         </button>
@@ -384,67 +555,87 @@
         </div>
     </div>
 
-    <!-- 🚀 ENHANCED WRITE REVIEW MODAL 🚀 -->
-    <div class="modal-overlay" id="reviewModal">
+    <!-- FOOTER -->
+    <footer class="footer-section animate-fade-up delay-1">
+        <h3>Need Help or Custom Games?</h3>
+        <p>We are available 24/7 to assist you with your orders, game credentials, and any other queries. Drop us a message!</p>
+        <a href="https://wa.me/919310885368" target="_blank" class="wa-contact-btn"><i class="fa-brands fa-whatsapp" style="font-size:19px;"></i> Chat on WhatsApp</a>
+        <div class="copyright">&copy; 2026 GameFlex Store. All Rights Reserved.</div>
+    </footer>
+
+    <a href="https://wa.me/919310885368" target="_blank" class="floating-wa" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <!-- WRITE REVIEW MODAL -->
+    <div class="modal-overlay" id="reviewModal" onclick="if(event.target===this) closeReviewModal()">
         <div class="modal-content">
-            <button class="close-modal" onclick="closeReviewModal()"><i class="fa-solid fa-xmark"></i></button>
-            <h3><i class="fa-solid fa-comment-dots" style="color:var(--ps5-light-blue); margin-right:8px;"></i> Share Experience</h3>
-            
+            <button class="close-modal" onclick="closeReviewModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <h3><i class="fa-solid fa-comment-dots" style="color:var(--ps5-cyan); margin-right:8px;"></i> Share Experience</h3>
+
             <form id="reviewForm">
-                <div style="text-align: center; margin-bottom: 10px; color: var(--text-gray); font-size: 11px; font-weight:700; text-transform:uppercase; letter-spacing:1px;">Tap to Rate</div>
+                <div style="text-align: center; margin-bottom: 8px; color: var(--text-gray); font-size: 11px; font-weight:700; text-transform:uppercase; letter-spacing:1px;">Tap to Rate (<span id="ratingLabel" style="color:var(--star-gold);">5 / 5</span>)</div>
                 <div class="star-rating-input" id="starInput">
-                    <!-- Reversed for CSS peer selection logic -->
-                    <i class="fa-solid fa-star" data-val="5"></i>
-                    <i class="fa-solid fa-star" data-val="4"></i>
-                    <i class="fa-solid fa-star" data-val="3"></i>
-                    <i class="fa-solid fa-star" data-val="2"></i>
                     <i class="fa-solid fa-star active" data-val="1"></i>
+                    <i class="fa-solid fa-star active" data-val="2"></i>
+                    <i class="fa-solid fa-star active" data-val="3"></i>
+                    <i class="fa-solid fa-star active" data-val="4"></i>
+                    <i class="fa-solid fa-star active" data-val="5"></i>
                 </div>
-                <input type="hidden" id="selectedRating" value="1">
+                <input type="hidden" id="selectedRating" value="5">
 
                 <div class="form-group">
-                    <input type="text" id="rGameName" placeholder="Which game did you buy? (e.g. GTA VI)" required autocomplete="off">
+                    <input type="text" id="rGameName" placeholder="Which game did you buy? (e.g. Spider-Man 2)" required autocomplete="off" maxlength="60">
                 </div>
                 <div class="form-group">
-                    <textarea id="rText" rows="4" placeholder="Tell us about delivery speed, quality, and support..." required></textarea>
+                    <textarea id="rText" rows="4" placeholder="Tell us about delivery speed, quality, and support..." required maxlength="400"></textarea>
                 </div>
-                
+
                 <button type="submit" class="submit-btn" id="submitReviewBtn">Post Review</button>
             </form>
         </div>
     </div>
 
-    <!-- Intersection Observer Script for Scroll Animations -->
+    <!-- ANIMATIONS & SHARED STATE -->
     <script>
+        window.liveGamesDatabase = [];
+        window.allReviewsList = [];
+        window.activeRatingFilter = 'all';
+        window.cartArray = JSON.parse(localStorage.getItem('gf_cart')) || [];
+
+        window.showToast = function(msg, isError = false) {
+            const t = document.getElementById('customToast');
+            t.className = 'toast' + (isError ? ' error' : '');
+            t.innerHTML = (isError ? '<i class="fa-solid fa-circle-exclamation" style="color:#e31825;"></i>' : '<i class="fa-solid fa-circle-check" style="color:#00e676;"></i>') + `<span>${msg}</span>`;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3200);
+        };
+
+        window.scrollReviews = function(amount) {
+            const container = document.getElementById('reviewsGrid');
+            if (container) container.scrollBy({ left: amount, behavior: 'smooth' });
+        };
+
         document.addEventListener("DOMContentLoaded", function() {
-            const animatedElements = document.querySelectorAll('.animate-fade-up');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.animationPlayState = 'running';
-                        observer.unobserve(entry.target);
+            const els = document.querySelectorAll('.animate-fade-up');
+            const obs = new IntersectionObserver((entries, o) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.style.animationPlayState = 'running';
+                        o.unobserve(e.target);
                     }
                 });
-            }, { threshold: 0.1 });
-
-            animatedElements.forEach(el => {
+            }, { threshold: 0.08 });
+            els.forEach(el => {
                 el.style.animationPlayState = 'paused';
-                observer.observe(el);
+                obs.observe(el);
             });
         });
     </script>
 
-    <!-- Global Variables -->
-    <script>
-        window.liveGamesDatabase = []; // For Global Search
-        window.cartArray = JSON.parse(localStorage.getItem('gf_cart')) || []; // Cart data
-    </script>
-
-    <!-- FIREBASE & JS LOGIC -->
+    <!-- FIREBASE MODULE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, getDoc, setDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAPuUj6nJZxhsJCJLrsyPwghLhUhS5_4_0",
@@ -457,41 +648,53 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
-        const db = getFirestore(app);
+        window.db = getFirestore(app);
         const provider = new GoogleAuthProvider();
+        window.currentUser = null;
 
-        let currentUser = null;
+        // Live Visitor Ping (Syncs with Admin Dashboard)
+        let visitorId = localStorage.getItem('visitorId');
+        if (!visitorId) {
+            visitorId = 'visitor_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('visitorId', visitorId);
+        }
+        const pingActive = () => setDoc(doc(window.db, "live_visitors", visitorId), { timestamp: serverTimestamp() }, { merge: true }).catch(() => {});
+        pingActive();
+        setInterval(pingActive, 60000);
 
-        // INSTANT LOGIN UI UPDATE
         const savedUserName = localStorage.getItem('gf_logged_in_user');
-        if(savedUserName) {
+        if (savedUserName) {
             document.getElementById('authBtn').innerHTML = `<i class="fa-solid fa-circle-user"></i> <span class="hide-mobile">Hi, ${savedUserName}</span>`;
+            document.getElementById('authBtn').onclick = () => { window.location.href = "profile.html"; };
         }
 
-        // AUTHENTICATION LOGIC
         setPersistence(auth, browserLocalPersistence).then(() => {
             onAuthStateChanged(auth, (user) => {
                 const authBtn = document.getElementById('authBtn');
                 if (user) {
-                    currentUser = user;
+                    window.currentUser = user;
                     const firstName = user.displayName.split(' ')[0];
-                    localStorage.setItem('gf_logged_in_user', firstName); 
+                    localStorage.setItem('gf_logged_in_user', firstName);
                     authBtn.innerHTML = `<i class="fa-solid fa-circle-user"></i> <span class="hide-mobile">Hi, ${firstName}</span>`;
                     authBtn.onclick = () => { window.location.href = "profile.html"; };
                 } else {
-                    currentUser = null;
-                    localStorage.removeItem('gf_logged_in_user'); 
+                    window.currentUser = null;
+                    localStorage.removeItem('gf_logged_in_user');
                     authBtn.innerHTML = `<i class="fa-solid fa-user"></i> <span class="hide-mobile">Login</span>`;
                     authBtn.onclick = async () => {
-                        try { await signInWithPopup(auth, provider); } 
-                        catch (err) { alert("Login failed: " + err.message); }
+                        try { await signInWithPopup(auth, provider); }
+                        catch (err) { window.showToast("Login failed: " + err.message, true); }
                     };
                 }
             });
         });
 
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
         function timeAgo(date) {
-            const seconds = Math.floor((new Date() - date) / 1000);
+            const seconds = Math.max(0, Math.floor((new Date() - date) / 1000));
             let interval = seconds / 31536000;
             if (interval > 1) return Math.floor(interval) + " years ago";
             interval = seconds / 2592000;
@@ -507,179 +710,428 @@
 
         function generateStars(rating) {
             let html = '';
-            for(let i=1; i<=5; i++) {
-                if(i <= rating) html += '<i class="fa-solid fa-star"></i>';
-                else html += '<i class="fa-regular fa-star" style="color:rgba(255,255,255,0.1);"></i>';
+            for (let i = 1; i <= 5; i++) {
+                html += i <= rating
+                    ? '<i class="fa-solid fa-star"></i>'
+                    : '<i class="fa-regular fa-star" style="color:rgba(255,255,255,0.14);"></i>';
             }
             return html;
         }
 
-        // FETCH REVIEWS FROM FIREBASE
-        const qReviews = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
+        // FETCH REVIEWS
+        const qReviews = query(collection(window.db, "reviews"), orderBy("createdAt", "desc"));
         onSnapshot(qReviews, (snapshot) => {
-            const grid = document.getElementById('reviewsGrid');
-            grid.innerHTML = '';
-            
+            window.allReviewsList = [];
             let totalScore = 0;
-            let reviewCount = 0;
 
-            if(snapshot.empty) {
-                grid.innerHTML = '<p style="color:gray; width: 100%; text-align: center;">No reviews yet. Be the first to share your experience!</p>';
+            snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                const rating = Number(data.rating || 5);
+                totalScore += rating;
+                window.allReviewsList.push({ id: docSnap.id, ...data, rating });
+            });
+
+            const count = window.allReviewsList.length;
+            if (count === 0) {
                 document.getElementById('avgRatingDisplay').innerText = "0.0/5";
                 document.getElementById('totalReviewsDisplay').innerText = "0";
+            } else {
+                document.getElementById('avgRatingDisplay').innerText = `${(totalScore / count).toFixed(1)}/5`;
+                document.getElementById('totalReviewsDisplay').innerText = `${count}+`;
+            }
+
+            window.renderReviews();
+        });
+
+        window.renderReviews = function() {
+            const grid = document.getElementById('reviewsGrid');
+            grid.innerHTML = '';
+
+            let list = window.allReviewsList;
+            if (window.activeRatingFilter === '5') {
+                list = list.filter(r => r.rating === 5);
+            } else if (window.activeRatingFilter === '4') {
+                list = list.filter(r => r.rating >= 4);
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = '<p style="color:gray; width: 100%; text-align: center; padding: 30px 0;">No reviews found for this filter yet. Be the first to write one!</p>';
                 return;
             }
 
-            snapshot.forEach((doc) => {
-                const data = doc.data();
-                reviewCount++;
-                totalScore += Number(data.rating || 5);
-                
-                const firstLetter = (data.userName || 'G').charAt(0).toUpperCase();
-                let dateStr = "Just now";
-                if(data.createdAt) dateStr = timeAgo(data.createdAt.toDate());
+            list.forEach((data) => {
+                const safeName = escapeHtml(data.userName || 'Gamer');
+                const firstLetter = safeName.charAt(0).toUpperCase();
+                const dateStr = data.createdAt && typeof data.createdAt.toDate === 'function' ? timeAgo(data.createdAt.toDate()) : "Just now";
+                const safeText = escapeHtml(data.reviewText);
+                const safeGame = escapeHtml(data.gameName || 'GameFlex Store');
 
                 grid.innerHTML += `
                     <div class="review-card">
                         <div class="r-header">
                             <div class="r-avatar">${firstLetter}</div>
                             <div class="r-info">
-                                <div class="r-name">${data.userName}</div>
+                                <div class="r-name">${safeName}</div>
                                 <div class="r-date">${dateStr}</div>
                                 <div class="verified-badge"><i class="fa-solid fa-circle-check"></i> Verified Purchase</div>
                             </div>
                         </div>
                         <div class="r-stars">${generateStars(data.rating)}</div>
-                        <div class="r-text">"${data.reviewText}"</div>
-                        <div class="r-game"><i class="fa-solid fa-gamepad" style="color:var(--ps5-light-blue);"></i> Purchased: ${data.gameName || 'GameFlex Store'}</div>
-                    </div>
-                `;
+                        <div class="r-text">"${safeText}"</div>
+                        <div class="r-game"><i class="fa-solid fa-gamepad" style="color:var(--ps5-cyan);"></i> Purchased: ${safeGame}</div>
+                    </div>`;
             });
+        };
 
-            const avg = (totalScore / reviewCount).toFixed(1);
-            document.getElementById('avgRatingDisplay').innerText = `${avg}/5`;
-            document.getElementById('totalReviewsDisplay').innerText = `${reviewCount}+`;
-        });
+        window.setRatingFilter = function(val, el) {
+            document.querySelectorAll('.r-filter-btn').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+            window.activeRatingFilter = val;
+            window.renderReviews();
+        };
 
-        // FETCH GAMES FOR GLOBAL SEARCH BAR
-        const qGames = query(collection(db, "games"), orderBy("addedOn", "desc"));
-        onSnapshot(qGames, (snapshot) => {
+        // FETCH GAMES FOR GLOBAL SEARCH
+        onSnapshot(query(collection(window.db, "games"), orderBy("addedOn", "desc")), (snapshot) => {
             window.liveGamesDatabase = [];
             snapshot.forEach((docSnap) => {
                 const game = docSnap.data();
-                let rent = game.rentalPrice || game.rentPrice || 0;
-                let perm = game.permanentPrice || game.permPrice || 0;
-                let searchPrice = game.platform === 'PC' ? `₹${game.price}` : `₹${rent} (Rent) / ₹${perm} (Buy)`;
+                const rent = game.rentalPrice || game.rentPrice || 0;
+                const perm = game.permanentPrice || game.permPrice || game.price || 0;
+                const searchPrice = game.platform === 'PC' ? `₹${game.price}` : `₹${rent} (Rent) / ₹${perm} (Buy)`;
                 window.liveGamesDatabase.push({
-                    title: game.title, price: searchPrice, platform: game.platform, img: game.image, link: `game-details.html?id=${docSnap.id}` 
+                    title: game.title, price: searchPrice, platform: game.platform, img: game.image, link: `game-details.html?id=${docSnap.id}`
                 });
             });
         });
 
-        // MODAL LOGIC
-        window.openReviewModal = function() {
-            if(!currentUser && !localStorage.getItem('gf_logged_in_user')) {
-                alert("Please login first to write a review!");
-                document.getElementById('authBtn').click();
-                return;
+        // REVIEW MODAL LOGIC
+        const stars = document.querySelectorAll('#starInput i');
+        const ratingInput = document.getElementById('selectedRating');
+        const ratingLabel = document.getElementById('ratingLabel');
+
+        function setStar(val) {
+            const num = Number(val);
+            ratingInput.value = num;
+            ratingLabel.innerText = `${num} / 5`;
+            stars.forEach(s => {
+                s.classList.toggle('active', Number(s.getAttribute('data-val')) <= num);
+            });
+        }
+
+        stars.forEach(star => {
+            star.addEventListener('click', () => setStar(star.getAttribute('data-val')));
+        });
+
+        window.openReviewModal = async function() {
+            if (!window.currentUser) {
+                window.showToast("Please login with Google first to write a review!", true);
+                try {
+                    const res = await signInWithPopup(auth, provider);
+                    if (res.user) window.currentUser = res.user;
+                } catch (e) { return; }
+                if (!window.currentUser) return;
             }
+            setStar(5);
             document.getElementById('reviewModal').style.display = 'flex';
         };
 
         window.closeReviewModal = function() {
             document.getElementById('reviewModal').style.display = 'none';
             document.getElementById('reviewForm').reset();
-            setStar(5); 
+            setStar(5);
         };
 
-        const stars = document.querySelectorAll('#starInput i');
-        const ratingInput = document.getElementById('selectedRating');
-        
-        function setStar(val) {
-            ratingInput.value = val;
-            stars.forEach(s => {
-                if(Number(s.getAttribute('data-val')) <= val) s.classList.add('active');
-                else s.classList.remove('active');
-            });
-        }
-        
-        stars.forEach(star => {
-            star.addEventListener('click', (e) => {
-                const val = e.target.getAttribute('data-val');
-                setStar(val);
-            });
-        });
-
-        // SUBMIT REVIEW TO FIREBASE
         document.getElementById('reviewForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
-            if(!currentUser) {
-                alert("Session expired. Please login again.");
-                return;
-            }
+            if (!window.currentUser) return window.showToast("Please login first!", true);
 
             const btn = document.getElementById('submitReviewBtn');
-            btn.innerText = "Posting..."; btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Posting...';
+            btn.disabled = true;
 
             try {
-                await addDoc(collection(db, "reviews"), {
-                    userId: currentUser.uid,
-                    userName: currentUser.displayName,
-                    rating: Number(ratingInput.value),
-                    gameName: document.getElementById('rGameName').value,
-                    reviewText: document.getElementById('rText').value,
+                await addDoc(collection(window.db, "reviews"), {
+                    userId: window.currentUser.uid,
+                    userName: window.currentUser.displayName,
+                    rating: Number(ratingInput.value) || 5,
+                    gameName: document.getElementById('rGameName').value.trim(),
+                    reviewText: document.getElementById('rText').value.trim(),
                     createdAt: serverTimestamp()
                 });
-                
-                alert("Thank you! Your review has been posted.");
-                closeReviewModal();
-            } catch(error) {
+                window.showToast("Thank you! Your review is now live. ⭐");
+                window.closeReviewModal();
+            } catch (error) {
                 console.error(error);
-                alert("Error posting review. Try again.");
+                window.showToast("Error posting review. Please try again.", true);
             } finally {
-                btn.innerText = "Post Review"; btn.disabled = false;
+                btn.innerText = "Post Review";
+                btn.disabled = false;
             }
         });
+
+        window.getDoc = getDoc;
+        window.doc = doc;
+        window.setDoc = setDoc;
+        window.addDoc = addDoc;
+        window.collection = collection;
+        window.serverTimestamp = serverTimestamp;
+        window.increment = increment;
     </script>
 
-    <!-- SEARCH SCRIPT -->
+    <!-- SEARCH, CART, COUPONS & DIRECT UPI CHECKOUT SCRIPT -->
     <script>
         const searchInput = document.getElementById('gameSearch');
         const searchDropdown = document.getElementById('searchDropdown');
 
         searchInput.addEventListener('input', function() {
-            const query = this.value.toLowerCase().trim();
-            searchDropdown.innerHTML = ''; 
-            if (query.length > 0) {
-                const filteredGames = window.liveGamesDatabase.filter(game => game.title.toLowerCase().includes(query));
+            const q = this.value.toLowerCase().trim();
+            searchDropdown.innerHTML = '';
+            if (q.length > 0 && window.liveGamesDatabase) {
+                const filteredGames = window.liveGamesDatabase.filter(g => g.title.toLowerCase().includes(q));
                 searchDropdown.style.display = 'block';
                 if (filteredGames.length > 0) {
-                    filteredGames.forEach(game => {
-                        const gameItem = document.createElement('a'); gameItem.href = game.link; gameItem.className = 'search-item';
-                        gameItem.innerHTML = `<div class="search-item-img" style="background-image: url('${game.img}');"></div><div class="search-item-info"><span class="search-item-title">${game.title}</span><span class="search-platform">${game.platform}</span><span class="search-item-price">${game.price}</span></div>`;
-                        searchDropdown.appendChild(gameItem);
+                    filteredGames.forEach(g => {
+                        const a = document.createElement('a');
+                        a.href = g.link;
+                        a.className = 'search-item';
+                        a.innerHTML = `<div class="search-item-img" style="background-image: url('${g.img}');"></div><div class="search-item-info"><span class="search-item-title">${g.title}</span><span class="search-platform">${g.platform}</span><span class="search-item-price">${g.price}</span></div>`;
+                        searchDropdown.appendChild(a);
                     });
-                } else { searchDropdown.innerHTML = `<div class="no-results" style="color:var(--ps5-light-blue); text-transform:uppercase;">No games found</div>`; }
-            } else { searchDropdown.style.display = 'none'; }
+                } else {
+                    searchDropdown.innerHTML = `<div class="no-results">No games found.<br><a href="vote.html" style="display:inline-block; margin-top:7px; color:#ffb703; font-weight:800; text-decoration:none;">🏆 Nominate on Voting Board &rarr;</a></div>`;
+                }
+            } else {
+                searchDropdown.style.display = 'none';
+            }
         });
 
-        document.addEventListener('click', function(event) { 
-            if (!searchInput.contains(event.target) && !searchDropdown.contains(event.target)) searchDropdown.style.display = 'none'; 
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) searchDropdown.style.display = 'none';
         });
-        
-        // CART LOGIC
-        window.toggleCart = () => { document.getElementById('cartSidebar').classList.toggle('open'); document.getElementById('cartOverlay').classList.toggle('active'); };
-        
-        window.removeFromCart = (index) => { window.cartArray.splice(index, 1); localStorage.setItem('gf_cart', JSON.stringify(window.cartArray)); window.updateCartUI(); };
-        
-        window.updateCartUI = () => {
-            const container = document.getElementById('cartItemsContainer'); container.innerHTML = ''; let tot = 0; let qty = 0;
-            if (window.cartArray.length === 0) container.innerHTML = '<p style="text-align:center; color:gray; margin-top:20px; font-weight:700; text-transform:uppercase;">Your cart is empty.</p>';
-            else window.cartArray.forEach((item, index) => { tot += (item.price * item.qty); qty += item.qty; container.innerHTML += `<div class="cart-item"><div class="cart-item-img" style="background-image: url('${item.img}');"></div><div class="cart-item-details"><div class="cart-item-title">${item.title} (x${item.qty})</div><div class="cart-item-price" style="color:var(--ps5-light-blue);">₹${(item.price * item.qty).toLocaleString('en-IN')}</div></div><button class="remove-item" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></button></div>`; });
-            
-            document.getElementById('cartBadgeCount').innerText = qty; document.getElementById('cartTotalPrice').innerText = '₹' + tot.toLocaleString('en-IN');
+
+        window.toggleCart = () => {
+            document.getElementById('cartSidebar').classList.toggle('open');
+            document.getElementById('cartOverlay').classList.toggle('active');
         };
+
+        window.removeFromCart = (index) => {
+            window.cartArray.splice(index, 1);
+            localStorage.setItem('gf_cart', JSON.stringify(window.cartArray));
+            if (window.cartArray.length === 0) {
+                window.appliedDiscount = 0;
+                window.activeCouponCode = "";
+                document.getElementById('couponMsg').innerText = "";
+            }
+            window.updateCartUI();
+        };
+
+        window.appliedDiscount = 0;
+        window.activeCouponCode = "";
+        let isSubmittingOrder = false;
+        const MY_WHATSAPP_NUMBER = "919310885368";
+        const MY_UPI_ID = "8307105368@fam";
+
+        window.updateCartUI = () => {
+            const container = document.getElementById('cartItemsContainer');
+            const discRow = document.getElementById('cartDiscountRow');
+            const discVal = document.getElementById('cartDiscountVal');
+            const tokenTxt = document.getElementById('tokenEarnText');
+            container.innerHTML = '';
+            let subtotal = 0, qty = 0;
+
+            if (window.cartArray.length === 0) {
+                container.innerHTML = '<div class="empty-cart-msg">Your cart is empty.<br>Start adding games!</div>';
+            } else {
+                window.cartArray.forEach((item, index) => {
+                    subtotal += (item.price * item.qty);
+                    qty += item.qty;
+                    container.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-img" style="background-image: url('${item.img}');"></div>
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${item.title} (x${item.qty})</div>
+                                <div class="cart-item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+                            </div>
+                            <button class="remove-item" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i></button>
+                        </div>`;
+                });
+            }
+
+            const disc = Math.min(subtotal, window.appliedDiscount || 0);
+            const finalTotal = Math.max(0, subtotal - disc);
+
+            if (disc > 0 && subtotal > 0) {
+                discRow.style.display = 'flex';
+                discVal.innerText = '-₹' + disc.toLocaleString('en-IN');
+            } else {
+                discRow.style.display = 'none';
+            }
+
+            document.getElementById('cartBadgeCount').innerText = qty;
+            document.getElementById('cartTotalPrice').innerText = '₹' + finalTotal.toLocaleString('en-IN');
+            const earned = Math.floor(finalTotal / 100) * 10;
+            tokenTxt.innerText = earned > 0 ? `+ Earn ${earned} GameFlex-Tokens` : '';
+        };
+
+        window.applyCoupon = async function() {
+            const code = document.getElementById('couponInput').value.trim().toUpperCase();
+            const msg = document.getElementById('couponMsg');
+            const subtotal = window.cartArray.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+            if (subtotal === 0) { msg.style.color = "#ff4d5a"; msg.innerText = "Cart is empty!"; window.appliedDiscount = 0; return; }
+            if (code === "") { msg.style.color = "#ff4d5a"; msg.innerText = "Please enter a promo code."; return; }
+
+            msg.style.color = "var(--text-gray)";
+            msg.innerText = "Checking promo code...";
+
+            try {
+                if (!window.db) throw new Error("Database not ready");
+                const couponSnap = await window.getDoc(window.doc(window.db, "coupons", code));
+
+                if (couponSnap.exists()) {
+                    const cpnData = couponSnap.data();
+                    if (cpnData.active && (cpnData.usedCount < cpnData.usageLimit)) {
+                        const discountPct = cpnData.discountPercent;
+                        window.appliedDiscount = Math.round((subtotal * discountPct) / 100);
+                        window.activeCouponCode = code;
+                        msg.style.color = "#00e676";
+                        msg.innerText = discountPct === 100 ? `🎉 100% FREE Giveaway Applied!` : `🎉 Code applied! You saved ₹${window.appliedDiscount}`;
+                    } else {
+                        window.appliedDiscount = 0; window.activeCouponCode = "";
+                        msg.style.color = "#ff4d5a"; msg.innerText = "❌ Promo code expired or limit reached.";
+                    }
+                } else if (code === "GAMEFLEX10") {
+                    window.appliedDiscount = Math.round(subtotal * 0.10);
+                    window.activeCouponCode = code;
+                    msg.style.color = "#00e676";
+                    msg.innerText = `🎉 Code applied! You saved ₹${window.appliedDiscount}`;
+                } else {
+                    window.appliedDiscount = 0; window.activeCouponCode = "";
+                    msg.style.color = "#ff4d5a"; msg.innerText = "❌ Invalid promo code.";
+                }
+                window.updateCartUI();
+            } catch (e) {
+                msg.style.color = "#ff4d5a";
+                msg.innerText = "Error verifying promo code.";
+            }
+        };
+
+        window.proceedToPayment = async function() {
+            if (window.cartArray.length === 0) return window.showToast("Your cart is empty!", true);
+            if (!window.currentUser) {
+                window.showToast("Please login with Google first to checkout!", true);
+                document.getElementById('authBtn').click();
+                return;
+            }
+
+            const subtotal = window.cartArray.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            const total = Math.max(0, subtotal - (window.appliedDiscount || 0));
+            const note = window.cartArray.map(i => i.title).join(', ').slice(0, 45);
+
+            document.getElementById('paymentTotalAmount').innerText = '₹' + total.toLocaleString('en-IN');
+            const upiString = `upi://pay?pa=${MY_UPI_ID}&pn=GameFlexStore&am=${total}&cu=INR&tn=${encodeURIComponent(note || 'GameFlex Order')}`;
+            document.getElementById('dynamicQRCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
+            document.getElementById('directUpiAppLink').href = upiString;
+
+            window.toggleCart();
+            document.getElementById('paymentOverlay').style.display = 'flex';
+        };
+
+        window.copyUpiId = function() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(MY_UPI_ID)
+                    .then(() => window.showToast("UPI ID copied: " + MY_UPI_ID))
+                    .catch(() => fallbackCopyUpi());
+            } else {
+                fallbackCopyUpi();
+            }
+        };
+
+        function fallbackCopyUpi() {
+            const temp = document.createElement('input');
+            temp.value = MY_UPI_ID;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                window.showToast("UPI ID copied: " + MY_UPI_ID);
+            } catch (e) {
+                window.showToast("UPI ID: " + MY_UPI_ID);
+            }
+            document.body.removeChild(temp);
+        }
+
+        window.closePaymentModal = function() {
+            document.getElementById('paymentOverlay').style.display = 'none';
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                window.closePaymentModal();
+                window.closeReviewModal();
+            }
+        });
+
+        window.confirmAndSendWhatsApp = async function() {
+            if (!window.currentUser || isSubmittingOrder) return;
+            isSubmittingOrder = true;
+
+            const subtotal = window.cartArray.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            const total = Math.max(0, subtotal - (window.appliedDiscount || 0));
+            const confirmBtn = document.getElementById('confirmPaymentBtn');
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+
+            const itemNames = window.cartArray.map(i => `${i.title} (x${i.qty})`).join(', ');
+
+            try {
+                if (!window.db) throw new Error("Database not ready");
+                await window.addDoc(window.collection(window.db, "bookings"), {
+                    userId: window.currentUser.uid,
+                    userName: window.currentUser.displayName,
+                    userEmail: window.currentUser.email,
+                    items: window.cartArray,
+                    totalAmount: total,
+                    discountApplied: window.appliedDiscount || 0,
+                    status: "Pending Verification",
+                    createdAt: window.serverTimestamp()
+                });
+
+                if (window.activeCouponCode) {
+                    await window.setDoc(window.doc(window.db, "coupons", window.activeCouponCode), { usedCount: window.increment(1) }, { merge: true });
+                    await window.addDoc(window.collection(window.db, "coupon_usage"), {
+                        userName: window.currentUser.displayName,
+                        userEmail: window.currentUser.email,
+                        couponUsed: window.activeCouponCode,
+                        gamesPurchased: itemNames,
+                        discountAmount: window.appliedDiscount,
+                        usedAt: window.serverTimestamp()
+                    });
+                }
+
+                const message = `Hello Sumit, I have made a payment of ₹${total} for my GameFlex order!\n\n*Customer:* ${window.currentUser.displayName}\n*Games:* ${itemNames}\n\nPlease verify and send my game credentials!`;
+                const whatsappUrl = `https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+                window.cartArray = [];
+                localStorage.removeItem('gf_cart');
+                window.appliedDiscount = 0;
+                window.activeCouponCode = "";
+                document.getElementById('couponMsg').innerText = "";
+                document.getElementById('couponInput').value = "";
+                window.updateCartUI();
+                window.closePaymentModal();
+                window.showToast("Order placed! Redirecting to WhatsApp...");
+                window.open(whatsappUrl, '_blank');
+            } catch (error) {
+                console.error("Booking Error: ", error);
+                window.showToast("Failed to save booking. Please try again.", true);
+            } finally {
+                isSubmittingOrder = false;
+                confirmBtn.disabled = false;
+                confirmBtn.innerHTML = '<i class="fa-brands fa-whatsapp" style="font-size: 17px;"></i> I HAVE PAID (Notify Us)';
+            }
+        };
+
         window.updateCartUI();
     </script>
 </body>
