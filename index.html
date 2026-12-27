@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GameFlex Store</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-red: #e31825;
             --ps5-blue: #1f6aff;
+            --neon-green: #00e676;
             --dark-bg: #0b0c10;
             --text-light: #ffffff;
             --text-gray: #a3a3a3;
@@ -129,9 +130,9 @@
         .vote-popup-later { background: none; border: none; color: var(--text-gray); font-size: 11.5px; font-weight: 600; margin-top: 11px; cursor: pointer; }
         .vote-popup-later:hover { color: #fff; }
 
-        /* MODALS & CART */
-        .onboarding-overlay, .payment-overlay, .gacha-payment-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 10000; display: none; justify-content: center; align-items: center; backdrop-filter: blur(8px); }
-        .onboarding-modal { background: rgba(18,20,26,0.96); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 26px; width: 380px; max-width: 90%; text-align: center; }
+        /* MODALS & DIRECT UPI PAYMENT (QR + COPY + OPEN UPI APP) */
+        .onboarding-overlay, .payment-overlay, .gacha-payment-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 10000; display: none; justify-content: center; align-items: center; backdrop-filter: blur(8px); padding: 14px; }
+        .onboarding-modal { background: rgba(18,20,26,0.96); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 26px; width: 380px; max-width: 100%; text-align: center; }
         .onboarding-modal h2 { color: var(--primary-red); margin-bottom: 8px; font-size: 20px; }
         .onboarding-modal p { color: var(--text-gray); font-size: 12px; margin-bottom: 16px; }
         .onboarding-group { margin-bottom: 13px; text-align: left; }
@@ -143,15 +144,40 @@
         .radio-card.selected { border-color: var(--primary-red); background: rgba(227,24,37,0.15); color: #fff; }
         .onboarding-submit { width: 100%; background: var(--primary-red); color: #fff; border: none; padding: 11px; border-radius: 6px; font-weight: 800; font-size: 13px; cursor: pointer; margin-top: 10px; }
 
-        .payment-modal { background: linear-gradient(145deg, #12141a, #1a1d24); border: 2px solid var(--primary-red); border-radius: 14px; padding: 24px 20px; width: 350px; max-width: 95%; text-align: center; position: relative; }
-        .close-payment { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-dark); color: var(--text-gray); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .close-payment:hover { background: var(--primary-red); color: #fff; }
-        .payment-modal h2 { font-family: 'Orbitron', sans-serif; font-size: 18px; margin-bottom: 8px; text-transform: uppercase; }
-        .payment-methods-icons { display: flex; justify-content: center; gap: 18px; margin: 8px 0 10px; font-size: 22px; }
-        .qr-container { background: #fff; padding: 12px; border-radius: 10px; margin: 10px auto; width: 190px; height: 190px; border: 3px dashed var(--primary-red); }
+        .payment-modal {
+            background: linear-gradient(145deg, #12141a, #1a1d24);
+            border: 2px solid var(--primary-red);
+            border-radius: 16px; padding: 24px 20px; width: 375px; max-width: 100%;
+            max-height: 92vh; overflow-y: auto; text-align: center; position: relative;
+            animation: fadeInUp 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 28px rgba(227, 24, 37, 0.22);
+        }
+        .payment-modal.gacha-modal { border-color: #FFD700; box-shadow: 0 20px 60px rgba(0,0,0,0.9), 0 0 28px rgba(255, 215, 0, 0.22); }
+        .close-payment { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.06); border: 1px solid var(--border-dark); color: var(--text-gray); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.25s; }
+        .close-payment:hover { background: var(--primary-red); color: #fff; transform: rotate(90deg); }
+        .payment-modal h2 { font-family: 'Orbitron', sans-serif; font-size: 18px; margin-bottom: 6px; text-transform: uppercase; }
+        .payment-methods-icons { display: flex; justify-content: center; gap: 18px; margin: 6px 0 8px; font-size: 20px; }
+        .qr-container { background: #fff; padding: 11px; border-radius: 12px; margin: 8px auto 12px; width: 185px; height: 185px; border: 3px dashed var(--primary-red); }
+        .payment-modal.gacha-modal .qr-container { border-color: #FFD700; }
         .qr-container img { width: 100%; height: 100%; object-fit: contain; }
-        .confirm-pay-btn { width: 100%; background: linear-gradient(90deg, #00c853, #00e676); color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 10px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
+        .upi-quick-row { display: flex; gap: 8px; margin-bottom: 10px; }
+        .upi-copy-btn, .upi-app-btn {
+            flex: 1; padding: 10px; border-radius: 8px; font-size: 11px; font-weight: 800;
+            text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: 0.2s;
+        }
+        .upi-copy-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
+        .upi-copy-btn:hover { background: rgba(255,255,255,0.15); }
+        .upi-app-btn { background: rgba(227, 24, 37, 0.16); border: 1px solid rgba(227, 24, 37, 0.65); color: #ff8d94; }
+        .upi-app-btn:hover { background: var(--primary-red); color: #fff; }
+        .payment-modal.gacha-modal .upi-app-btn { background: rgba(255, 183, 3, 0.16); border-color: rgba(255, 183, 3, 0.65); color: #fcd34d; }
+        .payment-modal.gacha-modal .upi-app-btn:hover { background: #ffb703; color: #000; }
+
+        .confirm-pay-btn { width: 100%; background: linear-gradient(90deg, #00c853, var(--neon-green)); color: #000; border: none; padding: 14px; border-radius: 9px; font-weight: 900; font-size: 13.5px; cursor: pointer; margin-top: 6px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.25s; }
+        .confirm-pay-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 230, 118, 0.45); }
+        .confirm-pay-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        /* CART SIDEBAR */
         .cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 999; display: none; backdrop-filter: blur(8px); }
         .cart-overlay.active { display: block; }
         .cart-sidebar { position: fixed; top: 0; right: -380px; width: 360px; max-width: 100%; height: 100vh; background: rgba(11,12,16,0.97); z-index: 1000; transition: right 0.35s ease; display: flex; flex-direction: column; border-left: 1px solid rgba(227,24,37,0.3); }
@@ -170,6 +196,7 @@
         .empty-cart-msg { text-align: center; color: var(--text-gray); font-size: 14px; margin-top: 40px; font-weight: 600; line-height: 1.5; }
         .coupon-section { margin: 12px 16px; padding: 12px; background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.15); border-radius: 10px; }
         .cart-footer { padding: 16px; border-top: 1px solid var(--border-dark); background: #080b10; }
+        .cart-discount-row { display: none; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--neon-green); margin-bottom: 8px; }
         .cart-total { display: flex; justify-content: space-between; font-family: 'Orbitron', sans-serif; font-size: 17px; font-weight: 800; margin-bottom: 12px; }
         .checkout-btn { width: 100%; background: linear-gradient(90deg, #c1121d, var(--primary-red)); color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
         .claim-btn { display: none; width: 100%; background: linear-gradient(90deg, #FFD700, #ffb703); color: #000; border: none; padding: 12px; border-radius: 8px; font-weight: 900; font-size: 12.5px; cursor: pointer; margin-bottom: 10px; text-transform: uppercase; }
@@ -410,6 +437,11 @@
         .copyright { margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 12px; color: #666; }
         .floating-wa { position: fixed; bottom: 22px; right: 22px; background: #25D366; color: #000; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; text-decoration: none; box-shadow: 0 5px 25px rgba(37,211,102,0.6); z-index: 1000; }
 
+        /* TOAST */
+        .toast { position: fixed; top: 80px; right: 20px; padding: 12px 18px; border-radius: 9px; background: rgba(18,20,26,0.97); color: #fff; border-left: 4px solid var(--neon-green); box-shadow: 0 10px 30px rgba(0,0,0,0.8); transform: translateX(150%); transition: transform 0.3s ease; z-index: 100000; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 9px; max-width: 360px; }
+        .toast.show { transform: translateX(0); }
+        .toast.error { border-left-color: var(--primary-red); }
+
         /* MOBILE UI (PERFECT FIT - NO SLIDING ON NAVBAR) */
         @media (max-width: 768px) {
             .navbar { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "logo actions" "search search" "links links"; gap: 10px; padding: 10px 4% 0; }
@@ -460,12 +492,18 @@
             .vote-promo-card { padding: 20px 16px; gap: 16px; }
             .vote-promo-left h2 { font-size: 19px; }
             .vote-promo-right { width: 100%; }
+
+            .payment-modal { padding: 20px 16px; }
+            .qr-container { width: 170px; height: 170px; }
             .cart-sidebar { width: 100vw; right: -100vw; }
             .floating-wa { bottom: 18px; right: 18px; width: 48px; height: 48px; font-size: 26px; }
+            .toast { top: 14px; left: 4%; right: 4%; width: 92%; justify-content: center; font-size: 12px; }
         }
     </style>
 </head>
 <body id="pageBody" class="theme-pc">
+
+    <div id="customToast" class="toast"></div>
 
     <!-- ENGLISH VOTING POPUP -->
     <div id="votePopupOverlay" class="vote-popup-overlay">
@@ -517,22 +555,26 @@
         </div>
     </div>
 
-    <!-- CART PAYMENT MODAL -->
-    <div class="payment-overlay" id="paymentOverlay">
+    <!-- CART PAYMENT MODAL (QR + COPY UPI ID + OPEN UPI APP) -->
+    <div class="payment-overlay" id="paymentOverlay" onclick="if(event.target===this) closePaymentModal()">
         <div class="payment-modal">
-            <button class="close-payment" onclick="closePaymentModal()"><i class="fa-solid fa-xmark"></i></button>
+            <button class="close-payment" onclick="closePaymentModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
             <h2><i class="fa-solid fa-qrcode" style="color:#ff3333;"></i> Secure Checkout</h2>
             <div class="payment-methods-icons">
                 <i class="fa-brands fa-google-pay" style="color:#fff;"></i>
                 <i class="fa-solid fa-wallet" style="color:#00baf2;"></i>
-                <i class="fa-solid fa-money-bill-transfer" style="color:#5f259f;"></i>
+                <i class="fa-solid fa-money-bill-transfer" style="color:#a855f7;"></i>
             </div>
-            <p style="color:var(--text-gray); font-size:13px; margin-bottom:6px;">Total Amount To Pay:</p>
-            <p><span id="paymentTotalAmount" style="color:var(--primary-red); font-weight:900; font-size:24px; display:inline-block; margin-bottom:10px;">₹0</span></p>
+            <p style="color:var(--text-gray); font-size:12px; margin-bottom:2px;">Total Amount To Pay:</p>
+            <p><span id="paymentTotalAmount" style="color:var(--neon-green); font-family:'Orbitron',sans-serif; font-weight:900; font-size:28px; display:inline-block; margin-bottom:6px;">₹0</span></p>
             <div class="qr-container"><img id="dynamicQRCode" src="" alt="Scan & Pay UPI QR"></div>
-            <p style="font-size:11px; color:var(--text-gray); margin-bottom:12px;">Scan using any UPI app. <strong style="color:#fff;">Click below after payment.</strong></p>
+            <div class="upi-quick-row">
+                <button type="button" class="upi-copy-btn" onclick="copyUpiId()"><i class="fa-regular fa-copy"></i> Copy UPI ID</button>
+                <a href="#" id="directUpiAppLink" class="upi-app-btn"><i class="fa-solid fa-mobile-screen-button"></i> Open UPI App</a>
+            </div>
+            <p style="font-size:11px; color:var(--text-gray); margin-bottom:10px; line-height:1.45;">Scan or pay via GPay, PhonePe or Paytm.<br><strong style="color:#fff;">Click below after successful payment.</strong></p>
             <button class="confirm-pay-btn" id="confirmPaymentBtn" onclick="confirmAndSendWhatsApp()">
-                <i class="fa-brands fa-whatsapp"></i> I HAVE PAID (Notify Us)
+                <i class="fa-brands fa-whatsapp" style="font-size:17px;"></i> I HAVE PAID (Notify Us)
             </button>
         </div>
     </div>
@@ -614,6 +656,10 @@
             <p id="couponMsg" style="font-size:11px; margin-top:8px; color:var(--text-gray); font-weight:600;"></p>
         </div>
         <div class="cart-footer">
+            <div class="cart-discount-row" id="cartDiscountRow">
+                <span>PROMO DISCOUNT:</span>
+                <span id="cartDiscountVal">-₹0</span>
+            </div>
             <div class="cart-total"><span>TOTAL:</span><span id="cartTotalPrice">₹0</span></div>
             <button class="claim-btn" id="claimBtn" onclick="claimFreeGame()"><i class="fa-solid fa-gift"></i> CLAIM FREE GAME (500 Tokens)</button>
             <button class="checkout-btn" id="checkoutBtn" onclick="proceedToPayment()">PROCEED TO CHECKOUT <i class="fa-solid fa-arrow-right"></i></button>
@@ -811,13 +857,18 @@
 
     <a href="https://wa.me/919310885368" target="_blank" class="floating-wa" title="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 
-    <!-- GACHA MODALS -->
-    <div class="gacha-payment-overlay" id="gachaPaymentOverlay">
-        <div class="payment-modal" style="border-color:#FFD700;">
-            <button class="close-payment" onclick="closeGachaPayment()"><i class="fa-solid fa-xmark"></i></button>
-            <h2 id="gachaPayTitle">Pay ₹149</h2>
-            <p style="color:gray; font-size:12px;">Scan to purchase LootDrop Token</p>
-            <div class="qr-container" style="border-color:#FFD700;"><img id="gachaDynamicQRCode" src="" alt="Scan & Pay UPI QR"></div>
+    <!-- GACHA PAYMENT MODAL (QR + COPY UPI ID + OPEN UPI APP) -->
+    <div class="gacha-payment-overlay" id="gachaPaymentOverlay" onclick="if(event.target===this) closeGachaPayment()">
+        <div class="payment-modal gacha-modal">
+            <button class="close-payment" onclick="closeGachaPayment()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <h2 id="gachaPayTitle" style="color:#FFD700;">Pay ₹149</h2>
+            <p style="color:var(--text-gray); font-size:12px; margin-bottom:6px;">Scan or pay via UPI app to unlock LootDrop Crate</p>
+            <div class="qr-container"><img id="gachaDynamicQRCode" src="" alt="Scan & Pay UPI QR"></div>
+            <div class="upi-quick-row">
+                <button type="button" class="upi-copy-btn" onclick="copyUpiId()"><i class="fa-regular fa-copy"></i> Copy UPI ID</button>
+                <a href="#" id="gachaDirectUpiAppLink" class="upi-app-btn"><i class="fa-solid fa-mobile-screen-button"></i> Open UPI App</a>
+            </div>
+            <p style="font-size:11px; color:var(--text-gray); margin-bottom:10px;">Click below immediately after successful payment.</p>
             <button class="confirm-pay-btn" id="confirmGachaPaymentBtn" onclick="processGachaPayment()" style="background:linear-gradient(90deg,#FFD700,#ffb703); color:#000;">
                 <i class="fa-solid fa-check-circle"></i> I HAVE PAID
             </button>
@@ -836,9 +887,18 @@
         <button class="claim-vault-btn" onclick="claimToVault()">Claim to Digital Vault <i class="fa-solid fa-arrow-right"></i></button>
     </div>
 
-    <!-- UI ANIMATIONS, FLASH DROP TIMER & VOTING SCHEDULE SCRIPT -->
+    <!-- UI ANIMATIONS, TOAST, FLASH DROP TIMER & VOTING SCHEDULE SCRIPT -->
     <script>
         window.userHasVoted = false;
+        window.homeFlashConfig = { startHour: 20, durationMinutes: 60, forceLive: false, forceEndTime: 0 };
+
+        window.showToast = function(msg, isError = false) {
+            const t = document.getElementById('customToast');
+            t.className = 'toast' + (isError ? ' error' : '');
+            t.innerHTML = (isError ? '<i class="fa-solid fa-circle-exclamation" style="color:#e31825;"></i>' : '<i class="fa-solid fa-circle-check" style="color:#00e676;"></i>') + `<span>${msg}</span>`;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3200);
+        };
 
         window.observeAnimations = function() {
             const els = document.querySelectorAll('.animate-fade-up:not(.observed)');
@@ -874,14 +934,18 @@
             }
         });
 
-        // LIVE SATURDAY FLASH DROP COUNTDOWN (8 PM - 9 PM IST)
-        function updateHomeFlashCountdown() {
+        // LIVE SATURDAY FLASH DROP COUNTDOWN (SYNCED WITH ADMIN FORCE-LIVE + IST)
+        window.updateHomeFlashCountdown = function() {
+            const cfg = window.homeFlashConfig;
             const istMs = Date.now() + (5.5 * 60 * 60 * 1000);
             const d = new Date(istMs);
             const day = d.getUTCDay(); // 6 = Saturday
             const daysUntilSat = (6 - day + 7) % 7;
-            const satStartMs = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + daysUntilSat, 20, 0, 0, 0);
-            const satEndMs = satStartMs + 60 * 60 * 1000;
+            const satStartMs = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + daysUntilSat, cfg.startHour, 0, 0, 0);
+            const satEndMs = satStartMs + cfg.durationMinutes * 60000;
+
+            const withinSat = (day === 6 && istMs >= satStartMs && istMs < satEndMs);
+            const adminLive = cfg.forceLive && (!cfg.forceEndTime || Date.now() < cfg.forceEndTime);
 
             const badge = document.getElementById('homeFlashBadge');
             const dot = document.getElementById('homeFlashDot');
@@ -889,8 +953,10 @@
             const cta = document.getElementById('homeFlashCta');
             const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
 
-            if (day === 6 && istMs >= satStartMs && istMs < satEndMs) {
-                const rem = satEndMs - istMs;
+            if (withinSat || adminLive) {
+                const rem = withinSat
+                    ? Math.max(0, satEndMs - istMs)
+                    : (cfg.forceEndTime > Date.now() ? Math.max(0, cfg.forceEndTime - Date.now()) : cfg.durationMinutes * 60000);
                 badge.classList.add('live-now');
                 badge.innerHTML = `<i class="fa-solid fa-bolt"></i> LIVE NOW &bull; 1 HOUR ONLY`;
                 dot.classList.remove('sunday');
@@ -906,13 +972,14 @@
                 txt.innerHTML = `Next Unwrap in <strong>${pad(diff / 86400000)}d ${pad((diff / 3600000) % 24)}h ${pad((diff / 60000) % 60)}m ${pad((diff / 1000) % 60)}s</strong>`;
                 cta.innerHTML = `<i class="fa-solid fa-bolt"></i> Open Flash Drop &rarr;`;
             }
-        }
-        updateHomeFlashCountdown();
-        setInterval(updateHomeFlashCountdown, 1000);
+        };
+        window.updateHomeFlashCountdown();
+        setInterval(window.updateHomeFlashCountdown, 1000);
 
         function updateHomeVoteSchedule() {
-            const now = new Date();
-            const day = now.getDay();
+            const istMs = Date.now() + (5.5 * 60 * 60 * 1000);
+            const now = new Date(istMs);
+            const day = now.getUTCDay();
             const dot = document.getElementById('homeVoteDot');
             const sched = document.getElementById('homeVoteSchedule');
             const lh = document.getElementById('homeLeaderHeading');
@@ -925,10 +992,8 @@
                 pd.innerText = "Sunday's Winning PS5 / PS4 Game is LIVE with a Special Offer! Visit the Voting Board now to grab the deal directly.";
             } else {
                 dot.classList.remove('sunday');
-                const sat = new Date(now);
-                sat.setDate(now.getDate() + (6 - day));
-                sat.setHours(23, 59, 59, 999);
-                const diff = Math.max(0, sat - now);
+                const satEndMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + (6 - day), 23, 59, 59, 999);
+                const diff = Math.max(0, satEndMs - istMs);
                 const d = Math.floor(diff / 86400000);
                 const h = Math.floor((diff / 3600000) % 24);
                 const m = Math.floor((diff / 60000) % 60);
@@ -973,12 +1038,25 @@
 
         let currentGachaRequestId = null;
         let isSpinning = false;
+        let isSubmittingOrder = false;
         let gachaUnsub = null;
         let currentUser = null;
         let latestApprovedVotes = [];
 
         const MY_WHATSAPP_NUMBER = "919310885368";
         const MY_UPI_ID = "8307105368@fam";
+
+        // Sync Flash Drop manual live status from Admin
+        onSnapshot(doc(db, "settings", "flash_drop"), (snap) => {
+            if (snap.exists()) {
+                const d = snap.data();
+                window.homeFlashConfig.startHour = Number(d.startHour ?? 20);
+                window.homeFlashConfig.durationMinutes = Number(d.durationMinutes ?? 60);
+                window.homeFlashConfig.forceLive = Boolean(d.forceLive);
+                window.homeFlashConfig.forceEndTime = Number(d.forceEndTime || 0);
+                window.updateHomeFlashCountdown();
+            }
+        }, () => {});
 
         function syncUserVoteStatus() {
             if (currentUser && latestApprovedVotes.some(g => (g.voters || []).includes(currentUser.uid))) {
@@ -990,10 +1068,34 @@
 
         window.showTokenInfo = function() {
             const needed = Math.max(0, 500 - window.currentTokens);
-            alert(window.currentTokens >= 500
-                ? "🎉 Awesome! You have 500+ tokens. Open your Cart sidebar to claim a FREE Game!"
-                : `🎮 GameFlex Tokens: You have ${window.currentTokens} tokens. Collect ${needed} more to redeem a Free Game!`);
+            window.showToast(window.currentTokens >= 500
+                ? "🎉 You have 500+ tokens! Open Cart to claim a FREE Game."
+                : `🎮 You have ${window.currentTokens} tokens. Collect ${needed} more for a FREE Game!`);
         };
+
+        window.copyUpiId = function() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(MY_UPI_ID)
+                    .then(() => window.showToast("UPI ID copied: " + MY_UPI_ID))
+                    .catch(() => fallbackCopyUpi());
+            } else {
+                fallbackCopyUpi();
+            }
+        };
+
+        function fallbackCopyUpi() {
+            const temp = document.createElement('input');
+            temp.value = MY_UPI_ID;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                window.showToast("UPI ID copied: " + MY_UPI_ID);
+            } catch (e) {
+                window.showToast("UPI ID: " + MY_UPI_ID);
+            }
+            document.body.removeChild(temp);
+        }
 
         // LIVE #1 TOP VOTED GAME SYNC
         onSnapshot(collection(db, "game_requests"), (snap) => {
@@ -1268,7 +1370,7 @@
 
         async function loginUser() {
             try { await signInWithPopup(auth, provider); }
-            catch (e) { alert("Login failed: " + e.message); }
+            catch (e) { window.showToast("Login failed: " + e.message, true); }
         }
 
         document.getElementById('onboardingForm').onsubmit = async (e) => {
@@ -1277,7 +1379,7 @@
             const name = document.getElementById('obName').value;
             const refCode = (document.getElementById('obReferral').value || '').trim().toUpperCase();
             const rad = document.querySelector('input[name="gamerType"]:checked');
-            if (!rad) return alert("Select your gamer type!");
+            if (!rad) return window.showToast("Select your gamer type!", true);
             const btn = document.querySelector('.onboarding-submit');
             btn.innerText = "Saving...";
             btn.disabled = true;
@@ -1291,9 +1393,9 @@
                         await setDoc(doc(db, "users", qs.docs[0].id), { tokens: increment(50), totalReferrals: increment(1) }, { merge: true });
                         tokens += 50;
                         appliedRef = refCode;
-                        alert("🎉 Referral Code Applied! +50 Tokens!");
+                        window.showToast("🎉 Referral Code Applied! +50 Tokens!");
                     } else {
-                        alert("❌ Invalid Referral Code!");
+                        window.showToast("❌ Invalid Referral Code!", true);
                     }
                 }
                 const myRef = `GFX-${name.replace(/[^a-zA-Z]/g, '').substring(0, 3).toUpperCase()}${currentUser.uid.slice(-4).toUpperCase()}`;
@@ -1303,9 +1405,9 @@
                     lastLogin: serverTimestamp(), createdAt: serverTimestamp()
                 }, { merge: true });
                 document.getElementById('onboardingOverlay').style.display = 'none';
-                alert(`Welcome aboard, ${name}!`);
+                window.showToast(`Welcome aboard, ${name}!`);
             } catch (err) {
-                alert("Error: " + err.message);
+                window.showToast("Error: " + err.message, true);
             } finally {
                 btn.innerText = "Save & Start Gaming";
                 btn.disabled = false;
@@ -1318,25 +1420,36 @@
             el.querySelector('input').checked = true;
         };
 
-        // CHECKOUT, TOKENS & COUPONS
+        // CHECKOUT, TOKENS & COUPONS (WITH COPY UPI + OPEN UPI APP)
         window.proceedToPayment = async function() {
-            if (!window.cartArray.length) return alert("Cart is empty!");
-            if (!currentUser) { alert("Please login first!"); await loginUser(); return; }
+            if (!window.cartArray.length) return window.showToast("Cart is empty!", true);
+            if (!currentUser) {
+                window.showToast("Please login with Google first!", true);
+                await loginUser();
+                return;
+            }
             const sub = window.cartArray.reduce((a, i) => a + (i.price * i.qty), 0);
             const tot = Math.max(0, sub - (window.appliedDiscount || 0));
+            const note = window.cartArray.map(i => i.title).join(', ').slice(0, 45);
+            const upiString = `upi://pay?pa=${MY_UPI_ID}&pn=GameFlexStore&am=${tot}&cu=INR&tn=${encodeURIComponent(note || 'GameFlex Order')}`;
+
             document.getElementById('paymentTotalAmount').innerText = '₹' + tot.toLocaleString('en-IN');
-            document.getElementById('dynamicQRCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`upi://pay?pa=${MY_UPI_ID}&pn=GameFlexStore&am=${tot}&cu=INR`)}`;
+            document.getElementById('dynamicQRCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
+            document.getElementById('directUpiAppLink').href = upiString;
+
             window.toggleCart();
             document.getElementById('paymentOverlay').style.display = 'flex';
         };
         window.closePaymentModal = () => document.getElementById('paymentOverlay').style.display = 'none';
 
         window.confirmAndSendWhatsApp = async function() {
+            if (!currentUser || isSubmittingOrder) return;
+            isSubmittingOrder = true;
             const sub = window.cartArray.reduce((a, i) => a + (i.price * i.qty), 0);
             const tot = Math.max(0, sub - (window.appliedDiscount || 0));
             const btn = document.getElementById('confirmPaymentBtn');
             btn.disabled = true;
-            btn.innerText = "Processing...";
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
             const names = window.cartArray.map(i => `${i.title} (x${i.qty})`).join(', ');
             try {
                 await addDoc(collection(db, "bookings"), {
@@ -1361,19 +1474,21 @@
                 document.getElementById('couponInput').value = "";
                 window.updateCartUI();
                 closePaymentModal();
+                window.showToast("Order placed! Redirecting to WhatsApp...");
                 window.open(`https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
             } catch (e) {
-                alert("Failed to save booking");
+                window.showToast("Failed to save booking. Please try again.", true);
             } finally {
+                isSubmittingOrder = false;
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-brands fa-whatsapp"></i> I HAVE PAID (Notify Us)';
+                btn.innerHTML = '<i class="fa-brands fa-whatsapp" style="font-size:17px;"></i> I HAVE PAID (Notify Us)';
             }
         };
 
         window.claimFreeGame = async function() {
-            if (!currentUser || window.currentTokens < 500) return alert("You need 500 tokens!");
-            if (!window.cartArray.length) return alert("Cart khali hai! Pehle 1 PC ya PS5 (Rent) game add karo.");
-            if (window.cartArray.length > 1) return alert("500 Tokens mein sirf 1 game free milta hai! Cart mein sirf 1 game rakho.");
+            if (!currentUser || window.currentTokens < 500) return window.showToast("You need 500 tokens!", true);
+            if (!window.cartArray.length) return window.showToast("Cart khali hai! Pehle 1 PC ya PS5 (Rent) game add karo.", true);
+            if (window.cartArray.length > 1) return window.showToast("500 Tokens mein sirf 1 game free milta hai! Cart mein sirf 1 game rakho.", true);
             const it = window.cartArray[0];
             if (it.title.includes('(Buy)') || it.title.includes('Permanent Buy')) {
                 return alert("❌ Tokens se PlayStation 'Permanent Buy' nahi le sakte! Sirf PC ya PS5 Rent le sakte hain.");
@@ -1390,10 +1505,10 @@
                 window.cartArray = [];
                 localStorage.removeItem('gf_cart');
                 window.updateCartUI();
-                alert("🎉 Free Game Claimed!");
+                window.showToast("🎉 Free Game Claimed!");
                 window.open(`https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Sumit, I redeemed 500 Tokens for a FREE Game!\n*Customer:* ${currentUser.displayName}\n*Game:* ${it.title}`)}`, '_blank');
             } catch (e) {
-                alert("Error claiming game.");
+                window.showToast("Error claiming game.", true);
             }
         };
 
@@ -1434,9 +1549,9 @@
             }
         };
 
-        // LOOTDROP LOGIC
+        // LOOTDROP LOGIC (WITH COPY UPI + OPEN UPI APP)
         window.initiateGachaSpin = function() {
-            if (!currentUser) { alert("Please login first!"); document.getElementById('authBtn').click(); return; }
+            if (!currentUser) { window.showToast("Please login with Google first!", true); document.getElementById('authBtn').click(); return; }
             if (isSpinning) {
                 if (confirm("Cancel waiting request?")) {
                     if (currentGachaRequestId) setDoc(doc(db, "gacha_requests", currentGachaRequestId), { status: "cancelled" }, { merge: true }).catch(() => {});
@@ -1445,15 +1560,24 @@
                 return;
             }
             const p = window.currentGachaPlatform === 'PC' ? 149 : 499;
+            const upiString = `upi://pay?pa=${MY_UPI_ID}&pn=GameFlexStore&am=${p}&cu=INR&tn=${encodeURIComponent(`LootDrop ${window.currentGachaPlatform} Crate`)}`;
             document.getElementById('gachaPayTitle').innerText = `Pay ₹${p}`;
-            document.getElementById('gachaDynamicQRCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(`upi://pay?pa=${MY_UPI_ID}&pn=GameFlexStore&am=${p}&cu=INR`)}`;
+            document.getElementById('gachaDynamicQRCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
+            document.getElementById('gachaDirectUpiAppLink').href = upiString;
             document.getElementById('gachaPaymentOverlay').style.display = 'flex';
         };
         window.closeGachaPayment = () => document.getElementById('gachaPaymentOverlay').style.display = 'none';
 
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePaymentModal();
+                closeGachaPayment();
+            }
+        });
+
         window.processGachaPayment = async function() {
             const btn = document.getElementById('confirmGachaPaymentBtn');
-            btn.innerText = "Sending...";
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
             btn.disabled = true;
             const p = window.currentGachaPlatform === 'PC' ? 149 : 499;
             try {
@@ -1465,7 +1589,7 @@
                 closeGachaPayment();
                 startGachaAnimation();
             } catch (e) {
-                alert("Error: " + e.message);
+                window.showToast("Error: " + e.message, true);
             } finally {
                 btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> I HAVE PAID';
                 btn.disabled = false;
@@ -1540,15 +1664,15 @@
             try {
                 await setDoc(doc(db, "users", currentUser.uid), { tokens: increment(10) }, { merge: true });
                 await addDoc(collection(db, "bookings"), {
-                    userId: currentUser.uid, userEmail: currentUser.email,
+                    userId: currentUser.uid, userName: currentUser.displayName, userEmail: currentUser.email,
                     items: [{ title: `${window.wonGameData.title} (LootDrop Win)`, price: p, qty: 1, img: window.wonGameData.img }],
                     totalAmount: p, status: "Verified", createdAt: serverTimestamp()
                 });
-                alert("Game Added to Vault! +10 Tokens earned.");
+                window.showToast("Game Added to Vault! +10 Tokens earned.");
                 window.open(`https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Sumit, I won a LootDrop!\n*Customer:* ${currentUser.displayName}\n*Game:* ${window.wonGameData.title}\n*Platform:* ${window.currentGachaPlatform}`)}`, '_blank');
                 window.location.href = "profile.html";
             } catch (e) {
-                alert("Error claiming game.");
+                window.showToast("Error claiming game.", true);
                 btn.innerHTML = 'Claim to Digital Vault <i class="fa-solid fa-arrow-right"></i>';
                 btn.disabled = false;
             }
@@ -1596,17 +1720,25 @@
             else window.cartArray.push({ title, price: Number(price), img, qty: 1 });
             localStorage.setItem('gf_cart', JSON.stringify(window.cartArray));
             window.updateCartUI();
+            if (navigator.vibrate) navigator.vibrate(40);
             window.toggleCart();
         };
         window.removeFromCart = idx => {
             window.cartArray.splice(idx, 1);
             localStorage.setItem('gf_cart', JSON.stringify(window.cartArray));
+            if (!window.cartArray.length) {
+                window.appliedDiscount = 0;
+                window.activeCouponCode = "";
+                document.getElementById('couponMsg').innerText = "";
+            }
             window.updateCartUI();
         };
         window.updateCartUI = () => {
             const box = document.getElementById('cartItemsContainer');
             const totEl = document.getElementById('cartTotalPrice');
             const bdg = document.getElementById('cartBadgeCount');
+            const discRow = document.getElementById('cartDiscountRow');
+            const discVal = document.getElementById('cartDiscountVal');
             box.innerHTML = '';
             let tot = 0, qty = 0;
 
@@ -1628,7 +1760,14 @@
                 });
             }
             bdg.innerText = qty;
-            const fin = Math.max(0, tot - (window.appliedDiscount || 0));
+            const disc = Math.min(tot, window.appliedDiscount || 0);
+            if (disc > 0 && tot > 0) {
+                discRow.style.display = 'flex';
+                discVal.innerText = '-₹' + disc.toLocaleString('en-IN');
+            } else {
+                discRow.style.display = 'none';
+            }
+            const fin = Math.max(0, tot - disc);
             totEl.innerText = '₹' + fin.toLocaleString('en-IN');
             const earned = Math.floor(fin / 100) * 10;
             document.getElementById('tokenEarnText').innerText = earned > 0 ? `+ Earn ${earned} GameFlex-Tokens` : '';
