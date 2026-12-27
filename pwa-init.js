@@ -1,25 +1,26 @@
 (function () {
   // 1. Service Worker Register karo
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    });
+    const regSW = () => navigator.serviceWorker.register('/sw.js').catch(() => {});
+    if (document.readyState === 'complete') regSW();
+    else window.addEventListener('load', regSW);
   }
 
-  // Agar app pehle se installed hai toh prompt mat dikhao
+  // Agar app pehle se home screen se installed hai toh bar mat dikhao
   const isStandalone =
     window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;
   if (isStandalone) return;
 
-  // Agar user ne pichle 3 din mein close kiya ho toh disturb mat karo
-  const dismissedAt = Number(localStorage.getItem('gf_pwa_dismissed') || 0);
+  // Dismiss state (v2 key taaki purana dismiss reset ho jaye)
+  const DISMISS_KEY = 'gf_pwa_dismissed_v2';
+  const dismissedAt = Number(localStorage.getItem(DISMISS_KEY) || 0);
   if (dismissedAt && Date.now() - dismissedAt < 3 * 24 * 60 * 60 * 1000) return;
 
   // iPhone / iPad detection
   const ua = window.navigator.userAgent || '';
   const isIOS =
-    /iPad|iPhone|iPod/.test(ua) ||
+    /iPad|iPhone|iPod/i.test(ua) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isIOSSafari = isIOS && /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
 
@@ -35,6 +36,7 @@
       'inset:0',
       'background:rgba(0,0,0,0.88)',
       'backdrop-filter:blur(8px)',
+      '-webkit-backdrop-filter:blur(8px)',
       'z-index:100001',
       'display:flex',
       'align-items:center',
@@ -46,7 +48,7 @@
 
     const browserHint = isIOSSafari
       ? 'Neeche Safari bar mein <strong>Share</strong> icon par tap karo:'
-      : 'Agar install option na dikhe toh site ko <strong>Safari</strong> mein khol kar neeche <strong>Share</strong> icon par tap karo:';
+      : 'Site ko <strong>Safari</strong> browser mein khol kar neeche <strong>Share</strong> icon par tap karo:';
 
     overlay.innerHTML = `
       <div style="background:linear-gradient(155deg,#151822,#0b0c10);border:1.5px solid rgba(227,24,37,0.8);border-radius:16px;padding:22px 18px;width:340px;max-width:100%;text-align:center;position:relative;box-shadow:0 20px 55px rgba(0,0,0,0.9),0 0 25px rgba(227,24,37,0.28);">
@@ -62,7 +64,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
             <span style="width:22px;height:22px;border-radius:50%;background:#e31825;color:#fff;font-weight:800;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">2</span>
-            <span>Scroll karke <strong>"Add to Home Screen"</strong> par tap karo</span>
+            <span>Neeche scroll karke <strong>"Add to Home Screen"</strong> par tap karo</span>
           </div>
           <div style="display:flex;align-items:center;gap:9px;">
             <span style="width:22px;height:22px;border-radius:50%;background:#00e676;color:#000;font-weight:900;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">3</span>
@@ -84,42 +86,42 @@
   }
 
   function showInstallBanner(mode) {
-    if (document.getElementById('gfPwaInstallBar')) return;
+    if (!document.body || document.getElementById('gfPwaInstallBar')) return;
 
     const bar = document.createElement('div');
     bar.id = 'gfPwaInstallBar';
     bar.style.cssText = [
       'position:fixed',
-      'bottom:16px',
-      'left:16px',
-      'right:80px',
-      'max-width:390px',
+      'bottom:calc(16px + env(safe-area-inset-bottom))',
+      'left:12px',
+      'right:76px',
+      'max-width:380px',
       'background:linear-gradient(145deg,#151822,#0b0c10)',
-      'border:1.5px solid rgba(227,24,37,0.75)',
+      'border:1.5px solid rgba(227,24,37,0.85)',
       'border-radius:14px',
-      'padding:11px 13px',
+      'padding:10px 12px',
       'display:flex',
       'align-items:center',
-      'gap:11px',
-      'z-index:9998',
-      'box-shadow:0 12px 32px rgba(0,0,0,0.85),0 0 18px rgba(227,24,37,0.28)',
+      'gap:10px',
+      'z-index:99999',
+      'box-shadow:0 12px 32px rgba(0,0,0,0.85),0 0 18px rgba(227,24,37,0.32)',
       'font-family:Montserrat,sans-serif',
       'color:#ffffff'
     ].join(';');
 
     const subtitle =
       mode === 'ios'
-        ? 'Add to iPhone Home Screen in 2 taps'
-        : 'Fast checkout, Flash Drops &amp; 1-tap access';
+        ? 'Add to iPhone Home Screen'
+        : 'Fast checkout &amp; 1-tap access';
 
     bar.innerHTML = `
-      <img src="/logo.png" alt="GameFlex" style="width:38px;height:38px;border-radius:9px;object-fit:contain;background:rgba(255,255,255,0.05);border:1px solid rgba(227,24,37,0.4);padding:3px;flex-shrink:0;">
+      <img src="/logo.png" alt="GameFlex" style="width:36px;height:36px;border-radius:9px;object-fit:contain;background:rgba(255,255,255,0.05);border:1px solid rgba(227,24,37,0.45);padding:3px;flex-shrink:0;">
       <div style="flex:1;min-width:0;">
-        <div style="font-family:Orbitron,sans-serif;font-size:12px;font-weight:900;letter-spacing:0.5px;color:#fff;">INSTALL GAMEFLEX APP</div>
-        <div style="font-size:10.5px;color:#a3a3a3;margin-top:2px;">${subtitle}</div>
+        <div style="font-family:Orbitron,sans-serif;font-size:11.5px;font-weight:900;letter-spacing:0.4px;color:#fff;">INSTALL GAMEFLEX</div>
+        <div style="font-size:10px;color:#b0b6c3;margin-top:2px;">${subtitle}</div>
       </div>
-      <button id="gfPwaInstallBtn" type="button" style="background:linear-gradient(90deg,#c1121d,#e31825);color:#fff;border:none;padding:8px 13px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer;text-transform:uppercase;flex-shrink:0;">Install</button>
-      <button id="gfPwaCloseBtn" type="button" aria-label="Close" style="background:none;border:none;color:#8b94a5;font-size:16px;cursor:pointer;padding:2px 4px;line-height:1;flex-shrink:0;">&times;</button>
+      <button id="gfPwaInstallBtn" type="button" style="background:linear-gradient(90deg,#c1121d,#e31825);color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:800;font-size:11px;cursor:pointer;text-transform:uppercase;flex-shrink:0;">Install</button>
+      <button id="gfPwaCloseBtn" type="button" aria-label="Close" style="background:none;border:none;color:#8b94a5;font-size:18px;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0;">&times;</button>
     `;
 
     document.body.appendChild(bar);
@@ -135,13 +137,13 @@
       deferredPrompt = null;
       bar.remove();
       if (outcome !== 'accepted') {
-        localStorage.setItem('gf_pwa_dismissed', String(Date.now()));
+        localStorage.setItem(DISMISS_KEY, String(Date.now()));
       }
     });
 
     document.getElementById('gfPwaCloseBtn').addEventListener('click', () => {
       bar.remove();
-      localStorage.setItem('gf_pwa_dismissed', String(Date.now()));
+      localStorage.setItem(DISMISS_KEY, String(Date.now()));
     });
   }
 
@@ -149,14 +151,17 @@
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    setTimeout(() => showInstallBanner('native'), 2200);
+    setTimeout(() => showInstallBanner('native'), 1500);
   });
 
-  // iPhone / iPad Safari & iOS Browsers
+  // iPhone / iPad (Video load ka wait kiye bina turant trigger hoga)
   if (isIOS) {
-    window.addEventListener('load', () => {
-      setTimeout(() => showInstallBanner('ios'), 2200);
-    });
+    const startIOS = () => setTimeout(() => showInstallBanner('ios'), 1500);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', startIOS);
+    } else {
+      startIOS();
+    }
   }
 
   window.addEventListener('appinstalled', () => {
