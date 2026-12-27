@@ -1,33 +1,308 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Page Not Found</title>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>404 - Page Not Found | GameFlex Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #e31825;
+            --ps5-blue: #1f6aff;
+            --gold: #ffb703;
+            --dark-bg: #0b0c10;
+            --card-bg: #12141a;
+            --border-dark: #2a2a30;
+            --text-light: #ffffff;
+            --text-gray: #a3a3a3;
+        }
 
-    <style media="screen">
-      body { background: #ECEFF1; color: rgba(0,0,0,0.87); font-family: Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px 16px; border-radius: 3px; }
-      #message h3 { color: #888; font-weight: normal; font-size: 16px; margin: 16px 0 12px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message a { display: block; text-align: center; background: #039be5; text-transform: uppercase; text-decoration: none; color: white; padding: 16px; border-radius: 4px; }
-      #message, #message a { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
-      }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 20% 25%, rgba(227, 24, 37, 0.16), transparent 40%),
+                radial-gradient(circle at 80% 75%, rgba(31, 106, 255, 0.16), transparent 40%),
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        @keyframes floatGlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .error-card {
+            width: 100%;
+            max-width: 520px;
+            background: linear-gradient(155deg, rgba(20, 22, 30, 0.96), rgba(11, 12, 16, 0.98));
+            border: 1.5px solid rgba(227, 24, 37, 0.45);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(227, 24, 37, 0.15);
+            animation: fadeIn 0.45s ease forwards;
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            margin-bottom: 24px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            border: 1px solid rgba(227, 24, 37, 0.45);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .brand-text {
+            text-align: left;
+        }
+
+        .brand-text .top {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 17px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+
+        .brand-text .bottom {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--primary-red);
+            letter-spacing: 3px;
+            margin-top: 2px;
+        }
+
+        .code-404 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 86px;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 10px;
+            background: linear-gradient(180deg, #ffffff 30%, #ff5c66 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 22px rgba(227, 24, 37, 0.55));
+            animation: floatGlow 3.2s ease-in-out infinite;
+        }
+
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(227, 24, 37, 0.14);
+            border: 1px solid rgba(227, 24, 37, 0.5);
+            color: #ff6b74;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.8px;
+        }
+
+        p {
+            font-size: 13.5px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            background: linear-gradient(90deg, #b8111b, var(--primary-red), #ff3b47);
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13.5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            box-shadow: 0 6px 22px rgba(227, 24, 37, 0.45);
+            transition: 0.25s ease;
+            margin-bottom: 18px;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(227, 24, 37, 0.65);
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quick-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e5e7eb;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-dark);
+            transition: 0.25s ease;
+        }
+
+        .quick-pill:hover {
+            border-color: var(--primary-red);
+            background: rgba(227, 24, 37, 0.1);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .quick-pill.ps-link:hover {
+            border-color: var(--ps5-blue);
+            background: rgba(31, 106, 255, 0.14);
+        }
+
+        .quick-pill.flash-link {
+            border-color: rgba(255, 183, 3, 0.45);
+            color: var(--gold);
+        }
+
+        .quick-pill.flash-link:hover {
+            background: rgba(255, 183, 3, 0.14);
+            border-color: var(--gold);
+        }
+
+        .help-line {
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .help-line a {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: 800;
+            margin-left: 4px;
+        }
+
+        .help-line a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .error-card {
+                padding: 28px 18px;
+                border-radius: 16px;
+            }
+            .code-404 {
+                font-size: 68px;
+            }
+            h1 {
+                font-size: 18px;
+            }
+            p {
+                font-size: 12.5px;
+            }
+            .quick-pill {
+                font-size: 11px;
+                padding: 9px 8px;
+            }
+        }
     </style>
-  </head>
-  <body>
-    <div id="message">
-      <h2>404</h2>
-      <h1>Page Not Found</h1>
-      <p>The specified file was not found on this website. Please check the URL for mistakes and try again.</p>
-      <h3>Why am I seeing this?</h3>
-      <p>This page was generated by the Firebase Command-Line Interface. To modify it, edit the <code>404.html</code> file in your project's configured <code>public</code> directory.</p>
-    </div>
-  </body>
+</head>
+<body>
+
+    <main class="error-card">
+        <a href="index.html" class="brand-link">
+            <div class="brand-icon"><img src="logo.png" alt="GameFlex Logo"></div>
+            <div class="brand-text">
+                <span class="top">GAMEFLEX</span>
+                <span class="bottom">STORE</span>
+            </div>
+        </a>
+
+        <div class="code-404">404</div>
+        <div class="status-tag"><i class="fa-solid fa-gamepad"></i> Level Not Found</div>
+        <h1>Wrong Respawn Point!</h1>
+        <p>Jo page aap dhoondh rahe hain wo yahan nahi mila ya link purana ho gaya hai. Neeche se seedha store par wapas jaa sakte hain.</p>
+
+        <a href="index.html" class="home-btn">
+            <i class="fa-solid fa-house"></i> Back to Home
+        </a>
+
+        <div class="quick-links">
+            <a href="pc.html" class="quick-pill"><i class="fa-solid fa-desktop" style="color:var(--primary-red);"></i> PC Games</a>
+            <a href="ps5.html" class="quick-pill ps-link"><i class="fa-brands fa-playstation" style="color:#60a5fa;"></i> PlayStation</a>
+            <a href="flashdrop.html" class="quick-pill flash-link"><i class="fa-solid fa-bolt"></i> Flash Drop</a>
+            <a href="vote.html" class="quick-pill"><i class="fa-solid fa-trophy" style="color:var(--gold);"></i> Vote Games</a>
+        </div>
+
+        <div class="help-line">
+            Koi game nahi mil rahi?
+            <a href="https://wa.me/919310885368" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+        </div>
+    </main>
+
+</body>
 </html>
